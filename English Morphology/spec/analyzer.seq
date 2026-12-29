@@ -1,0 +1,7 @@
+dicttokz	nil	# Tokenize; words get their readings from the -morph.kbb files
+nlp	KBFuncs	# Shared knowledge base function library
+nlp	morphfuncs	# Functions for recording readings and word forms
+nlp	kbinit	# Create the knowledge base for the results
+nlp	context	# Rule out readings that do not fit the context
+nlp	words	# Record each word with its root and features
+nlp	output	# Write the results as KBB and JSON

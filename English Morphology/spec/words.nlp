@@ -1,0 +1,17 @@
+###############################################
+# FILE: words
+# SUBJ: Record each word with its root and features
+# AUTH: David de Hilster
+# CREATED: 2026-12-29
+# MODIFIED:
+###############################################
+
+@NODES _ROOT
+
+@POST
+AddWord(N(1));
+
+@RULES
+_xNIL <-
+	_xALPHA
+	@@
