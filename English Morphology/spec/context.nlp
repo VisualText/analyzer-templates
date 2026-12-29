@@ -1,0 +1,59 @@
+###############################################
+# FILE: context
+# SUBJ: Rule out readings that do not fit the context
+# AUTH: David de Hilster
+# CREATED: 2026-12-29
+# MODIFIED:
+###############################################
+
+# "leaves" is the plural of "leaf" and a form of "leave". Each rule here
+# uses the word before to decide. reading="..." matches a word if one of
+# its readings has all of those values. keepreadings and dropreadings
+# never remove the last reading.
+#
+# [lookahead] lets the second word start the next match, so that in
+# "they have written" both "they have" and "have written" match.
+
+@NODES _ROOT
+
+# they have WRITTEN
+@POST
+keepreadings(N(2),"pos=verb vform=pastpart");
+@RULES
+_xNIL <-
+	_xWILD [one match=(have has had having)]
+	_xALPHA [lookahead reading="pos=verb vform=pastpart"]
+	@@
+
+# SHE LEAVES: the first is a pronoun ("I" and "who" are also nouns)
+@POST
+keepreadings(N(1),"pos=pro");
+keepreadings(N(2),"pos=verb");
+dropreadings(N(2),"vform=pastpart");
+@RULES
+_xNIL <-
+	_xWILD [one match=(I you he she it we they who)]
+	_xALPHA [lookahead reading="pos=verb tense=present"]
+	@@
+_xNIL <-
+	_xWILD [one match=(I you he she it we they who)]
+	_xALPHA [lookahead reading="pos=verb tense=past"]
+	@@
+
+# to WRITE
+@POST
+keepreadings(N(2),"pos=verb vform=base");
+@RULES
+_xNIL <-
+	_xWILD [one match=(to)]
+	_xALPHA [lookahead reading="pos=verb vform=base"]
+	@@
+
+# the LEAVES
+@POST
+dropreadings(N(2),"pos=verb");
+@RULES
+_xNIL <-
+	_xWILD [one match=(a an the this that these those my your his her its our their)]
+	_xALPHA [lookahead reading="pos=noun"]
+	@@

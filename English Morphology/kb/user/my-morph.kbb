@@ -1,0 +1,30 @@
+# Your own words. en-morph.kbb has general English; put the words of your
+# domain here, so that a new en-morph.kbb never overwrites them.
+#
+# List a root once and say which class of endings it takes. The engine then
+# analyzes every form of it, and makes them with inflect().
+# The name of the file must end in "-morph.kbb".
+morphology
+  classes
+    noun-s: pos=noun root=-
+      m01: end=- number=singular
+      m02: end=-s number=plural
+    verb-ed: pos=verb root=-
+      m01: end=- vform=base tense=present
+      m02: end=-s vform=pres3sg tense=present person=3 number=singular
+      m03: end=-ed vform=past tense=past
+      m04: end=-ing vform=ger
+      m05: end=-ed vform=pastpart
+    # No word below uses this class. It is here to guess: guess=1 tries the
+    # ending on words that no morphology file knows.
+    verb-ize: pos=verb root=-ize
+      m01: end=-ize vform=base tense=present guess=1
+      m02: end=-izes vform=pres3sg tense=present person=3 number=singular guess=1
+      m03: end=-ized vform=past tense=past guess=1
+      m04: end=-izing vform=ger guess=1
+      m05: end=-ized vform=pastpart guess=1
+  words
+    doomscroll: class=verb-ed
+    doomscroller: class=noun-s
+    # en-morph.kbb has this one only as an adverb; here it is a verb too
+    onboard: class=verb-ed
