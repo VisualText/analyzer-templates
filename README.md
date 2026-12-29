@@ -25,6 +25,9 @@ A date and time analyzer that recognizes common date and time expressions in tex
 ### [Email Addresses](Email%20Addresses/README.md)
 Identifies email addresses across a variety of formats. For each match it extracts the local name, domain name, and top-level domain (TLD), and emits the result as JSON.
 
+### [English Morphology](English%20Morphology/README.md)
+Finds the root and features of English words (*leaves*: *leaf* or *leave*), uses context to choose between readings, and makes other forms of a word with `inflect` and `inflections`. Needs NLP Engine 5.1.0 or later.
+
 ### [Knowledge Base](Knowledge%20Base/README.md)
 A starter analyzer that builds, saves, and exports a knowledge base as JSON. Shows the minimal plumbing: an init pass that creates a `kb` global concept and populates it, and an output pass that persists it with `SaveKB` and `JsonKB` from the shared KB function library.
 

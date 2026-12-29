@@ -1,0 +1,14 @@
+###############################################
+# FILE: output
+# SUBJ: Write the results as KBB and JSON
+# AUTH: David de Hilster
+# CREATED: 2026-12-29
+# MODIFIED:
+###############################################
+
+@CODE
+
+SaveKB("morphology.kbb",G("morphs"),2);
+JsonKB("output.json",G("morphs"));
+
+@@CODE
