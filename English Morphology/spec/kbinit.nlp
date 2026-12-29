@@ -1,0 +1,18 @@
+###############################################
+# FILE: kbinit
+# SUBJ: Create the knowledge base for the results
+# AUTH: David de Hilster
+# CREATED: 2026-12-29
+# MODIFIED:
+###############################################
+
+@CODE
+
+# words   one concept per word of the text, in order
+# lemmas  one concept per root, by part of speech, with its forms
+G("morphs") = getconcept(findroot(),"morphs");
+rmchildren(G("morphs"));
+G("words") = makeconcept(G("morphs"),"words");
+G("lemmas") = makeconcept(G("morphs"),"lemmas");
+
+@@CODE
