@@ -14,10 +14,10 @@
 
 @POST
 	# All-caps tokens become "X"; anything else becomes "x".
-	if (strisupper(N("$text")))
-		pnrename(N(1),"X");
+	if (strisupper(N.$text))
+		pnrename(N1,"X");
 	else
-		pnrename(N(1),"x");
+		pnrename(N1,"x");
 @RULES
 # Match a single alphanumeric token directly under the root.
 _xNIL <-

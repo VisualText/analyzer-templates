@@ -12,8 +12,8 @@
 # "telephones" root concept and copy its attributes (area/prefix/station/type)
 # onto that concept. MakeCountCon / PNCopyAttrsToCon are defined in KBFuncs/TreeFuncs.
 @POST
-N("con",1) = MakeCountCon(G("telephones"),"telephone");
-PNCopyAttrsToCon(N(1),N("con",1));
+N1.con = MakeCountCon(G.telephones,"telephone");
+PNCopyAttrsToCon(N1,N1.con);
 
 @RULES
 _xNIL <-

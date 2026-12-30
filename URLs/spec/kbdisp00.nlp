@@ -8,5 +8,5 @@
 
 @CODE
 # Display the Links concept and its immediate contents (depth 0).
-DisplayKB(G("Links"),0);
+DisplayKB(G.Links,0);
 @@CODE

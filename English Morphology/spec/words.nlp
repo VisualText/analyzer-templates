@@ -9,7 +9,7 @@
 @NODES _ROOT
 
 @POST
-AddWord(N(1));
+AddWord(N1);
 
 @RULES
 _xNIL <-

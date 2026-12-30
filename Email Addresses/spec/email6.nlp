@@ -24,7 +24,7 @@ _xNIL <-
 @PRE
 <4,4> var("country");                 # last label must carry a country value
 @POST
-X("country",3)= N("country",4);       # lift country onto the _email node
+X3.country= N4.country;       # lift country onto the _email node
 
 @RULES
 _xNIL <-
