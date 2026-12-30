@@ -8,7 +8,7 @@
 
 @CODE
 
-SaveKB("morphology.kbb",G("morphs"),2);
-JsonKB("output.json",G("morphs"));
+SaveKB("morphology.kbb",G.morphs,2);
+JsonKB("output.json",G.morphs);
 
 @@CODE

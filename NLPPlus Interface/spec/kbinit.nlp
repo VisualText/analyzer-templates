@@ -20,7 +20,7 @@
 # json2kbb builds a root concept named "data". Grab it and hold it in a
 # global so the output pass (and any grammar passes you add) can use it.
 # If you import a differently named file, fetch that concept name here.
-G("data") = getconcept(findroot(),"data");
+G.data = getconcept(findroot(),"data");
 
 # From here you would normally read G("data") to drive your analyzer --
 # look up values, tag matches in the text, grow other concepts, etc.

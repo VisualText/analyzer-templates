@@ -15,11 +15,11 @@
 # you as "results.output" (a parsed JSON object) and "results.output_json"
 # (the raw string). Anything you want to hand back to your python/npm
 # script -- extracted fields, tags, a transformed KB -- goes here.
-JsonKB("output.json",G("data"));
+JsonKB("output.json",G.data);
 
 # Human-readable KB dump, handy while developing in the VSCode extension
 # (appears in the input's *.txt_log/ folder alongside output.json). The
 # third argument is the attribute display detail level.
-SaveKB("data.kbb",G("data"),2);
+SaveKB("data.kbb",G.data,2);
 
 @@CODE

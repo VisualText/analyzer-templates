@@ -12,7 +12,7 @@
 @PRE
 <1,1> var("ispart");                 # only fire on the flagged domain tail
 @POST
-X("domain",3)=N("$text",1);          # save the joined ".label" text on _emailx (parent)
+X3.domain=N1.$text;          # save the joined ".label" text on _emailx (parent)
 
 single();
 @RULES

@@ -10,6 +10,6 @@
 # off the KB root and holds it in G("telephones") for telKB/output to use.
 @CODE
 
-G("telephones") = getconcept(findroot(),"telephones");
+G.telephones = getconcept(findroot(),"telephones");
 
 @@CODE
