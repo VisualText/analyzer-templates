@@ -10,7 +10,7 @@
 # a binary KB (.kbb) and a JSON export of the extracted numbers.
 @CODE
 
-SaveKB("telephones.kbb",G("telephones"),1);
-JsonKB("output.json",G("telephones"));
+SaveKB("telephones.kbb",G.telephones,1);
+JsonKB("output.json",G.telephones);
 
 @@CODE

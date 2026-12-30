@@ -13,5 +13,5 @@
 # is later stored as a child concept (see email7 / MakeCountCon).
 # G("kb") = getconcept(findroot(),"kb");
 # SaveKB("mykb.kbb",G("kb"),2);
-G("email") = getconcept(findroot(),"Emailaddrs");
+G.email = getconcept(findroot(),"Emailaddrs");
 @@CODE

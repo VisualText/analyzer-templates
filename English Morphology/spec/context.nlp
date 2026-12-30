@@ -18,7 +18,7 @@
 
 # they have WRITTEN
 @POST
-keepreadings(N(2),"pos=verb vform=pastpart");
+keepreadings(N2,"pos=verb vform=pastpart");
 @RULES
 _xNIL <-
 	_xWILD [one match=(have has had having)]
@@ -27,9 +27,9 @@ _xNIL <-
 
 # SHE LEAVES: the first is a pronoun ("I" and "who" are also nouns)
 @POST
-keepreadings(N(1),"pos=pro");
-keepreadings(N(2),"pos=verb");
-dropreadings(N(2),"vform=pastpart");
+keepreadings(N1,"pos=pro");
+keepreadings(N2,"pos=verb");
+dropreadings(N2,"vform=pastpart");
 @RULES
 _xNIL <-
 	_xWILD [one match=(I you he she it we they who)]
@@ -42,7 +42,7 @@ _xNIL <-
 
 # to WRITE
 @POST
-keepreadings(N(2),"pos=verb vform=base");
+keepreadings(N2,"pos=verb vform=base");
 @RULES
 _xNIL <-
 	_xWILD [one match=(to)]
@@ -51,7 +51,7 @@ _xNIL <-
 
 # the LEAVES
 @POST
-dropreadings(N(2),"pos=verb");
+dropreadings(N2,"pos=verb");
 @RULES
 _xNIL <-
 	_xWILD [one match=(a an the this that these those my your his her its our their)]

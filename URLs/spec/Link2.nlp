@@ -13,7 +13,7 @@
 @PRE
 <1,1> var("isscheme");
 @POST
-S("scheme")=N("isscheme",1);	# store http / https / ftp
+S.scheme=N1.isscheme;	# store http / https / ftp
 single();
 
 @RULES

@@ -12,7 +12,7 @@
 @PRE
 <1,1> var("link");
 @POST
-pnrename(N(1),"_conlink");	# retag the line node as _conlink
+pnrename(N1,"_conlink");	# retag the line node as _conlink
 @RULES
 _xNIL <-
 	_LINE	### (1) a line already marked as containing a link

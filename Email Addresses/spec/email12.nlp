@@ -12,7 +12,7 @@
 
 @POST
 splice(1,1);                        # merge the child _email into the group
-L("et")=pnrename(X(3),"_email");    # rename parent _emails -> _email
+L.et=pnrename(X3,"_email");    # rename parent _emails -> _email
 @RULES
 _newem <-
 	_email### (1)

@@ -22,14 +22,14 @@
 <5,5> var("year");
 
 @POST
-S("weekday") = N("$text",1);
-S("month") = N("month",2);
-S("day") = num(N("$text",3));
-S("year") = num(N("$text",5));
+S.weekday = N1.$text;
+S.month = N2.month;
+S.day = num(N3.$text);
+S.year = num(N5.$text);
 
-S("hour") = N("hour",4);
-S("min") = N("min",4);
-S("sec") = N("sec",4);
+S.hour = N4.hour;
+S.min = N4.min;
+S.sec = N4.sec;
 single();
 
 @RULES
@@ -51,7 +51,7 @@ _dateTime <-
 <1,1> var("day");
 
 @POST
-N("weekday") = N("$text",1);
+N.weekday = N1.$text;
 listadd(3,1);
 
 @RULES
@@ -71,7 +71,7 @@ _xNIL <-
 <1,1> length(4);
 
 @POST
-S("year") = num(N("$text",1));
+S.year = num(N1.$text);
 single();
 
 @RULES
