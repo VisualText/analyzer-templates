@@ -11,7 +11,7 @@
 # Build an _ordinal node from a number followed by an ordinal suffix
 # (e.g. "3rd", "21st"); store the numeric value in the "num" attribute.
 @POST
-S("num") = num(N("$text",1));
+S.num = num(N1.$text);
 single();
 
 @RULES

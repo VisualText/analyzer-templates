@@ -11,7 +11,7 @@
 
 # Find or create the "addresses" concept under the KB root; each parsed
 # address will later be added as a child concept of this node.
-G("addresses") = findconcept(findroot(),"addresses");
-if (!G("addresses")) G("addresses") = makeconcept(findroot(),"addresses");
+G.addresses = findconcept(findroot(),"addresses");
+if (!G.addresses) G.addresses = makeconcept(findroot(),"addresses");
 
 @@CODE

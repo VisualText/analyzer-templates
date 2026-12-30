@@ -29,7 +29,7 @@ _LINE <-
 <2,2> varz("NL");	# element 2 is not another newline
 
 @POST
-S("NL") = N("NL",1);	# copy the newline marker onto the _LINE node
+S.NL = N1.NL;	# copy the newline marker onto the _LINE node
 single();
 
 @RULES

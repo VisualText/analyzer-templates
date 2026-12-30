@@ -4,7 +4,7 @@ Finds the root and features of English words, and makes other forms of them with
 
 ## Analyzer Notes
 
-Needs **NLP Engine 5.1.0** or later.
+Needs **NLP Engine 5.2.0** or later.
 
 A *reading* is one analysis of a word: its part of speech, root and features. *leaves* has two: the plural of *leaf*, and a form of the verb *leave*. This template finds the readings of each word, uses the context to choose between them, and goes the other way too, from a root to its forms.
 

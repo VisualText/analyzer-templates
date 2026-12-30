@@ -9,6 +9,6 @@
 
 # Display the links concept and one level of its children (the per-link
 # concepts with their attributes) to the KB dump.
-DisplayKB(G("links"),1);
+DisplayKB(G.links,1);
 
 @@CODE

@@ -10,5 +10,5 @@
 
 # Fetch (creating if needed) the "Links" concept under the KB root; each
 # link found later becomes a child concept of G("links").
-G("links") = getconcept(findroot(),"Links");
+G.links = getconcept(findroot(),"Links");
 @@CODE

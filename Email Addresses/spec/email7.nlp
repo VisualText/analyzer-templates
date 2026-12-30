@@ -10,8 +10,8 @@
 # G("email") and copy the parsed fields (local/domain/tld/country) onto it.
 @PATH _ROOT _LINE
 @POST
-N("con",1) = MakeCountCon(G("email"),"email");   # new "email##" KB concept, kept on the node
-AddAttrs(N(1));                                    # attach local/domain/tld/country to it
+N1.con = MakeCountCon(G.email,"email");   # new "email##" KB concept, kept on the node
+AddAttrs(N1);                                    # attach local/domain/tld/country to it
 @RULES
 _xNIL <-
     _email
