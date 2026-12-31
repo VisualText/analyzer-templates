@@ -216,7 +216,7 @@ CountName(L.con,L.root,L.pad)
 	L.count = IncrementCount(L.con,L.root);
 	if (L.pad)
 	{
-		L.pad = RepeatStr(L.pad-strlength(str(L.count)),"0");
+		L.pad = RepeatStr(L.pad - strlength(str(L.count)),"0");
 	}
 	else
 	{
@@ -355,13 +355,13 @@ DisplayKBRecurse(L.file,L.parent,L.level,L."display type")
 	L.con = down(L.parent);
 	while (L.con)
 	{
-		L.file << SpacesStr(L.level+1) << conceptname(L.con);
+		L.file << SpacesStr(L.level + 1) << conceptname(L.con);
 		DisplayAttributes(L.file,L.con,L."display type",L.level);
 		L.file << "\n";
 		if (down(L.con))
 		{
 			L.lev = 1;
-			DisplayKBRecurse(L.file,L.con,L.level+L.lev,L."display type");
+			DisplayKBRecurse(L.file,L.con,L.level + L.lev,L."display type");
 		}
 		L.con = next(L.con);
 	}
@@ -385,7 +385,7 @@ DisplayAttributes(L.file,L.con,L."display type",L.level)
 		if (L."display type" == 1)
 		{
 			if (!L."first attr") L.file << "\n";
-			L.file << SpacesStr(L.level+2);
+			L.file << SpacesStr(L.level + 2);
 		}
 		L.name = attrname(L.attrs);
 		L.file << QuoteIfNeeded(L.name) << "=";
@@ -523,7 +523,7 @@ JsonKBRecurse(L.file,L.parent,L.level)
 			}
 			else if (L."in array")
 			{
-				L.file << "\n" << SpacesStr(L.level+1) << "],\n";
+				L.file << "\n" << SpacesStr(L.level + 1) << "],\n";
 				L."in array" = 0;
 			}
 			else if (L.concount)
@@ -540,41 +540,41 @@ JsonKBRecurse(L.file,L.parent,L.level)
 		{
 			if (!L.continues)
 			{
-				L.file << SpacesStr(L.level+1) << JsonStr(L.concount) << ": [\n";
+				L.file << SpacesStr(L.level + 1) << JsonStr(L.concount) << ": [\n";
 				L."in array" = 1;
 				L."array base" = L.concount;
 			}
-			L.file << SpacesStr(L.level+2) << "{\n";
-			L.file << SpacesStr(L.level+3) << "\"id\": \"" << L.connum << "\"";
+			L.file << SpacesStr(L.level + 2) << "{\n";
+			L.file << SpacesStr(L.level + 3) << "\"id\": \"" << L.connum << "\"";
 			L."has attrs" = JsonHasAttributes(L.con);
 			if (L."has attrs")
 			{
 				L.file << ",\n";
-				JsonAttributes(L.file,L.con,L.level+2);
+				JsonAttributes(L.file,L.con,L.level + 2);
 			}
 			if (down(L.con))
 			{
 				L.file << ",\n";
-				JsonKBRecurse(L.file,L.con,L.level+2);
+				JsonKBRecurse(L.file,L.con,L.level + 2);
 			}
 			else
 			{
-				L.file << "\n" << SpacesStr(L.level+2) << "}";
+				L.file << "\n" << SpacesStr(L.level + 2) << "}";
 			}
 
 		}
 		else
 		{
-			L.file << SpacesStr(L.level+1) << JsonStr(L.name) << ": {\n";
-			L."has attrs" = JsonAttributes(L.file,L.con,L.level+1);
+			L.file << SpacesStr(L.level + 1) << JsonStr(L.name) << ": {\n";
+			L."has attrs" = JsonAttributes(L.file,L.con,L.level + 1);
 			if (down(L.con))
 			{
 				if (L."has attrs") L.file << ",\n";
-				JsonKBRecurse(L.file,L.con,L.level+1);
+				JsonKBRecurse(L.file,L.con,L.level + 1);
 			}
 			else
 			{
-				L.file << "\n" << SpacesStr(L.level+1) << "}";
+				L.file << "\n" << SpacesStr(L.level + 1) << "}";
 			}
 		}
 
@@ -583,7 +583,7 @@ JsonKBRecurse(L.file,L.parent,L.level)
 	}
 	if (L."in array")
 	{
-		L.file << "\n" << SpacesStr(L.level+1) << "]";
+		L.file << "\n" << SpacesStr(L.level + 1) << "]";
 	}
 	L.file << "\n" << SpacesStr(L.level) << "}";
 }
@@ -631,7 +631,7 @@ JsonAttributes(L.file,L.con,L.level)
 				L.file << ",\n";
 			}
 
-			L.file << SpacesStr(L.level+1) << JsonStr(L.name) << ": ";
+			L.file << SpacesStr(L.level + 1) << JsonStr(L.name) << ": ";
 			L.type = attrtype(L.con,L.name);
 
 			# NOTE: Only handling one value for now
@@ -697,7 +697,7 @@ SeparateConCount(L.conname)
 	}
 	if (L.i == L.last) return 0;
 
-	G.connum = strpiece(L.conname,L.i+1,L.last);
+	G.connum = strpiece(L.conname,L.i + 1,L.last);
 	return strpiece(L.conname,0,L.i);
 }
 
