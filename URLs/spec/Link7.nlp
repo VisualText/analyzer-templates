@@ -24,5 +24,5 @@ X3.con = MakeCountCon(G.links,"link");	# new "link" concept in the KB
 AddAttrs(X3,N1.$text);					# attach parsed fields + text
 @RULES
 _xNIL <-
-	_xWILD [fail =(_xEND)]	### (1) any remaining link tokens up to end
+	_xWILD [fail=(_xEND)]	### (1) any remaining link tokens up to end
 	@@
