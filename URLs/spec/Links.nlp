@@ -23,11 +23,11 @@ S.country = N4.$text;
 S.countryname = N4.country;
 single();
 @RULES
-_domain<-
-	\.	### (1) leading dot
-	_xALPHA
-	\.
-	_xALPHA
+_domain <-
+	\.		### (1) leading dot
+	_xALPHA	### (2)
+	\.		### (3)
+	_xALPHA	### (4)
 	@@
 
 # Case: ".cc" where the token is a known country code (e.g. .aero, .uk).
@@ -39,9 +39,9 @@ S.domain = N2.$text;
 S.countryname = N2.country;
 single();
 @RULES
-_domain<-
-	\.	### (1) leading dot
-	_xALPHA
+_domain <-
+	\.		### (1) leading dot
+	_xALPHA	### (2)
 	@@
 
 # Case: ".name" where the token is a known generic domain word (.com, .org).
@@ -52,9 +52,9 @@ X.link = 1;
 S.domain = N2.$text;
 single();
 @RULES
-_domain<-
-	\.	### (1) leading dot
-	_xALPHA
+_domain <-
+	\.		### (1) leading dot
+	_xALPHA	### (2)
 	@@
 
 

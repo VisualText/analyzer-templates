@@ -61,12 +61,12 @@ X3.pagepath = N6.$text;
 
 @RULES
 _nameofsite <-
-	_xALPHA																			### (1) subdomain
-	\.																				### (2) dot
-	_xWILD [min =1 max=0 match=(_xALPHA _xNUM \-)]									### (3) domain name
-	_domain																			### (4) ".tld(.cc)" tail
-	\/
-	_xWILD [min =0 max=0 match=(_xALPHA _xNUM _domain \/ \@ \. \- \_ \$ \? \= \& \+ \! \* \' \( \))]	### (5) page path
+	_xALPHA																								### (1) subdomain
+	\.																									### (2) dot
+	_xWILD [min =1 max=0 match=(_xALPHA _xNUM \-)]														### (3) domain name
+	_domain																								### (4) ".tld(.cc)" tail
+	\/																									### (5)
+	_xWILD [min =0 max=0 match=(_xALPHA _xNUM _domain \/ \@ \. \- \_ \$ \? \= \& \+ \! \* \' \( \))]	### (6) page path
 	@@
 
 # Same "sub.domain.tld/path" shape as above (duplicate rule kept for the
@@ -87,12 +87,12 @@ X3.pagepath = N6.$text;
 
 @RULES
 _nameofsite <-
-	_xALPHA																			### (1) subdomain
-	\.																				### (2) dot
-	_xWILD [min =1 max=0 match=(_xALPHA _xNUM \-)]									### (3) domain name
-	_domain																			### (4) ".tld(.cc)" tail
-	\/
-	_xWILD [min =0 max=0 match=(_xALPHA _xNUM _domain \/ \@ \. \- \_ \$ \? \= \& \+ \! \* \' \( \))]	### (5) page path
+	_xALPHA																								### (1) subdomain
+	\.																									### (2) dot
+	_xWILD [min =1 max=0 match=(_xALPHA _xNUM \-)]														### (3) domain name
+	_domain																								### (4) ".tld(.cc)" tail
+	\/																									### (5)
+	_xWILD [min =0 max=0 match=(_xALPHA _xNUM _domain \/ \@ \. \- \_ \$ \? \= \& \+ \! \* \' \( \))]	### (6) page path
 	@@
 # Host shape "domain.tail/path" with no subdomain: if the tail itself has
 # a second _domain it is treated as sub+tld, otherwise the single tail is
@@ -119,9 +119,9 @@ else
 X3.pagepath = N4.$text;
 
 @RULES
-_nameofsite <-																			### (2)
-	_xWILD [min =1 max=0 match=(_xALPHA _xNUM \-)]									### (3) domain name
-	_domain																			### (4) ".tld(.cc)" tail
-	\/
-	_xWILD [min =0 max=0 match=(_xALPHA _xNUM _domain \/ \@ \. \- \_ \$ \? \= \& \+ \! \* \' \( \))]	### (5) page path
+_nameofsite <-
+	_xWILD [min =1 max=0 match=(_xALPHA _xNUM \-)]														### (1) domain name
+	_domain																								### (2) ".tld(.cc)" tail
+	\/																									### (3)
+	_xWILD [min =0 max=0 match=(_xALPHA _xNUM _domain \/ \@ \. \- \_ \$ \? \= \& \+ \! \* \' \( \))]	### (4) page path
 	@@
