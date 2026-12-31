@@ -45,7 +45,7 @@ _email <-
 # and call CheckMore to absorb any further ".label" segments that follow.
 @POST
 S.local = N2.$text;
-S.domainname = N4.$text+"."+N6.$text+"."+N8.$text
+S.domainname = N4.$text + "." + N6.$text + "." + N8.$text
 S.non = 1;
 CheckMore(N8);                # tag any trailing ".label" tokens for later absorption
 single();
@@ -119,7 +119,7 @@ _email <-
 # Spelled-out three-label form with no country test: join the three labels
 # into a single domainname (flagged "nor").
 @POST
-S.domainname = N4.$text+"."+N8.$text+"."+N12.$text;
+S.domainname = N4.$text + "." + N8.$text + "." + N12.$text;
 S.nor = 1;                    # flag: spelled-out three-label variant
 single();
 

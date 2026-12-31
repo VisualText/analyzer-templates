@@ -98,7 +98,7 @@ StreetName(L.node,L.add)
 		}
 		else
 			L.pre = pnprev(L.pre);
-		L.count = L.count+1;
+		L.count = L.count + 1;
 	}
 }
 # CheckName: emit every attribute name/value pair of a single address concept
@@ -142,14 +142,14 @@ XMLOut(L.out)
 	while (next(L.con))
 	{
 		L.out << "\t\t{" << "\n";
-		L.out << "\t\t\"" << "add-id" << "\":" << "\""+str(L.count)+"\""+",\n";
+		L.out << "\t\t\"" << "add-id" << "\":" << "\"" + str(L.count) + "\"" + ",\n";
 		CheckName(L.con,L.out);
 		L.out << "\t}," << "\n";
 		L.con = next(L.con);
 		L.count++;
 	}
 	L.out << "\t\t{" << "\n";
-	L.out << "\t\t\"" << "add-id" << "\":" << "\""+str(L.count)+"\""+",\n";
+	L.out << "\t\t\"" << "add-id" << "\":" << "\"" + str(L.count) + "\"" + ",\n";
 	CheckName(L.con,L.out);
 	L.out << "\t}" << "\n";
 	L.con = next(L.con);
