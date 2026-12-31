@@ -17,11 +17,11 @@ X2.type = "RuralRoute";
 
 @RULES
 _ruralroute <-
-	RR		### (1) the "RR" keyword
-	_xNUM	### (2) the route number
+	RR										### (1) the "RR" keyword
+	_xNUM									### (2) the route number
 	_xWILD [min=0 max=1 match=(_xCAPLET)]	### (3) optional route letter
-	BOX		### (3) the "BOX" keyword
-	_xNUM	### (4) the box number
+	BOX										### (4) the "BOX" keyword
+	_xNUM									### (5) the box number
 	_xWILD [min=0 max=1 match=(_xCAPLET)]	### (6) optional box letter
 	@@
 
@@ -34,11 +34,11 @@ X2.type =  "HighwayContract";
 
 @RULES
 _highwayContract <-
-	HC		### (1) the "HC" keyword
-	_xNUM	### (2) the contract number
+	HC										### (1) the "HC" keyword
+	_xNUM									### (2) the contract number
 	_xWILD [min=0 max=1 match=(_xCAPLET)]	### (3) optional letter
-	BOX		### (3) the "BOX" keyword
-	_xNUM	### (4) the box number
+	BOX										### (4) the "BOX" keyword
+	_xNUM									### (5) the box number
 	_xWILD [min=0 max=1 match=(_xCAPLET)]	### (6) optional box letter
 	@@
 
@@ -49,10 +49,10 @@ X2.type = "post"
 
 @RULES
 _postbox <-
-	PO										### the "PO" keyword
-	BOX										### (1) the "BOX" keyword
-	_xNUM									### (2) the box number
-	_xWILD [min=0 max=1 match=(_xCAPLET)]	### (3) optional box letter
+	PO										### (1) the "PO" keyword
+	BOX										### (2) the "BOX" keyword
+	_xNUM									### (3) the box number
+	_xWILD [min=0 max=1 match=(_xCAPLET)]	### (4) optional box letter
 	@@
 
 # State (spelled out, KB "state" attribute) directly before the pincode: record
@@ -62,7 +62,7 @@ _postbox <-
 @POST
 X2.state=N1.state;
 if(strequal(str(N1.abbrev),"ne"))
-N.direction=0;
+	N.direction=0;
 FindCity(N1,X2);
 
 @RULES

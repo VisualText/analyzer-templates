@@ -25,9 +25,9 @@ _pincode <-
 # A bare number qualifies as a pincode only if 5-7 characters long.
 @CHECK
 if(strlength(N1.$text)>=5&&strlength(N1.$text)<=7)
-succeed();
+	succeed();
 else
-fail();
+	fail();
 @POST
 N.pin=1;
 "output.txt" << N1.$text<<" "<<strlength(N1.$text) << "\n";

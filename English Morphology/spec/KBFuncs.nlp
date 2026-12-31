@@ -12,16 +12,20 @@
 # General functions
 ###############################################
 
-AddUniqueCon(L.concept,L.name) {
+AddUniqueCon(L.concept,L.name)
+{
 	L.con = findconcept(L.concept,L.name);
 	if (!L.con) L.con = makeconcept(L.concept,L.name);
 	return L.con;
 }
 
-AddUniqueStr(L.concept,L.attr,L.value) {
-	if (L.value) {
+AddUniqueStr(L.concept,L.attr,L.value)
+{
+	if (L.value)
+	{
 		L.val = AttrValues(L.concept,L.attr);
-		while (L.val) {
+		while (L.val)
+		{
 			L.str = getstrval(L.val);
 			if (L.str == L.value)
 				return 0;
@@ -33,10 +37,13 @@ AddUniqueStr(L.concept,L.attr,L.value) {
 	return 0;
 }
 
-AddUniqueNum(L.concept,L.attr,L.value) {
-	if (L.value) {
+AddUniqueNum(L.concept,L.attr,L.value)
+{
+	if (L.value)
+	{
 		L.val = AttrValues(L.concept,L.attr);
-		while (L.val) {
+		while (L.val)
+		{
 			L.num = getnumval(L.val);
 			if (L.num == L.value)
 				return 0;
@@ -48,10 +55,12 @@ AddUniqueNum(L.concept,L.attr,L.value) {
 	return 0;
 }
 
-AddUniqueConVal(L.concept,L.attr,L.value) {
+AddUniqueConVal(L.concept,L.attr,L.value)
+{
 	"unique.txt" << L.attr << " " << conceptpath(L.concept) << " ==> " << L.attr << " -- " << conceptpath(L.value) << "\n";
 	L.val = AttrValues(L.concept,L.attr);
-	while (L.val) {
+	while (L.val)
+	{
 		L.con = getconval(L.val);
 		"unique.txt" << conceptname(L.con) << "\n";
 		if (conceptpath(L.con) == conceptpath(L.value))
@@ -62,11 +71,13 @@ AddUniqueConVal(L.concept,L.attr,L.value) {
 	return 1;
 }
 
-PathToConcept(L.parent,L.hier) {
+PathToConcept(L.parent,L.hier)
+{
 	L.cons = split(L.hier," ");
 	L.i = 0;
 	L.con = L.parent;
-	while (L.cons[L.i]) {
+	while (L.cons[L.i])
+	{
 		L.c = L.cons[L.i];
 		L.name = strsubst(L.c,"\"",0);
 		if (L.name != "concept")
@@ -76,121 +87,149 @@ PathToConcept(L.parent,L.hier) {
 	return L.con;
 }
 
-CopyAttr(L.from,L.to,L.attr) {
+CopyAttr(L.from,L.to,L.attr)
+{
 	L."from value" = strval(L.from,L.attr);
-	if (L."from value") {
+	if (L."from value")
+	{
 		L."to value" = strval(L.to,L.attr);
 		if (L."from value" && !L."to value")
 			addstrval(L.to,L.attr,L."from value");
 	}
 }
 
-CopyAttrNew(L.from,L.to,L."attr from",L."attr to") {
+CopyAttrNew(L.from,L.to,L."attr from",L."attr to")
+{
 	L."from value" = strval(L.from,L."attr from");
-	if (L."from value") {
+	if (L."from value")
+	{
 		L."to value" = strval(L.to,L."attr to");
 		if (L."from value" && !L."to value")
 			addstrval(L.to,L."attr to",L."from value");
 	}
 }
 
-CopyConAttr(L.from,L.to,L.attr) {
+CopyConAttr(L.from,L.to,L.attr)
+{
 	L."from value" = conval(L.from,L.attr);
-	if (L."from value") {
+	if (L."from value")
+	{
 		L."to value" = conval(L.to,L.attr);
 		if (L."from value" && !L."to value")
-			addconval(L.to,L.attr,L."from value");	
+			addconval(L.to,L.attr,L."from value");
 	}
 }
 
-CopyConAttrs(L.from,L.to) {
+CopyConAttrs(L.from,L.to)
+{
 	L.attrs = findattrs(L.from);
-	while (L.attrs) {
+	while (L.attrs)
+	{
 		L.vals = attrvals(L.attrs);
 		L.name = attrname(L.attrs);
 		L.type = attrtype(L.from,L.name);
 
-		while (L.vals) {
-			if (L.type == 1) {
+		while (L.vals)
+		{
+			if (L.type == 1)
+			{
 				addnumval(L.to,L.name,getnumval(L.vals));
-			} else if (L.type == 2) {
+			} else if (L.type == 2)
+			{
 				addconval(L.to,L.name,getconval(L.vals));
-			} else if (L.type == 3) {
+			} else if (L.type == 3)
+			{
 				addnumval(L.to,L.name,getfltval(L.vals));
-			} else {
+			} else
+			{
 				addstrval(L.to,L.name,getstrval(L.vals));
 			}
 			L.vals = nextval(L.vals);
 		}
 		L.attrs = nextattr(L.attrs);
-	}		
+	}
 }
 
-AttrValues(L.con,L.attr) {
+AttrValues(L.con,L.attr)
+{
 	L.at = findattr(L.con,L.attr);
 	if (L.at)
 		return attrvals(L.at);
 	return 0;
 }
 
-ValCount(L.vals) {
-	while (L.vals) {
+ValCount(L.vals)
+{
+	while (L.vals)
+	{
 		L.count++;
 		L.vals = nextval(L.vals);
 	}
 	return L.count;
 }
 
-LastChild(L.parent) {
+LastChild(L.parent)
+{
 	L.child = down(L.parent);
-	while (L.child) {
+	while (L.child)
+	{
 		L.last = L.child;
 		L.child = next(L.child);
 	}
 	return L.last;
 }
 
-MakeCountCon(L.con,L."count name") {
+MakeCountCon(L.con,L."count name")
+{
 	L."count name" = CountName(L.con,L."count name",0);
 	return makeconcept(L.con,L."count name");
 }
 
-MakeCountConPad(L.con,L."count name",L.pad) {
+MakeCountConPad(L.con,L."count name",L.pad)
+{
 	L."count name" = CountName(L.con,L."count name",L.pad);
 	return makeconcept(L.con,L."count name");
 }
 
-IncrementCount(L.con,L.countname) {
+IncrementCount(L.con,L.countname)
+{
 	L.countname = L.countname + "_count";
 	L.count = numval(L.con,L.countname);
-	if (L.count) {
+	if (L.count)
+	{
 		L.count = L.count + 1;
 		replaceval(L.con,L.countname,L.count);
-	} else {
+	} else
+	{
 		addnumval(L.con,L.countname,1);
 		L.count = 1;
 	}
 	return L.count;
 }
 
-CountName(L.con,L.root,L.pad) {
+CountName(L.con,L.root,L.pad)
+{
 	L.count = IncrementCount(L.con,L.root);
-	if (L.pad) {
+	if (L.pad)
+	{
 		L.pad = RepeatStr(L.pad-strlength(str(L.count)),"0");
-	} else {
+	} else
+	{
 		L.pad = 0;
 	}
 	return L.root + L.pad + str(L.count);
 }
 
-StripEndDigits(L.name) {
+StripEndDigits(L.name)
+{
 	# "item12" -> "item".  A name with no trailing digits comes back whole,
 	# an all-digit name gives 0.  Positions only count up from 0, so a short
 	# name never reaches a negative strpiece position (which counts from the
 	# end since engine 4.2.15).
 	if (strisdigit(L.name)) return 0;
 	L.i = strlength(L.name) - 1;
-	while (L.i > 0 && strisdigit(strpiece(L.name,L.i,L.i))) {
+	while (L.i > 0 && strisdigit(strpiece(L.name,L.i,L.i)))
+	{
 		L.i--;
 	}
 	return strpiece(L.name,0,L.i);
@@ -200,30 +239,38 @@ StripEndDigits(L.name) {
 # KB Dump Functipns
 ###############################################
 
-DumpKB(L.con,L.file) {
+DumpKB(L.con,L.file)
+{
 	L.dir = G.$apppath + "/kb/";
 	L.filename = L.dir + L.file + ".kb";
-	if (!kbdumptree(L.con,L.filename)) {
+	if (!kbdumptree(L.con,L.filename))
+	{
 		"kb.txt" << "FAILED dump: " << L.filename << "\n";
-	} else {
+	} else
+	{
 		"kb.txt" << "DUMPED: " << L.filename << "\n";
 	}
 }
 
-TakeKB(L.filename) {
+TakeKB(L.filename)
+{
 	L.path = G.$apppath + "/kb/" + L.filename + ".kb";
 	"kb.txt" << "Taking: " << L.path << "\n";
-	if (take(L.path)) {
+	if (take(L.path))
+	{
 		"kb.txt" << "  Taken successfully: " << L.path << "\n";
-	} else {
-		"kb.txt" << "  Taken FAILED: " << L.path << "\n";		
+	} else
+	{
+		"kb.txt" << "  Taken FAILED: " << L.path << "\n";
 	}
-} 
+}
 
-ChildCount(L.con) {
+ChildCount(L.con)
+{
 	L.count = 0;
 	L.child = down(L.con);
-	while (L.child) {
+	while (L.child)
+	{
 		L.count++;
 		L.child = next(L.child);
 	}
@@ -241,57 +288,69 @@ ChildCount(L.con) {
 #      2 compact without ellipses on long attr values
 ###############################################
 
-SaveToKB(L.con,L.name) {
-    L.filepath = G.$kbpath + L.name + ".kbb";
-    L.file = openfile(L.filepath);
-    SaveKB(L.file,L.con,2);
-    closefile(L.file);
+SaveToKB(L.con,L.name)
+{
+	L.filepath = G.$kbpath + L.name + ".kbb";
+	L.file = openfile(L.filepath);
+	SaveKB(L.file,L.con,2);
+	closefile(L.file);
 }
 
-SaveKB(L.file,L."top con",L."display type") {
+SaveKB(L.file,L."top con",L."display type")
+{
 	DisplayKBRecurse(L.file,L."top con",0,L."display type");
 	L.file << "\n";
 	return L."top con";
 }
 
-DisplayKB(L."top con",L."display type") {
+DisplayKB(L."top con",L."display type")
+{
 	L.file = DisplayFileName();
 	DisplayKBRecurse(L.file,L."top con",0,L."display type");
 	L.file << "\n";
 	return L."top con";
 }
 
-KBHeader(L.text) {
+KBHeader(L.text)
+{
 	L.file = DisplayFileName();
 	L.file << "#######################\n";
 	L.file << "#  " << L.text << "\n";
 	L.file << "#######################\n\n";
 }
 
-DisplayFileName() {
-	if (num(G.$passnum) < 10) {
+DisplayFileName()
+{
+	if (num(G.$passnum) < 10)
+	{
 		L.file = "ana00" + str(G.$passnum);
-	}else if (num(G.$passnum) < 100) {
+	}else if (num(G.$passnum) < 100)
+	{
 		L.file = "ana0" + str(G.$passnum);
-	} else {
+	} else
+	{
 		L.file = "ana" + str(G.$passnum);
 	}
 	L.file = L.file + ".kbb";
 	return L.file;
 }
 
-DisplayKBRecurse(L.file,L.parent,L.level,L."display type") {
-	if (L.level == 0) {
+DisplayKBRecurse(L.file,L.parent,L.level,L."display type")
+{
+	if (L.level == 0)
+	{
 		L.file << conceptname(L.parent);
 		DisplayAttributes(L.file,L.parent,L."display type",L.level);
 		L.file << "\n";
 	}
 	L.con = down(L.parent);
-	while (L.con) {
+	while (L.con)
+	{
 		L.file << SpacesStr(L.level+1) << conceptname(L.con);
 		DisplayAttributes(L.file,L.con,L."display type",L.level);
 		L.file << "\n";
-		if (down(L.con)) {
+		if (down(L.con))
+		{
 			L.lev = 1;
 			DisplayKBRecurse(L.file,L.con,L.level+L.lev,L."display type");
 		}
@@ -299,19 +358,23 @@ DisplayKBRecurse(L.file,L.parent,L.level,L."display type") {
 	}
 }
 
-DisplayAttributes(L.file,L.con,L."display type",L.level) {
+DisplayAttributes(L.file,L.con,L."display type",L.level)
+{
 	L.attrs = findattrs(L.con);
 	if (L.attrs) L.file << ": ";
 	if (L."display type" == 1 && L.attrs) L.file << "\n";
 	L."first attr" = 1;
-	
-	while (L.attrs) {
+
+	while (L.attrs)
+	{
 		L.vals = attrvals(L.attrs);
 		L.count = ValCount(L.vals);
-		if (L."display type" != 1 && !L."first attr") {
+		if (L."display type" != 1 && !L."first attr")
+		{
 			L.file << ", ";
 		}
-		if (L."display type" == 1) {
+		if (L."display type" == 1)
+		{
 			if (!L."first attr") L.file << "\n";
 			L.file << SpacesStr(L.level+2);
 		}
@@ -320,29 +383,35 @@ DisplayAttributes(L.file,L.con,L."display type",L.level) {
 		L.first = 1;
 		L.type = attrtype(L.con,L.name);
 
-		while (L.vals) {
+		while (L.vals)
+		{
 			if (!L.first)
 				L.file << ",";
 			else if (L.type != 2 && L.count > 1)
 				L.file << "[";
 
-			if (L.type == 1) {
+			if (L.type == 1)
+			{
 				L.num = getnumval(L.vals);
 				L.file << str(L.num);
 
-			} else if (L.type == 2) {
+			} else if (L.type == 2)
+			{
 				if (L.first)
 					L.file << "[";
 				L.c = getconval(L.vals);
 				L.file << conceptpath(L.c);
 
-			} else if (L.type == 3) {
+			} else if (L.type == 3)
+			{
 				L.flt = getfltval(L.vals);
 				L.file << str(L.flt);
 
-			} else {
+			} else
+			{
 				L.val = getstrval(L.vals);
-				if (L."display type" == 0 && strlength(L.val) > 20) {
+				if (L."display type" == 0 && strlength(L.val) > 20)
+				{
 					L.shorty = strpiece(L.val,0,20);
 					L.val = L.shorty + "...";
 				}
@@ -351,7 +420,7 @@ DisplayAttributes(L.file,L.con,L."display type",L.level) {
 			L.first = 0;
 			L.vals = nextval(L.vals);
 		}
-		
+
 		if (L.type == 2 || L.count > 1)
 			L.file << "]";
 		L."first attr" = 0;
@@ -359,7 +428,8 @@ DisplayAttributes(L.file,L.con,L."display type",L.level) {
 	}
 }
 
-QuoteIfNeeded(L.str) {
+QuoteIfNeeded(L.str)
+{
 	if (!L.str)
 		return 0;
 	L.new = strsubst(L.str,"\"","\\\"");
@@ -370,25 +440,30 @@ QuoteIfNeeded(L.str) {
 
 # Because NLP++ doesn't allow for empty strings,
 # this function can only be called with "num" >= 1
-SpacesStr(L.num) {
-    return RepeatStr(L.num,"  ");
+SpacesStr(L.num)
+{
+	return RepeatStr(L.num,"  ");
 }
 
-RepeatStr(L.num,L.str) {
-    L.n = 1;
+RepeatStr(L.num,L.str)
+{
+	L.n = 1;
 	L.spaces = L.str;
-	while (L.n < L.num) {
+	while (L.n < L.num)
+	{
 		L.spaces = L.spaces + L.str;
 		L.n++;
 	}
 	return L.spaces;
 }
 
-PadStr(L."num str",L."pad str",L."pad len") {
+PadStr(L."num str",L."pad str",L."pad len")
+{
 	L.len = strlength(L."num str");
 	L.pad = 0;
 	L."to pad" = L."pad len" - L.len;
-	while (L.i++ < L."to pad") {
+	while (L.i++ < L."to pad")
+	{
 		L.pad = L.pad + L."pad str";
 	}
 	L.padded = L.pad + L."num str";
@@ -399,13 +474,15 @@ PadStr(L."num str",L."pad str",L."pad len") {
 # JSON FUNCTIONS
 ###############################################
 
-JsonKB(L.file,L.con) {
+JsonKB(L.file,L.con)
+{
 	L.file << "{\n" << SpacesStr(1) << "\"" << conceptname(L.con) << "\": {\n";
 	JsonKBRecurse(L.file,L.con,1);
 	L.file << "\n}\n";
 }
 
-JsonKBRecurse(L.file,L.parent,L.level) {
+JsonKBRecurse(L.file,L.parent,L.level)
+{
 	# The separator is written before each child, once it is known what the
 	# child is.  Writing it after put the comma inside an array that a plain
 	# sibling then closed, which was not JSON.  A counted child with a new
@@ -414,31 +491,40 @@ JsonKBRecurse(L.file,L.parent,L.level) {
 	L.first = 1;
 	L."in array" = 0;
 	L."array base" = 0;
-	while (L.con) {
+	while (L.con)
+	{
 		L.name = conceptname(L.con);
 		L.concount = SeparateConCount(L.name);
 		L.connum = G.connum;
 		L.continues = 0;
-		if (L.concount && L."in array") {
+		if (L.concount && L."in array")
+		{
 			if (L.concount == L."array base")
 				L.continues = 1;
 		}
 
-		if (!L.first) {
-			if (L.continues) {
+		if (!L.first)
+		{
+			if (L.continues)
+			{
 				L.file << ",\n";
-			} else if (L."in array") {
+			} else if (L."in array")
+			{
 				L.file << "\n" << SpacesStr(L.level+1) << "],\n";
 				L."in array" = 0;
-			} else if (L.concount) {
+			} else if (L.concount)
+			{
 				L.file << ",";
-			} else {
+			} else
+			{
 				L.file << ",\n";
 			}
 		}
 
-		if (L.concount) {
-			if (!L.continues) {
+		if (L.concount)
+		{
+			if (!L.continues)
+			{
 				L.file << SpacesStr(L.level+1) << JsonStr(L.concount) << ": [\n";
 				L."in array" = 1;
 				L."array base" = L.concount;
@@ -446,24 +532,30 @@ JsonKBRecurse(L.file,L.parent,L.level) {
 			L.file << SpacesStr(L.level+2) << "{\n";
 			L.file << SpacesStr(L.level+3) << "\"id\": \"" << L.connum << "\"";
 			L."has attrs" = JsonHasAttributes(L.con);
-			if (L."has attrs") {
+			if (L."has attrs")
+			{
 				L.file << ",\n";
 				JsonAttributes(L.file,L.con,L.level+2);
 			}
-			if (down(L.con)) {
+			if (down(L.con))
+			{
 				L.file << ",\n";
 				JsonKBRecurse(L.file,L.con,L.level+2);
-			} else {
+			} else
+			{
 				L.file << "\n" << SpacesStr(L.level+2) << "}";
 			}
 
-		} else {
+		} else
+		{
 			L.file << SpacesStr(L.level+1) << JsonStr(L.name) << ": {\n";
 			L."has attrs" = JsonAttributes(L.file,L.con,L.level+1);
-			if (down(L.con)) {
+			if (down(L.con))
+			{
 				if (L."has attrs") L.file << ",\n";
 				JsonKBRecurse(L.file,L.con,L.level+1);
-			} else {
+			} else
+			{
 				L.file << "\n" << SpacesStr(L.level+1) << "}";
 			}
 		}
@@ -471,17 +563,20 @@ JsonKBRecurse(L.file,L.parent,L.level) {
 		L.con = next(L.con);
 		L.first = 0;
 	}
-	if (L."in array") {
+	if (L."in array")
+	{
 		L.file << "\n" << SpacesStr(L.level+1) << "]";
 	}
 	L.file << "\n" << SpacesStr(L.level) << "}";
 }
 
-JsonHasAttributes(L.con) {
+JsonHasAttributes(L.con)
+{
 	# Would JsonAttributes write anything?  An array element writes its "id"
 	# first and needs to know whether a comma follows it.
 	L.attrs = findattrs(L.con);
-	while (L.attrs) {
+	while (L.attrs)
+	{
 		L."count con" = IsCountCon(attrname(L.attrs),L.con);
 		if (!L."count con") return 1;
 		L.attrs = nextattr(L.attrs);
@@ -489,25 +584,31 @@ JsonHasAttributes(L.con) {
 	return 0;
 }
 
-JsonAttributes(L.file,L.con,L.level) {
+JsonAttributes(L.file,L.con,L.level)
+{
 	L.attrs = findattrs(L.con);
-	if (!L.attrs) {
+	if (!L.attrs)
+	{
 		return 0;
 	}
 
 	L."first attr" = 1;
 	L.first = 1;
 	L."has attrs" = 0;
-	
-	while (L.attrs) {
+
+	while (L.attrs)
+	{
 		L.name = attrname(L.attrs);
-		if (IsCountCon(L.name,L.con)) {
+		if (IsCountCon(L.name,L.con))
+		{
 			L.nothing = 0;
-		} else {
+		} else
+		{
 			L."has attrs" = 1;
 			L.vals = attrvals(L.attrs);
 			L.count = ValCount(L.vals);
-			if (!L."first attr") {
+			if (!L."first attr")
+			{
 				L.file << ",\n";
 			}
 
@@ -517,43 +618,49 @@ JsonAttributes(L.file,L.con,L.level) {
 			# NOTE: Only handling one value for now
 
 			# while (L("vals")) {
-				# if (L("type") != 2 && L("count") > 1)
-				# 	L("file") << "[";
+			# if (L("type") != 2 && L("count") > 1)
+			# 	L("file") << "[";
 
-				if (L.type == 1) {
-					L.num = getnumval(L.vals);
-					L.file << JsonStr(str(L.num));
+			if (L.type == 1)
+			{
+				L.num = getnumval(L.vals);
+				L.file << JsonStr(str(L.num));
 
-				} else if (L.type == 2) {
-					L.c = getconval(L.vals);
-					L.file << JsonStr(conceptpath(L.c));
+			} else if (L.type == 2)
+			{
+				L.c = getconval(L.vals);
+				L.file << JsonStr(conceptpath(L.c));
 
-				} else if (L.type == 3) {
-					L.flt = getfltval(L.vals);
-					L.file << JsonStr(str(L.flt));
+			} else if (L.type == 3)
+			{
+				L.flt = getfltval(L.vals);
+				L.file << JsonStr(str(L.flt));
 
-				} else {
-					L.val = getstrval(L.vals);
-					L.file << JsonStr(str(L.val));
-				}
-				L.first = 0;
-				L.vals = nextval(L.vals);
+			} else
+			{
+				L.val = getstrval(L.vals);
+				L.file << JsonStr(str(L.val));
+			}
+			L.first = 0;
+			L.vals = nextval(L.vals);
 			# }
-			L."first attr" = 0;			
+			L."first attr" = 0;
 		}
-			
+
 		L.attrs = nextattr(L.attrs);
 	}
 	return L."has attrs";
 }
 
-JsonStr(L.str) {
+JsonStr(L.str)
+{
 	L.str = strsubst(L.str, "\\", "\\\\");
 	L.str = strsubst(L.str, "\"", "\\\"");
 	return "\"" + L.str + "\"";
 }
 
-SeparateConCount(L.conname) {
+SeparateConCount(L.conname)
+{
 	# "item12" -> "item", with G("connum") = "12".  Only the digits at the
 	# end count: "a1b2" is "a1b" and "2".  Returns 0 when the name does not
 	# end in digits or is all digits.
@@ -562,7 +669,8 @@ SeparateConCount(L.conname) {
 
 	L.last = strlength(L.conname) - 1;
 	L.i = L.last;
-	while (L.i > 0 && strisdigit(strpiece(L.conname,L.i,L.i))) {
+	while (L.i > 0 && strisdigit(strpiece(L.conname,L.i,L.i)))
+	{
 		L.i--;
 	}
 	if (L.i == L.last) return 0;
@@ -571,12 +679,15 @@ SeparateConCount(L.conname) {
 	return strpiece(L.conname,0,L.i);
 }
 
-IsCountCon(L.str,L.con) {
+IsCountCon(L.str,L.con)
+{
 	L.child = down(L.con);
 	L.first = L.str + "1";
-	while (L.child) {
+	while (L.child)
+	{
 		L.name = conceptname(L.child);
-		if (L.name == L.first) {
+		if (L.name == L.first)
+		{
 			return 1;
 		}
 		L.child = next(L.child);
@@ -588,15 +699,19 @@ IsCountCon(L.str,L.con) {
 # Ambiguity Functions
 ###############################################
 
-AmbigTrimPOS(L.node,L.pos) {
+AmbigTrimPOS(L.node,L.pos)
+{
 	L.meaning = pnvar(L.node,"meaning");
-	if (!L.meaning) {
+	if (!L.meaning)
+	{
 		return;
 	}
 	L.con = down(L.meaning);
-	while (L.con) {
+	while (L.con)
+	{
 		L.p = strval(L.con,"pos");
-		if (L.p == L.pos) {
+		if (L.p == L.pos)
+		{
 			AmbigCopyAttrs(L.con,L.node);
 			pnreplaceval(L.node,"pos num",1);
 			pnreplaceval(L.node,"meaning",L.con);
@@ -605,43 +720,54 @@ AmbigTrimPOS(L.node,L.pos) {
 	}
 
 	L.names = pnvarnames(L.node);
-	while (L.names[L.ii]) {
+	while (L.names[L.ii])
+	{
 		L.name = L.names[ L.ii ];
-		if (IsPOS(L.name) && L.name != L.pos) {
+		if (IsPOS(L.name) && L.name != L.pos)
+		{
 			pnremoveval(L.node,L.name);
 		}
 		L.ii++;
-    }
+	}
 }
 
-AmbigCopyAttrs(L.con,L.node) {
+AmbigCopyAttrs(L.con,L.node)
+{
 	L.attrs = findattrs(L.con);
-	
-	while (L.attrs) {
+
+	while (L.attrs)
+	{
 		L.vals = attrvals(L.attrs);
 		L.name = attrname(L.attrs);
 		L.type = attrtype(L.con,L.name);
 
-		if (L.name != "pos") {
-			while (L.vals) {
-				if (L.type == 1) {
+		if (L.name != "pos")
+		{
+			while (L.vals)
+			{
+				if (L.type == 1)
+				{
 					pnmakevar(L.node,L.name,getnumval(L.vals));
-				} else if (L.type == 2) {
+				} else if (L.type == 2)
+				{
 					pnmakevar(L.node,L.name,getconval(L.vals));
-				} else if (L.type == 3) {
+				} else if (L.type == 3)
+				{
 					pnmakevar(L.node,L.name,getfltval(L.vals));
-				} else {
+				} else
+				{
 					pnmakevar(L.node,L.name,getstrval(L.vals));
 				}
 				L.vals = nextval(L.vals);
-			}			
+			}
 		}
 
 		L.attrs = nextattr(L.attrs);
-	}		
+	}
 }
 
-IsPOS(L.pos) {
+IsPOS(L.pos)
+{
 	if (L.pos == "noun" || L.pos == "verb" || L.pos == "adj" || L.pos == "adv" || L.pos == "prep" || L.pos == "pron" || L.pos == "conj" || L.pos == "det" || L.pos == "num" || L.pos == "int" || L.pos == "art" || L.pos == "pro" || L.pos == "punct")
 		return 1;
 	return 0;
@@ -651,12 +777,14 @@ IsPOS(L.pos) {
 # DICTIONARY FUNCTIONS (These are no longer needed. Relics of the past.)
 ###############################################
 
-DictionaryStart() {
+DictionaryStart()
+{
 	G."attrs path" = G.$apppath + "\\kb\\user\\attrs.kb";
 	G.attrs = openfile(G."attrs path");
 }
 
-DictionaryWord(L.word,L.attrName,L.value,L.attrType) {
+DictionaryWord(L.word,L.attrName,L.value,L.attrType)
+{
 	addword(L.word);
 	addword(L.attrName);
 	G.attrs << "ind attr\n" << findwordpath(L.word) << "\n0\n";
@@ -670,45 +798,54 @@ DictionaryWord(L.word,L.attrName,L.value,L.attrType) {
 	G.attrs << "\nend ind\n\n";
 }
 
-DictionaryEnd() {
+DictionaryEnd()
+{
 	G.attrs << "\nquit\n\n";
 	closefile(G.attrs);
 }
 
-OrderByCount(L.words,L.order) {
-    L.done = 0;
-    L.sanity = 0;
-    while (!L.done) {
-        L.done = 1;
-        L.conmax = 0;
-        L.max = 0;
-        L.word = down(L.words);
-        while (L.word) {
-            L.check = numval(L.word,"checked");
-            if (!L.check) {
-                L.done = 0;
-                L.count = numval(L.word,"count");
-                if (L.count > L.max) {
-                    "max.txt" << conceptname(L.word) << " " << L.count << "\n";
-                    L.max = L.count;
-                    L.conmax = L.word;
-                }
-            }
-            L.word = next(L.word);
-        }
-        if (!L.done && L.conmax) {
-            L.word = conceptname(L.conmax);
-            L.con = makeconcept(L.order,L.word);
-            if (!spellword(L.word)) {
-                addnumval(L.con,"unknown",1);
-            }
-            addnumval(L.con,"count",L.max);
-            addnumval(L.conmax,"checked",1);
-        }
-        if (L.safety++ > 300) {
-            L.done = 1;
-        }
-    }
+OrderByCount(L.words,L.order)
+{
+	L.done = 0;
+	L.sanity = 0;
+	while (!L.done)
+	{
+		L.done = 1;
+		L.conmax = 0;
+		L.max = 0;
+		L.word = down(L.words);
+		while (L.word)
+		{
+			L.check = numval(L.word,"checked");
+			if (!L.check)
+			{
+				L.done = 0;
+				L.count = numval(L.word,"count");
+				if (L.count > L.max)
+				{
+					"max.txt" << conceptname(L.word) << " " << L.count << "\n";
+					L.max = L.count;
+					L.conmax = L.word;
+				}
+			}
+			L.word = next(L.word);
+		}
+		if (!L.done && L.conmax)
+		{
+			L.word = conceptname(L.conmax);
+			L.con = makeconcept(L.order,L.word);
+			if (!spellword(L.word))
+			{
+				addnumval(L.con,"unknown",1);
+			}
+			addnumval(L.con,"count",L.max);
+			addnumval(L.conmax,"checked",1);
+		}
+		if (L.safety++ > 300)
+		{
+			L.done = 1;
+		}
+	}
 }
 
 @@DECL

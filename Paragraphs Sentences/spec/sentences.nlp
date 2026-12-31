@@ -14,6 +14,6 @@
 
 @RULES
 _sentence <-
-    _xWILD [fail=(_endSent _BLANKLINE)]			### (1) sentence body, up to a boundary
-    _xWILD [one match=(_endSent _BLANKLINE)]	### (2) the boundary that closes the sentence
-    @@
+	_xWILD [fail=(_endSent _BLANKLINE)]			### (1) sentence body, up to a boundary
+	_xWILD [one match=(_endSent _BLANKLINE)]	### (2) the boundary that closes the sentence
+	@@

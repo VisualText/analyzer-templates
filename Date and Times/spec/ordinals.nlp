@@ -23,7 +23,21 @@ _ordinal <-
 # Recognize am/pm meridiem markers in both plain (am/pm)
 # and punctuated (a.m./p.m.) forms for later use by the times pass.
 @RULES
-_am <- am @@
-_pm <- pm @@
-_am <- a \. m \. @@
-_pm <- p \. m \. @@
+_am <-
+	am	### (1)
+	@@
+_pm <-
+	pm	### (1)
+	@@
+_am <-
+	a	### (1)
+	\.	### (2)
+	m	### (3)
+	\.	### (4)
+	@@
+_pm <-
+	p	### (1)
+	\.	### (2)
+	m	### (3)
+	\.	### (4)
+	@@

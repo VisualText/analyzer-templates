@@ -13,5 +13,5 @@ AddWord(N1);
 
 @RULES
 _xNIL <-
-	_xALPHA
+	_xALPHA	### (1)
 	@@

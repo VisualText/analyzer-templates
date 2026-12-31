@@ -18,12 +18,12 @@ single();
 
 @RULES
 _link <-
-	_xALPHA
-	\:
-	\/
-	\/		### (1) the "scheme://" prefix
-	_xWILD [min =1 max=0 match=(_xALPHA _xNUM \/ \@ \. \- \_ \$ \+ \! \* \' \( \) )]	### host + path characters before the domain tail
-	_domain ### (2) the recognized ".name(.cc)" domain tail
-	_xWILD [min =0 max=0 match=(_xALPHA _xNUM \/ \@ \. \- \_ \$ \+ \! \* \' \( \) )]	### trailing path / query characters
-	_xWILD [fail=( \n \r _xWHITE)]						### (3) run to whitespace/end of line
+	_xALPHA																			### (1)
+	\:																				### (2)
+	\/																				### (3)
+	\/																				### (4) the "scheme://" prefix
+	_xWILD [min =1 max=0 match=(_xALPHA _xNUM \/ \@ \. \- \_ \$ \+ \! \* \' \( \))]	### (5) host + path characters before the domain tail
+	_domain																			### (6) the recognized ".name(.cc)" domain tail
+	_xWILD [min =0 max=0 match=(_xALPHA _xNUM \/ \@ \. \- \_ \$ \+ \! \* \' \( \))]	### (7) trailing path / query characters
+	_xWILD [fail=(\n \r _xWHITE)]													### (8) run to whitespace/end of line
 	@@

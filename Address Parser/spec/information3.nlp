@@ -11,9 +11,9 @@
 # claimed as the street number by information2.
 @CHECK
 if(!pnvar(N2,"streetnum"))
-succeed();
+	succeed();
 else
-fail();
+	fail();
 @POST
 X2.housenum=N2.$text;
 @RULES
@@ -28,9 +28,9 @@ _xNIL <-
 <1,1> var("direction");
 @CHECK
 if(num(pnvar(N1,"direction"))==1)
-succeed();
+	succeed();
 else
-fail();
+	fail();
 @POST
 X2.direction=N2.attr;
 @RULES
