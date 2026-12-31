@@ -25,10 +25,10 @@ if (N2.countryname)
 X3.pagepath = N4.$text;
 
 @RULES
-_nameofsite <-																			### (2)
-	_xWILD [min =1 max=0 match=(_xALPHA _xNUM \-)]									### (3) domain name
-	_domain																			### (4) ".tld(.cc)" tail
-	\/
-	_xWILD [min =0 max=0 match=(_xALPHA _xNUM _domain \/ \@ \. \- \_ \$ \? \= \& \+ \! \* \' \( \))]	### (5) page path
+_nameofsite <-
+	_xWILD [min =1 max=0 match=(_xALPHA _xNUM \-)]														### (1) domain name
+	_domain																								### (2) ".tld(.cc)" tail
+	\/																									### (3)
+	_xWILD [min =0 max=0 match=(_xALPHA _xNUM _domain \/ \@ \. \- \_ \$ \? \= \& \+ \! \* \' \( \))]	### (4) page path
 	@@
 

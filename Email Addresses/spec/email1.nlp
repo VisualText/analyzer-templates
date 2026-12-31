@@ -31,14 +31,14 @@ single();
 
 @RULES
 _email <-
-	_xWILD [one match=(_xWHITE _xSTART \-)]
-	_xWILD [min =1 max=0 match=(_xALPHA _xNUM \. \- \_ \$ \* \' \( \) \! \# \% \& \+ \- \/ \= \? \^ \_ \{ \| \} \~)]
-	\@
-	_xWILD [min =1 max=0 match=(_xALPHA _xNUM \-  )]
-	\.
-	_xALPHA						### (3)
-	\.
-	_xALPHA
+	_xWILD [one match=(_xWHITE _xSTART \-)]																				### (1)
+	_xWILD [min =1 max=0 match=(_xALPHA _xNUM \. \- \_ \$ \* \' \( \) \! \# \% \& \+ \- \/ \= \? \^ \_ \{ \| \} \~)]	### (2)
+	\@																													### (3)
+	_xWILD [min =1 max=0 match=(_xALPHA _xNUM \-)]																		### (4)
+	\.																													### (5)
+	_xALPHA																												### (6)
+	\.																													### (7)
+	_xALPHA																												### (8)
 	@@
 
 # Same shape but no country match: join all three labels into one domainname
@@ -51,14 +51,14 @@ CheckMore(N8);                # tag any trailing ".label" tokens for later absor
 single();
 @RULES
 _email <-
-	_xWILD [one match=(_xWHITE _xSTART \-)]
-	_xWILD [min =1 max=0 match=(_xALPHA _xNUM \. \- \_ \$ \* \' \( \) \! \# \% \& \+ \- \/ \= \? \^ \_ \{ \| \} \~)]
-	\@
-	_xWILD [min =1 max=0 match=(_xALPHA _xNUM \-  )]
-	\.
-	_xALPHA						### (3)
-	\.
-	_xALPHA
+	_xWILD [one match=(_xWHITE _xSTART \-)]																				### (1)
+	_xWILD [min =1 max=0 match=(_xALPHA _xNUM \. \- \_ \$ \* \' \( \) \! \# \% \& \+ \- \/ \= \? \^ \_ \{ \| \} \~)]	### (2)
+	\@																													### (3)
+	_xWILD [min =1 max=0 match=(_xALPHA _xNUM \-)]																		### (4)
+	\.																													### (5)
+	_xALPHA																												### (6)
+	\.																													### (7)
+	_xALPHA																												### (8)
 	@@
 # Simple local@domain.tld: the single tld label must be a known domain/country.
 @CHECK
@@ -73,12 +73,12 @@ S.tld = N6.$text;   # tld label
 single();
 @RULES
 _email <-
-	_xWILD [one match=(_xWHITE _xSTART \-)]
-	_xWILD [min =1 max=0 match=(_xALPHA _xNUM \. \- \_ \$ \* \' \( \) \! \# \% \& \+ \- \/ \= \? \^ \_ \{ \| \} \~ )]
-	\@
-	_xWILD [min =1 max=0 match=(_xALPHA _xNUM  \- \_)]
-	\.
-	_xALPHA						### (3)
+	_xWILD [one match=(_xWHITE _xSTART \-)]																				### (1)
+	_xWILD [min =1 max=0 match=(_xALPHA _xNUM \. \- \_ \$ \* \' \( \) \! \# \% \& \+ \- \/ \= \? \^ \_ \{ \| \} \~)]	### (2)
+	\@																													### (3)
+	_xWILD [min =1 max=0 match=(_xALPHA _xNUM \- \_)]																	### (4)
+	\.																													### (5)
+	_xALPHA																												### (6)
 	@@
 ##
 # Spelled-out anti-spam form "domain dot label dot country" (the words "at" and
