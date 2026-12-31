@@ -1,0 +1,80 @@
+###############################################
+# FILE: region
+# SUBJ: Find the state and ZIP code that end an address
+# AUTH: David de Hilster
+# CREATED: 2026-12-31
+# MODIFIED:
+###############################################
+
+# The end is the most reliable part of a US address: a state, then a
+# ZIP code. The words "in", "or" and "me" are also state codes, and
+# "New York" and "Washington" are also cities. A state counts here
+# only by its place: right before the ZIP code.
+
+@NODES _ROOT
+
+# NY 10118    New York 10118    NY, 10118    Wash. 98109
+# A code in small letters (or 97701) is marked: the address pass
+# takes it only in an address that has no capitals at all.
+@CHECK
+if (!IsState(N1))
+	fail();
+
+@POST
+S.state = StateCode(N1);
+if (N1.state && !strisupper(N1.$text))
+	S.lower = 1;
+S.zip = N6.zip;
+S.zip4 = N6.zip4;
+single();
+
+@RULES
+_region <-
+	_state			### (1)
+	\. [opt]		### (2)
+	_xWHITE [star]	### (3)
+	\, [opt]		### (4)
+	_xWHITE [star]	### (5)
+	_zip			### (6)
+	@@
+
+# D.C. 20008    N.Y. 10118
+@CHECK
+L.word = dictfindword(strtolower(N1.$text + N3.$text));
+if (!L.word || !strval(L.word,"state"))
+	fail();
+
+@POST
+S.state = strtoupper(N1.$text + N3.$text);
+S.zip = N6.zip;
+S.zip4 = N6.zip4;
+single();
+
+@RULES
+_region <-
+	_xCAPLET		### (1)
+	\.				### (2)
+	_xCAPLET		### (3)
+	\. [opt]		### (4)
+	_xWHITE [star]	### (5)
+	_zip			### (6)
+	@@
+
+# ", IL." with no ZIP code: only a code in capitals after a comma,
+# at the end of a phrase. The address pass then asks for more proof.
+@CHECK
+if (!N3.state || !strisupper(N3.$text))
+	fail();
+
+@POST
+S.state = N3.$text;
+S.nozip = 1;
+singler(3,3);
+
+@RULES
+_region <-
+	\,													### (1)
+	_xWHITE [star]										### (2)
+	_state												### (3)
+	_xWILD [one lookahead match=(_xPUNCT \n \r _xEND)]	### (4)
+	@@

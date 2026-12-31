@@ -1,0 +1,42 @@
+###############################################
+# FILE: separators
+# SUBJ: Turn commas and line ends into separators
+# AUTH: David de Hilster
+# CREATED: 2026-12-31
+# MODIFIED:
+###############################################
+
+# The parts of an address are separated by commas or line ends:
+#
+#   4321 Oak St, Oakton, MD 12345        4321 OAK ST
+#                                        OAKTON MD 12345
+#
+# An empty line ends everything: an address never goes across one.
+
+@NODES _ROOT
+
+@RULES
+_sep <-
+	_xWILD [star match=(\  \t)]	### (1)
+	\,							### (2)
+	_xWHITE [star]				### (3)
+	@@
+
+_break <-
+	_xWILD [star match=(\  \t \r)]	### (1)
+	\n								### (2)
+	_xWILD [star match=(\  \t \r)]	### (3)
+	\n								### (4)
+	_xWHITE [star]					### (5)
+	@@
+
+@POST
+S.nl = 1;
+single();
+
+@RULES
+_sep <-
+	_xWILD [star match=(\  \t \r)]	### (1)
+	\n								### (2)
+	_xWILD [star match=(\  \t \r)]	### (3)
+	@@

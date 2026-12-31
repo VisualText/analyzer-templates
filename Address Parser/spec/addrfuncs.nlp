@@ -1,0 +1,479 @@
+###############################################
+# FILE: addrfuncs
+# SUBJ: Functions that check an address and take it apart
+# AUTH: David de Hilster
+# CREATED: 2026-12-31
+# MODIFIED:
+###############################################
+
+@DECL
+
+#---------------------------------------------------------------
+# Small tests on one node
+#---------------------------------------------------------------
+Text(L.node)
+{
+	return pnvar(L.node,"$text");
+}
+
+LastOf(L.first,L.last)
+{
+	if (L.last)
+		return L.last;
+	return L.first;
+}
+
+IsNum(L.node)
+{
+	return strisdigit(pnvar(L.node,"$text"));
+}
+
+# A word: a token of letters, or a node the dictionaries made of one
+# or more words (_state for "New York", _phrase for "South Africa").
+IsWord(L.node)
+{
+	L.name = pnname(L.node);
+	if (L.name == "_state" || L.name == "_phrase" || L.name == "_ordinal" || L.name == "_numword")
+		return 1;
+	return strisalpha(pnvar(L.node,"$text"));
+}
+
+IsCap(L.node)
+{
+	return strisupper(strpiece(pnvar(L.node,"$text"),0,0));
+}
+
+IsLetter(L.node)
+{
+	L.text = pnvar(L.node,"$text");
+	return strlength(L.text) == 1 && strisalpha(L.text);
+}
+
+# The marks inside a name: O'Neil, Winston-Salem
+IsJoiner(L.node)
+{
+	L.text = pnvar(L.node,"$text");
+	return L.text == "'" || L.text == "-" || L.text == "’";
+}
+
+IsOrdinalEnd(L.text)
+{
+	L.text = strtolower(L.text);
+	return L.text == "st" || L.text == "nd" || L.text == "rd" || L.text == "th";
+}
+
+#---------------------------------------------------------------
+# IsState: a state code (NY) or a name (New York, Calif).
+# The dictionary gives a code state="new york", and a name abbrev=NY.
+#---------------------------------------------------------------
+IsState(L.node)
+{
+	if (pnvar(L.node,"state"))
+		return 1;
+	return strlength(str(pnvar(L.node,"abbrev"))) == 2;
+}
+
+StateCode(L.node)
+{
+	if (pnvar(L.node,"state"))
+		return strtoupper(pnvar(L.node,"$text"));
+	return pnvar(L.node,"abbrev");
+}
+
+# N and E, when "E" has no space before it: N.E. or NE
+IsHalf(L.node,L.letters)
+{
+	L.text = strtolower(pnvar(L.node,"$text"));
+	return strlength(L.text) == 1 && strcontains(L.text,L.letters);
+}
+
+IsDotted(L.first,L.second)
+{
+	return IsHalf(L.first,"ns") && IsHalf(L.second,"ew") && pnvar(L.second,"NOSP");
+}
+
+# The words from L.first to L.last as they are in the text: St. Paul
+TextOf(L.first,L.last)
+{
+	L.str = 0;
+	for (L.node = L.first; L.node; L.node = pnnext(L.node))
+	{
+		L.text = pnvar(L.node,"$text");
+		if (!L.str)
+			L.str = L.text;
+		else if (pnvar(L.node,"NOSP"))
+			L.str = L.str + L.text;
+		else
+			L.str = L.str + " " + L.text;
+		if (L.node == L.last)
+			break;
+	}
+	return L.str;
+}
+
+RouteType(L.text)
+{
+	L.text = strtolower(L.text);
+	if (L.text == "rr" || L.text == "rural")
+		return "ruralroute";
+	if (L.text == "hc" || L.text == "highway")
+		return "highwaycontract";
+	return "military";
+}
+
+# NW for "NW", "nw" and "Northwest"
+Direction(L.node)
+{
+	L.text = pnvar(L.node,"$text");
+	if (strlength(L.text) <= 2)
+		return strtoupper(L.text);
+	return strtoupper(pnvar(L.node,"abbrev"));
+}
+
+# "Apt" or "#" with a number or letter after it
+IsUnitStart(L.node)
+{
+	return pnvar(L.node,"secdesignator") || pnvar(L.node,"$text") == "#";
+}
+
+IsUnitId(L.node)
+{
+	return IsNum(L.node) || IsLetter(L.node);
+}
+
+#---------------------------------------------------------------
+# Tokens: the nodes from L.first to L.last as an array, without the
+# periods of abbreviations (St. N.).
+# Count: how many there are. (One node is not an array, and none is 0.)
+#---------------------------------------------------------------
+Tokens(L.first,L.last)
+{
+	L.n = 0;
+	for (L.node = L.first; L.node; L.node = pnnext(L.node))
+	{
+		if (!(pnvar(L.node,"$text") == "."))
+		{
+			L.toks[L.n] = L.node;
+			L.n++;
+		}
+		if (L.node == L.last)
+			break;
+	}
+	return L.toks;
+}
+
+Count(L.toks)
+{
+	if (!L.toks)
+		return 0;
+	return arraylength(L.toks);
+}
+
+#---------------------------------------------------------------
+# Join: the text of tokens L.from up to, not including, L.to. A
+# token with NOSP had no space before it: "Winston" "-" "Salem".
+#---------------------------------------------------------------
+Join(L.toks,L.from,L.to)
+{
+	L.str = 0;
+	for (L.i = L.from; L.i < L.to; L.i++)
+	{
+		L.text = pnvar(L.toks[L.i],"$text");
+		if (!L.str)
+			L.str = L.text;
+		else if (pnvar(L.toks[L.i],"NOSP"))
+			L.str = L.str + L.text;
+		else
+			L.str = L.str + " " + L.text;
+	}
+	return L.str;
+}
+
+#---------------------------------------------------------------
+# NameOk: 1 if tokens L.from to L.to can be a street name.
+#   words            Main, Old Mill, 3rd, Winston-Salem
+#   a number         only after a street word: Highway 50
+# Without a street word such as "St", every word needs a capital:
+# "3 dogs" is not a street.
+#---------------------------------------------------------------
+NameOk(L.toks,L.from,L.to,L.suffix)
+{
+	if (L.to - L.from < 1 || L.to - L.from > 7)
+		return 0;
+	for (L.i = L.from; L.i < L.to; L.i++)
+	{
+		L.tok = L.toks[L.i];
+		if (IsWord(L.tok))
+		{
+			if (!L.suffix && !IsCap(L.tok))
+				return 0;
+		}
+		else if (IsNum(L.tok))
+		{
+			if (L.i == L.from || !pnvar(L.toks[L.i - 1],"usps"))
+				return 0;
+		}
+		else if (!IsJoiner(L.tok) || L.i == L.from || L.i == L.to - 1)
+			return 0;
+	}
+	return 1;
+}
+
+#---------------------------------------------------------------
+# CityOk: 1 if tokens L.from to L.to can be a city: words with
+# capitals, with short words in between (Fond du Lac). L.lower is 1
+# for an address without capitals.
+#---------------------------------------------------------------
+CityOk(L.toks,L.from,L.to,L.lower)
+{
+	if (L.to - L.from < 1 || L.to - L.from > 8)
+		return 0;
+	if (!IsWord(L.toks[L.from]) || (!L.lower && !IsCap(L.toks[L.from])))
+		return 0;
+	for (L.i = L.from; L.i < L.to; L.i++)
+	{
+		L.tok = L.toks[L.i];
+		if (IsWord(L.tok))
+		{
+			if (!L.lower && !IsCap(L.tok) && strlength(pnvar(L.tok,"$text")) > 3)
+				return 0;
+		}
+		else if (!IsJoiner(L.tok))
+			return 0;
+	}
+	return 1;
+}
+
+#---------------------------------------------------------------
+# AddressParse: decide whether the nodes are an address. Returns 0 if
+# not. If L.con is given, also records the parts in it.
+#
+#   L.sfirst-L.slast  street line: 915 W 3rd St Apt 12
+#   L.ufirst-L.ulast  unit, if it has a part of its own: Suite 2400
+#   L.cfirst-L.clast  city
+#   L.region          the _region node (state and ZIP), or a _zip
+#   L.inline          1 if the city is at the end of the street line
+#
+# The street line is read from both ends:
+#   number  predirection  NAME  suffix  postdirection  unit
+#   915     W             3rd   St                     Apt 12
+#---------------------------------------------------------------
+AddressParse(L.sfirst,L.slast,L.ufirst,L.ulast,L.cfirst,L.clast,L.region,L.inline,L.con)
+{
+	L.t = Tokens(L.sfirst,L.slast);
+	L.n = Count(L.t);
+	L.first = L.t[0];
+	L.kind = pnname(L.first);
+	L.type = "street";
+	L.rest = 1;		# where the city starts, if it is on this line
+
+	if (L.kind == "_pobox" || L.kind == "_route")
+		L.type = pnvar(L.first,"type");
+	else
+	{
+		# 915, 12B, 42-10
+		L.number = pnvar(L.first,"$text");
+		if (strlength(L.number) > 6)
+			return 0;
+		L.i = 1;
+		if (L.i < L.n && pnvar(L.t[L.i],"NOSP") && IsLetter(L.t[L.i]))
+		{
+			L.number = L.number + pnvar(L.t[L.i],"$text");
+			L.i++;
+		}
+		else if (L.i + 1 < L.n && pnvar(L.t[L.i],"$text") == "-" && pnvar(L.t[L.i],"NOSP")
+			&& IsNum(L.t[L.i + 1]) && pnvar(L.t[L.i + 1],"NOSP"))
+		{
+			L.number = L.number + "-" + pnvar(L.t[L.i + 1],"$text");
+			L.i = L.i + 2;
+		}
+
+		# The unit: Apt 12, # 3. "Front" in "123 Front St" is not one,
+		# because no number or letter follows it. Also "3rd Floor".
+		L.end = L.n;
+		L.rest = L.n;
+		for (L.j = L.i + 1; L.j + 1 < L.n; L.j++)
+		{
+			if (pnname(L.t[L.j]) == "_ordinal" && IsUnitStart(L.t[L.j + 1]) && pnvar(L.t[L.j - 1],"usps"))
+			{
+				L.end = L.j;
+				L.rest = L.j + 2;
+				L.unit = pnvar(L.t[L.j + 1],"$text");
+				L.unitnum = pnvar(L.t[L.j],"$text");
+				break;
+			}
+			if (IsUnitStart(L.t[L.j]) && IsUnitId(L.t[L.j + 1]))
+			{
+				L.end = L.j;
+				L.rest = L.j + 2;
+				while (L.rest < L.n && pnvar(L.t[L.rest],"NOSP"))
+					L.rest++;
+				L.unit = pnvar(L.t[L.j],"$text");
+				L.unitnum = Join(L.t,L.j + 1,L.rest);
+				break;
+			}
+		}
+
+		# With the city on the same line and no unit, the street ends
+		# at its first street word (and a direction such as NW).
+		if (L.inline && L.end == L.n)
+		{
+			for (L.j = L.i + 1; L.j < L.n; L.j++)
+			{
+				if (pnvar(L.t[L.j],"usps"))
+					break;
+			}
+			if (L.j >= L.n)
+				return 0;
+			L.end = L.j + 1;
+			if (L.end < L.n && pnvar(L.t[L.end],"direction") && strlength(pnvar(L.t[L.end],"$text")) <= 2)
+				L.end++;
+			L.rest = L.end;
+		}
+
+		# From the end: NW, then St
+		L.e = L.end;
+		if (L.e - L.i >= 3 && IsDotted(L.t[L.e - 2],L.t[L.e - 1]))
+		{
+			L.postdir = strtoupper(pnvar(L.t[L.e - 2],"$text") + pnvar(L.t[L.e - 1],"$text"));
+			L.e = L.e - 2;
+		}
+		else if (L.e - L.i >= 2 && pnvar(L.t[L.e - 1],"direction")
+			&& (strlength(pnvar(L.t[L.e - 1],"$text")) <= 2 || pnvar(L.t[L.e - 2],"usps")))
+		{
+			L.postdir = Direction(L.t[L.e - 1]);
+			L.e--;
+		}
+		if (L.e - L.i >= 2 && pnvar(L.t[L.e - 1],"usps"))
+		{
+			L.suffix = strtoupper(pnvar(L.t[L.e - 1],"usps"));
+			L.e--;
+		}
+
+		# From the start: N, if a name is left after it
+		L.b = L.i;
+		if (L.e - L.b >= 3 && IsDotted(L.t[L.b],L.t[L.b + 1]))
+		{
+			L.predir = strtoupper(pnvar(L.t[L.b],"$text") + pnvar(L.t[L.b + 1],"$text"));
+			L.b = L.b + 2;
+		}
+		else if (L.e - L.b >= 2 && pnvar(L.t[L.b],"direction"))
+		{
+			L.predir = Direction(L.t[L.b]);
+			L.b++;
+		}
+		if (!NameOk(L.t,L.b,L.e,L.suffix))
+			return 0;
+		L.street = Join(L.t,L.b,L.e);
+
+		# A number in words needs a street word: "One day" is no street
+		if (L.kind == "_numword" && !L.suffix)
+			return 0;
+
+		# An address without capitals: 18 pine st, bend, or 97701.
+		# It needs a street word and a short name, because nothing
+		# else tells it from "5 miles on the way, alone, or 10000".
+		if (!IsCap(L.t[L.b]) && pnname(L.t[L.b]) != "_ordinal")
+		{
+			if (L.e - L.b > 2)
+				return 0;
+			L.lower = 1;
+		}
+	}
+	if (pnvar(L.region,"lower") && !L.lower)
+		return 0;
+
+	# The unit in a part of its own: Suite 2400
+	if (L.ufirst)
+	{
+		L.u = Tokens(L.ufirst,L.ulast);
+		L.nu = Count(L.u);
+		if (L.unit || L.nu < 2)
+			return 0;
+		if (L.nu == 2 && pnname(L.u[0]) == "_ordinal" && IsUnitStart(L.u[1]))
+		{
+			L.unit = pnvar(L.u[1],"$text");
+			L.unitnum = pnvar(L.u[0],"$text");
+		}
+		else if (IsUnitStart(L.u[0]) && IsUnitId(L.u[1]))
+		{
+			L.unit = pnvar(L.u[0],"$text");
+			L.unitnum = Join(L.u,1,L.nu);
+		}
+		else
+			return 0;
+	}
+
+	# The city
+	if (L.inline)
+	{
+		if (!CityOk(L.t,L.rest,L.n,L.lower))
+			return 0;
+		L.city = Join(L.t,L.rest,L.n);
+	}
+	else
+	{
+		if (L.rest < L.n)
+			return 0;
+		if (L.cfirst)
+		{
+			L.c = Tokens(L.cfirst,L.clast);
+			L.nc = Count(L.c);
+			if (!CityOk(L.c,0,L.nc,L.lower))
+				return 0;
+			L.city = TextOf(L.cfirst,L.clast);
+		}
+	}
+
+	# A ZIP code with no state must have nine digits. A state with no
+	# ZIP code needs a street word: "742 Evergreen Terrace".
+	if (pnname(L.region) == "_zip" && !pnvar(L.region,"zip4"))
+		return 0;
+	if (pnvar(L.region,"nozip") && !L.suffix)
+		return 0;
+
+	if (!L.con)
+		return 1;
+
+	addstrval(L.con,"type",L.type);
+	if (L.number)
+		addstrval(L.con,"number",L.number);
+	if (L.predir)
+		addstrval(L.con,"predir",L.predir);
+	if (L.street)
+		addstrval(L.con,"street",L.street);
+	if (L.suffix)
+		addstrval(L.con,"suffix",L.suffix);
+	if (L.postdir)
+		addstrval(L.con,"postdir",L.postdir);
+	if (L.unit)
+		addstrval(L.con,"unit",L.unit);
+	if (L.unitnum)
+		addstrval(L.con,"unitnum",L.unitnum);
+	if (pnvar(L.first,"route"))
+		addstrval(L.con,"route",pnvar(L.first,"route"));
+	if (pnvar(L.first,"box"))
+		addstrval(L.con,"box",pnvar(L.first,"box"));
+	if (L.city)
+		addstrval(L.con,"city",L.city);
+	if (pnvar(L.region,"state"))
+		addstrval(L.con,"state",pnvar(L.region,"state"));
+	if (pnvar(L.region,"zip"))
+		addstrval(L.con,"zip",pnvar(L.region,"zip"));
+	if (pnvar(L.region,"zip4"))
+		addstrval(L.con,"zip4",pnvar(L.region,"zip4"));
+	return 1;
+}
+
+#---------------------------------------------------------------
+# AddressAdd: add a concept for an address and record its parts.
+#---------------------------------------------------------------
+AddressAdd(L.sfirst,L.slast,L.ufirst,L.ulast,L.cfirst,L.clast,L.region,L.inline)
+{
+	G.count++;
+	L.con = makeconcept(G.addresses,"address" + str(G.count));
+	AddressParse(L.sfirst,L.slast,L.ufirst,L.ulast,L.cfirst,L.clast,L.region,L.inline,L.con);
+	return L.con;
+}
+
+@@DECL
