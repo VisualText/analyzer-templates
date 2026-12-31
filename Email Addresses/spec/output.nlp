@@ -1,12 +1,14 @@
 ###############################################
 # FILE: output
-# SUBJ: Write the collected email addresses and their fields to output.json
-# AUTH: Kruthika
-# CREATED: 2023-10-29 15:7:50
+# SUBJ: Write the results as KBB and JSON
+# AUTH: David de Hilster
+# CREATED: 2026-12-31
 # MODIFIED:
 ###############################################
 
 @CODE
-# Serialize the "Emailaddrs" KB to JSON (local name, domain, tld, country, ...).
-XMLOut("output.json")
+
+SaveKB("emails.kbb",G.emails,2);
+JsonKB("output.json",G.emails);
+
 @@CODE

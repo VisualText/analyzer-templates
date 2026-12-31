@@ -1,0 +1,50 @@
+###############################################
+# FILE: email
+# SUBJ: Find the addresses and record them
+# AUTH: David de Hilster
+# CREATED: 2026-12-31
+# MODIFIED:
+###############################################
+
+# One rule finds anything with the shape of an address: names, an "@",
+# names. EmailParse (in emailfuncs) then decides whether it is one, by
+# looking at the names from the end: the last must be a known ending.
+# The rule is loose and the function is strict, so a new kind of
+# address needs no new rule.
+
+@NODES _ROOT
+
+# jane.doe@mail.example.co.uk    jane [at] example [dot] com
+@CHECK
+if (!EmailParse(eltnode(1),lasteltnode(1),eltnode(3),lasteltnode(3),0,0))
+	fail();
+
+@POST
+S.con = EmailAdd(eltnode(1),lasteltnode(1),eltnode(3),lasteltnode(3),0);
+single();
+
+@RULES
+_email <-
+	_xWILD [plus match=(_xALPHA _xNUM _dot \_ \- \+)]	### (1) the name before the @
+	_xWILD [one match=(\@ _at)]							### (2)
+	_xWILD [plus match=(_xALPHA _xNUM _dot \_ \-)]		### (3) the host
+	@@
+
+# jane at example dot com: with a plain "at", the dots must be spelled
+# out as well. "look at example.com" is not an address.
+@CHECK
+if (!EmailParse(eltnode(1),lasteltnode(1),eltnode(5),lasteltnode(5),1,0))
+	fail();
+
+@POST
+S.con = EmailAdd(eltnode(1),lasteltnode(1),eltnode(5),lasteltnode(5),1);
+single();
+
+@RULES
+_email <-
+	_xWILD [plus match=(_xALPHA _xNUM _dot \_ \- \+)]	### (1) the name before the "at"
+	_xWHITE [plus]										### (2)
+	at													### (3)
+	_xWHITE [plus]										### (4)
+	_xWILD [plus match=(_xALPHA _xNUM _dot \_ \-)]		### (5) the host
+	@@
