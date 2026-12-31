@@ -134,13 +134,16 @@ CopyConAttrs(L.from,L.to)
 			if (L.type == 1)
 			{
 				addnumval(L.to,L.name,getnumval(L.vals));
-			} else if (L.type == 2)
+			}
+			else if (L.type == 2)
 			{
 				addconval(L.to,L.name,getconval(L.vals));
-			} else if (L.type == 3)
+			}
+			else if (L.type == 3)
 			{
 				addnumval(L.to,L.name,getfltval(L.vals));
-			} else
+			}
+			else
 			{
 				addstrval(L.to,L.name,getstrval(L.vals));
 			}
@@ -199,7 +202,8 @@ IncrementCount(L.con,L.countname)
 	{
 		L.count = L.count + 1;
 		replaceval(L.con,L.countname,L.count);
-	} else
+	}
+	else
 	{
 		addnumval(L.con,L.countname,1);
 		L.count = 1;
@@ -213,7 +217,8 @@ CountName(L.con,L.root,L.pad)
 	if (L.pad)
 	{
 		L.pad = RepeatStr(L.pad-strlength(str(L.count)),"0");
-	} else
+	}
+	else
 	{
 		L.pad = 0;
 	}
@@ -246,7 +251,8 @@ DumpKB(L.con,L.file)
 	if (!kbdumptree(L.con,L.filename))
 	{
 		"kb.txt" << "FAILED dump: " << L.filename << "\n";
-	} else
+	}
+	else
 	{
 		"kb.txt" << "DUMPED: " << L.filename << "\n";
 	}
@@ -259,7 +265,8 @@ TakeKB(L.filename)
 	if (take(L.path))
 	{
 		"kb.txt" << "  Taken successfully: " << L.path << "\n";
-	} else
+	}
+	else
 	{
 		"kb.txt" << "  Taken FAILED: " << L.path << "\n";
 	}
@@ -324,10 +331,12 @@ DisplayFileName()
 	if (num(G.$passnum) < 10)
 	{
 		L.file = "ana00" + str(G.$passnum);
-	}else if (num(G.$passnum) < 100)
+	}
+	else if (num(G.$passnum) < 100)
 	{
 		L.file = "ana0" + str(G.$passnum);
-	} else
+	}
+	else
 	{
 		L.file = "ana" + str(G.$passnum);
 	}
@@ -395,19 +404,22 @@ DisplayAttributes(L.file,L.con,L."display type",L.level)
 				L.num = getnumval(L.vals);
 				L.file << str(L.num);
 
-			} else if (L.type == 2)
+			}
+			else if (L.type == 2)
 			{
 				if (L.first)
 					L.file << "[";
 				L.c = getconval(L.vals);
 				L.file << conceptpath(L.c);
 
-			} else if (L.type == 3)
+			}
+			else if (L.type == 3)
 			{
 				L.flt = getfltval(L.vals);
 				L.file << str(L.flt);
 
-			} else
+			}
+			else
 			{
 				L.val = getstrval(L.vals);
 				if (L."display type" == 0 && strlength(L.val) > 20)
@@ -508,14 +520,17 @@ JsonKBRecurse(L.file,L.parent,L.level)
 			if (L.continues)
 			{
 				L.file << ",\n";
-			} else if (L."in array")
+			}
+			else if (L."in array")
 			{
 				L.file << "\n" << SpacesStr(L.level+1) << "],\n";
 				L."in array" = 0;
-			} else if (L.concount)
+			}
+			else if (L.concount)
 			{
 				L.file << ",";
-			} else
+			}
+			else
 			{
 				L.file << ",\n";
 			}
@@ -541,12 +556,14 @@ JsonKBRecurse(L.file,L.parent,L.level)
 			{
 				L.file << ",\n";
 				JsonKBRecurse(L.file,L.con,L.level+2);
-			} else
+			}
+			else
 			{
 				L.file << "\n" << SpacesStr(L.level+2) << "}";
 			}
 
-		} else
+		}
+		else
 		{
 			L.file << SpacesStr(L.level+1) << JsonStr(L.name) << ": {\n";
 			L."has attrs" = JsonAttributes(L.file,L.con,L.level+1);
@@ -554,7 +571,8 @@ JsonKBRecurse(L.file,L.parent,L.level)
 			{
 				if (L."has attrs") L.file << ",\n";
 				JsonKBRecurse(L.file,L.con,L.level+1);
-			} else
+			}
+			else
 			{
 				L.file << "\n" << SpacesStr(L.level+1) << "}";
 			}
@@ -602,7 +620,8 @@ JsonAttributes(L.file,L.con,L.level)
 		if (IsCountCon(L.name,L.con))
 		{
 			L.nothing = 0;
-		} else
+		}
+		else
 		{
 			L."has attrs" = 1;
 			L.vals = attrvals(L.attrs);
@@ -626,17 +645,20 @@ JsonAttributes(L.file,L.con,L.level)
 				L.num = getnumval(L.vals);
 				L.file << JsonStr(str(L.num));
 
-			} else if (L.type == 2)
+			}
+			else if (L.type == 2)
 			{
 				L.c = getconval(L.vals);
 				L.file << JsonStr(conceptpath(L.c));
 
-			} else if (L.type == 3)
+			}
+			else if (L.type == 3)
 			{
 				L.flt = getfltval(L.vals);
 				L.file << JsonStr(str(L.flt));
 
-			} else
+			}
+			else
 			{
 				L.val = getstrval(L.vals);
 				L.file << JsonStr(str(L.val));
@@ -748,13 +770,16 @@ AmbigCopyAttrs(L.con,L.node)
 				if (L.type == 1)
 				{
 					pnmakevar(L.node,L.name,getnumval(L.vals));
-				} else if (L.type == 2)
+				}
+				else if (L.type == 2)
 				{
 					pnmakevar(L.node,L.name,getconval(L.vals));
-				} else if (L.type == 3)
+				}
+				else if (L.type == 3)
 				{
 					pnmakevar(L.node,L.name,getfltval(L.vals));
-				} else
+				}
+				else
 				{
 					pnmakevar(L.node,L.name,getstrval(L.vals));
 				}

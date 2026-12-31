@@ -64,7 +64,7 @@ _telephone <-
 	_xWILD [match=(\. \- _xWHITE)]		### (5) separator: . - or space
 	_xNUM								### (6) station
 	@@
- 
+
 ###############################################
 # 8 601 12345
 ###############################################
@@ -107,14 +107,15 @@ if (10 <= L.len && L.len <= 12)
 		S.area = num(strpiece(N2.$text,1,3));
 		S.prefix = num(strpiece(N2.$text,4,6));
 		S.station = num(strpiece(N2.$text,7,10));
-	} else
+	}
+	else
 	{
 		# no +: slice from the start of the digit run
 		S.area = num(strpiece(N2.$text,0,2));
 		S.prefix = num(strpiece(N2.$text,3,5));
 		S.station = num(strpiece(N2.$text,6,9));
 	}
-	S.type="mobile";
+	S.type = "mobile";
 	single();
 }
 

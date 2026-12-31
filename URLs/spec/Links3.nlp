@@ -12,7 +12,7 @@
 # Match a whitespace-delimited host such as "www.example.com/path" (no
 # scheme) as _link and append the host text to "Resume Links.txt".
 @POST
-"Resume Links.txt"<<"Links "<<N2.$text+N3.$text+N4.$text<<"\n";
+"Resume Links.txt" << "Links " << N2.$text+N3.$text+N4.$text << "\n";
 single();
 @RULES
 _link <-

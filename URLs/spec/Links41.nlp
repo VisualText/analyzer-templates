@@ -12,17 +12,17 @@
 # tail (2, with any country code), page path (4). Fields are stored on the
 # enclosing _link node (index 3).
 @POST
-X3.domain=N1.$text;
-X3.tld=N2.domain;
-if(N2.country)
+X3.domain = N1.$text;
+X3.tld = N2.domain;
+if (N2.country)
 {
-	X3.country=N2.country;
+	X3.country = N2.country;
 }
-if(N2.countryname)
+if (N2.countryname)
 {
-	X3.countryname=N2.countryname;
+	X3.countryname = N2.countryname;
 }
-X3.pagepath=N4.$text;
+X3.pagepath = N4.$text;
 
 @RULES
 _nameofsite <-																			### (2)

@@ -14,7 +14,7 @@
 <1,1> var("address");
 
 @POST
-N2.starting=1;
+N2.starting = 1;
 @RULES
 _xNIL <-
 	_xWILD [min=1 max=0 match=(_xALPHA)]	### (1) the cue word(s)
@@ -24,7 +24,7 @@ _xNIL <-
 # A Highway Contract / Rural Route / PO box keyword followed by a number also
 # starts an address (e.g. "HC 72", "RR 2", "PO BOX").
 @POST
-N1.starting=1;
+N1.starting = 1;
 
 @RULES
 _xNIL <-
@@ -34,12 +34,12 @@ _xNIL <-
 # Otherwise a lone number starts an address, unless it is actually part of a
 # pincode (part1/part2/pin already flagged by the pincode pass).
 @CHECK
-if(pnvar(N1,"part1")||pnvar(N1,"part2")||pnvar(N1,"pin"))
+if (pnvar(N1,"part1") || pnvar(N1,"part2") || pnvar(N1,"pin"))
 	fail();
 else
 	succeed();
 @POST
-N1.starting=1;
+N1.starting = 1;
 @RULES
 _xNIL <-
 	_xNUM	### (1) leading number that starts the address

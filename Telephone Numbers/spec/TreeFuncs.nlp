@@ -40,7 +40,8 @@ PNCopyAttrsToCon(L.pn,L.con)
 		if (L.type == 0)
 		{
 			addstrval(L.con,L.attr,L.val);
-		} else if (L.type == 1)
+		}
+		else if (L.type == 1)
 		{
 			addnumval(L.con,L.attr,L.val);
 		}
@@ -55,7 +56,8 @@ PNIncrement(L.node,L.var)
 	if (L.val)
 	{
 		pnreplaceval(L.node,L.var,L.val+1);
-	} else
+	}
+	else
 	{
 		pnmakevar(L.node,L.var,1);
 	}
@@ -87,7 +89,8 @@ AddTreeID(L.con,L.node)
 				if (pnvar(L.node,"id"))
 				{
 					L.path = str(pnvar(L.node,"id")) + " " + L.path;
-				} else
+				}
+				else
 				{
 					pnmakevar(L.node,"id",++G."tree id");
 					L.path = str(G."tree id") + " " + L.path;
