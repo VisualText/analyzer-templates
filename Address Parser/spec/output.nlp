@@ -1,12 +1,14 @@
 ###############################################
 # FILE: output
-# SUBJ: Write all parsed addresses to output.json
-# AUTH: Kruthika
-# CREATED: 2023-11-23 21:23:41
+# SUBJ: Write the results as KBB and JSON
+# AUTH: David de Hilster
+# CREATED: 2026-12-31
 # MODIFIED:
 ###############################################
 
 @CODE
-# Serialize the addresses KB to JSON (see XMLOut in funcs.nlp).
-XMLOut("output.json")
+
+SaveKB("addresses.kbb",G.addresses,2);
+JsonKB("output.json",G.addresses);
+
 @@CODE

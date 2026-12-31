@@ -1,0 +1,85 @@
+###############################################
+# FILE: boxes
+# SUBJ: Find PO boxes, rural routes and military mail
+# AUTH: David de Hilster
+# CREATED: 2026-12-31
+# MODIFIED:
+###############################################
+
+# These take the place of the house number and street. Each becomes
+# one node with a type and the numbers.
+
+@NODES _ROOT
+
+# PO Box 4471    P.O. Box 4471    Post Office Box 4471
+@POST
+S.type = "pobox";
+S.box = N.$text;
+single();
+
+@RULES
+_pobox <-
+	P								### (1)
+	\. [opt]						### (2)
+	O								### (3)
+	\. [opt]						### (4)
+	box								### (5)
+	\# [opt]						### (6)
+	_xWILD [one match=(_xNUM _zip)]	### (7)
+	@@
+
+_pobox <-
+	PO								### (1)
+	box								### (2)
+	\# [opt]						### (3)
+	_xWILD [one match=(_xNUM _zip)]	### (4)
+	@@
+
+_pobox <-
+	post							### (1)
+	office							### (2)
+	box								### (3)
+	\# [opt]						### (4)
+	_xWILD [one match=(_xNUM _zip)]	### (5)
+	@@
+
+# RR 2 Box 152 A    HC 72 Box 293    PSC 3 Box 4120
+@POST
+S.type = RouteType(N1.$text);
+S.route = N3.$text;
+S.box = N6.$text;
+if (N7)
+	S.box = S.box + " " + N7.$text;
+single();
+
+@RULES
+_route <-
+	_xWILD [one match=(RR HC PSC CMR unit)]	### (1)
+	\# [opt]								### (2)
+	_xNUM									### (3)
+	box										### (4)
+	\# [opt]								### (5)
+	_xWILD [one match=(_xNUM _zip)]			### (6)
+	_xCAPLET [opt]							### (7)
+	@@
+
+# Rural Route 4 Box 118    Highway Contract 72 Box 9
+@POST
+S.type = RouteType(N1.$text);
+S.route = N4.$text;
+S.box = N7.$text;
+if (N8)
+	S.box = S.box + " " + N8.$text;
+single();
+
+@RULES
+_route <-
+	_xWILD [one match=(rural highway)]	### (1)
+	_xWILD [one match=(route contract)]	### (2)
+	\# [opt]							### (3)
+	_xNUM								### (4)
+	box									### (5)
+	\# [opt]							### (6)
+	_xWILD [one match=(_xNUM _zip)]		### (7)
+	_xCAPLET [opt]						### (8)
+	@@

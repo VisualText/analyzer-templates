@@ -1,24 +1,66 @@
-The address is 123 Main Street,345 Wyoming chanel Cityville, 64775 Country .
-Located at 456 Oak Street, Townsville,  24512 USA.
-John Smith resides in Apartment 789, Pine Towers,76 sde 45114 Canada.
-She's living at 987 Elm Lane, Riverside, Canada 14521.
-Dwelling at 654 Cedar Road, Hamletsville, 15451 India.
-My home address is 876 Pine Circle, Mountainside, 51873 Brazil.
-Here is my address - 234 Willow Street, Hilltop, 48929 South Africa.
-Find me at 543 Redwood Lane, Lakeside,38849 Mexico .
-His residence is 321 Maple Avenue, Villageton, 56234 UK .
-We stay at 789 Birch Place, Meadowville, New Zealand 34245.
-12 1ST ST NW
-HAMPTON IA 50441-1902
-BG LIGHT CO
-HC 72 BOX 293 A
-DULUTH MN 55811-9702
-ATTN MS LUCY MARTIN
+In a sentence
+The office is at 742 Evergreen Terrace, Springfield, IL 62704.
+Send it to 1600 Pennsylvania Ave NW, Washington, DC 20500, USA.
+She moved from 12 Oak St, Santa Fe, New Mexico 87501 to 9 Front St, St. Paul, MN 55101.
+In 2019, John sold the house at 45 Elm St NW, Portland, OR 97201-6789.
+
+On an envelope
+MS LUCY MARTIN
 XYZ CORPORATION
 4321 OAK ST
 OAKTON MD 12345-6789
-You can reach me at 456 Maple Road, Suburbia, France 34245.
-Come to 987 Oak Lane, Riverside, Canada 34235.
-Check out 876 Pine Circle, Mountainside, Brazil 32345.
-Living in 543 Redwood Lane, Lakeside, Mexico 34415.
-At this location, you'll find 654 Cedar Road, Hamletsville, Australia 34213.
+
+Robin Monet
+12 1ST ST NW HAMPTON IA 50441-1902
+
+Directions and numbered streets
+100 N Main St, Dayton, OH 45402
+2301 South 2nd Avenue, Fargo, ND 58103
+77 West End Ave, New York, NY 10023
+
+Units
+500 Oak St Apt 4B, Santa Fe, NM 87501
+1 Market Plaza, Suite 300, San Francisco, CA 94105
+88 Bay Rd # 12, Dover, DE 19901
+260 King St Unit 5, Charleston, SC 29401
+
+Directions with periods, numbers in words, old state abbreviations
+1234 N.E. 45th St., Seattle, Wash. 98105
+One Liberty Plaza, New York, N.Y. 10006
+60 State St., Boston, Mass. 02109
+
+Floors
+55 Water Street, 3rd Floor, New York, NY 10041
+
+Without capitals
+send it to 18 pine st, bend, or 97701 please
+
+Streets without a street word
+350 Broadway, Boulder, CO 80305
+4500 Highway 50, Carson City, NV 89701
+987 Calle Principal, San Juan, PR 00921-6543
+
+Boxes and routes
+PO Box 123, Boulder, CO 80301
+P.O. Box 5678, Greenville, SC 29607-8901
+RR 2 BOX 152 A
+DULUTH MN 55811-9702
+HC 72 Box 293, Elko, NV 89801
+Rural Route 4 Box 118, Decorah, IA 52101
+PSC 802 Box 74, APO AE 09499
+
+Cities of more than one word
+10 Lake Shore Dr, Fond du Lac, WI 54935
+5 Harbor Way, Winston-Salem, NC 27101
+31 Mill Ln, King's Mountain, NC 28086
+
+No ZIP code, or no city
+We met at 221 Baker Street, Albany, NY.
+123 Main Street SW, 98106-1234
+
+Not addresses
+In 2021 the firm paid 40112 dollars for 3 trucks, and Portland, OR 97201 was the billing city.
+Call 503-555-0147 before 5, or order part 62704 online.
+I have 3 dogs and 2 cats in Salem, OR.
+One day he drove 5 miles on the way, alone, or 10000 steps on foot.
+Three people in Austin, TX 78701 called.

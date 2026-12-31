@@ -1,17 +1,17 @@
 ###############################################
 # FILE: kbinit
-# SUBJ: Create the root "addresses" concept that collects all parsed addresses
-# AUTH: Kruthika
-# CREATED: 2023-11-23 20:49:18
+# SUBJ: Create the knowledge base for the results
+# AUTH: David de Hilster
+# CREATED: 2026-12-31
 # MODIFIED:
 ###############################################
 
-
 @CODE
 
-# Find or create the "addresses" concept under the KB root; each parsed
-# address will later be added as a child concept of this node.
-G.addresses = findconcept(findroot(),"addresses");
-if (!G.addresses) G.addresses = makeconcept(findroot(),"addresses");
+# One concept per address found: address1, address2 ... Numbered
+# concepts with the same base name come out of JsonKB as a JSON array.
+G.addresses = getconcept(findroot(),"addresses");
+rmchildren(G.addresses);
+G.count = 0;
 
 @@CODE

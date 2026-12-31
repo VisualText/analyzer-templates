@@ -1,18 +1,12 @@
-dicttok	nil	# Gen:   Convert input to token list
-nlp	KBFuncs	# Shared knowledge-base helper functions
-nlp	funcs	# Analyzer-specific helper functions (attributes, city/street lookup, JSON output)
-nlp	kbinit	# Create the root "addresses" concept in the KB
-nlp	Lines	# Split the text into lines
-nlp	RemoveWhiteSpace	# Remove white space tokens within each line
-nlp	pincode	# Recognize ZIP / pincodes (5-7 digits, optionally hyphenated)
-nlp	RemoveSpecialChars	# Remove punctuation and ordinal suffixes (1ST, 2ND, ...)
-nlp	PrecedingWords	# Mark where an address starts
-nlp	removelines	# Flatten lines back into the root sequence
-nlp	Grouping	# Group tokens from an address start through the pincode into an _address node
-nlp	information1	# Extract route/box/state/city fields from each address
-nlp	information2	# Extract street type, suffix, name and number
-nlp	information3	# Extract house number, direction and pincode fields
-nlp	countryname	# Capture the country name following an address
-nlp	kbmake	# Build a KB concept per address and attach its attributes
-nlp	kbdisp01	# Dump the addresses KB for inspection
-nlp	output	# Write the addresses out as output.json
+dicttok	nil	# Tokenize; keeps white space as tokens
+nlp	KBFuncs	# Shared knowledge base function library
+nlp	addrfuncs	# Functions that check an address and take it apart
+nlp	kbinit	# Create the knowledge base for the results
+nlp	numbers	# Find ordinals (1st) and ZIP codes
+nlp	region	# Find the state and ZIP code that end an address
+nlp	separators	# Turn commas and line ends into separators
+nlp	white	# Remove the remaining white space
+nlp	boxes	# Find PO boxes, rural routes and military mail
+nlp	address	# Find the addresses and record them
+nlp	country	# Add the country that follows an address
+nlp	output	# Write the results as KBB and JSON

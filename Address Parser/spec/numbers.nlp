@@ -1,0 +1,67 @@
+###############################################
+# FILE: numbers
+# SUBJ: Find ordinals (1st) and ZIP codes
+# AUTH: David de Hilster
+# CREATED: 2026-12-31
+# MODIFIED:
+###############################################
+
+@NODES _ROOT
+
+# 1st 2nd 3rd 4th: the number and its ending become one word, so that
+# the "ST" of "1ST ST" is not taken for "street". NOSP means that
+# there is no space before the token. ("nd" is also North Dakota,
+# which the dictionary makes a _state.)
+@CHECK
+if (!N2.NOSP || !IsOrdinalEnd(N2.$text))
+	fail();
+
+@RULES
+_ordinal <-
+	_xNUM									### (1)
+	_xWILD [one match=(st nd rd th _state)]	### (2)
+	@@
+
+# One Microsoft Way: a house number in words, with a capital
+@CHECK
+if (!IsCap(N1))
+	fail();
+
+@RULES
+_numword <-
+	_xWILD [one match=(one two three four five six seven eight nine ten)]	### (1)
+	@@
+
+# 50441-1902
+@CHECK
+if (strlength(N1.$text) != 5 || strlength(N3.$text) != 4)
+	fail();
+if (!N2.NOSP || !N3.NOSP)
+	fail();
+
+@POST
+S.zip = N1.$text;
+S.zip4 = N3.$text;
+single();
+
+@RULES
+_zip <-
+	_xNUM	### (1)
+	\-		### (2)
+	_xNUM	### (3)
+	@@
+
+# 50441. Any number of five digits: only its place decides, later,
+# whether it is a ZIP code or a house number.
+@CHECK
+if (strlength(N1.$text) != 5)
+	fail();
+
+@POST
+S.zip = N1.$text;
+single();
+
+@RULES
+_zip <-
+	_xNUM	### (1)
+	@@
