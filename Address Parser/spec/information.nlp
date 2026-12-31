@@ -17,28 +17,28 @@ single();
 
 @RULES
 _ruralroute <-
-	RR		### (1) the "RR" keyword
-	_xNUM	### (2) the route number
+	RR										### (1) the "RR" keyword
+	_xNUM									### (2) the route number
 	_xWILD [min=0 max=1 match=(_xCAPLET)]	### (3) optional route letter
-	BOX		### (3) the "BOX" keyword
-	_xNUM	### (4) the box number
+	BOX										### (4) the "BOX" keyword
+	_xNUM									### (5) the box number
 	_xWILD [min=0 max=1 match=(_xCAPLET)]	### (6) optional box letter
 	@@
 
 # Highway Contract address, e.g. "HC 72 BOX 293": store route and box numbers.
 @POST
-X.routenum =N2.$text+" "+N3.$text;
+X.routenum = N2.$text+" "+N3.$text;
 X.boxnum =  N5.$text+" "+N6.$text;
 # AddRuralRoute(X("con"),"highway-contract",L("num1"),L("num2"));
 single();
 
 @RULES
 _highwayContract <-
-	HC		### (1) the "HC" keyword
-	_xNUM	### (2) the contract number
+	HC										### (1) the "HC" keyword
+	_xNUM									### (2) the contract number
 	_xWILD [min=0 max=1 match=(_xCAPLET)]	### (3) optional letter
-	BOX		### (3) the "BOX" keyword
-	_xNUM	### (4) the box number
+	BOX										### (4) the "BOX" keyword
+	_xNUM									### (5) the box number
 	_xWILD [min=0 max=1 match=(_xCAPLET)]	### (6) optional box letter
 	@@
 
@@ -50,19 +50,19 @@ single();
 
 @RULES
 _postbox <-
-	PO										### the "PO" keyword
-	BOX										### (1) the "BOX" keyword
-	_xNUM									### (2) the box number
-	_xWILD [min=0 max=1 match=(_xCAPLET)]	### (3) optional box letter
+	PO										### (1) the "PO" keyword
+	BOX										### (2) the "BOX" keyword
+	_xNUM									### (3) the box number
+	_xWILD [min=0 max=1 match=(_xCAPLET)]	### (4) optional box letter
 	@@
 
 # Spelled-out state (KB "state") before the pincode: record it and find the city.
 @PRE
 <1,1> var("state");
 @POST
-X2.state=N1.state;
-if(strequal(str(N1.abbrev),"ne"))
-N.direc
+X2.state = N1.state;
+if (strequal(str(N1.abbrev),"ne"))
+	N.direc
 FindCity(N1,X2);
 
 @RULES
@@ -74,7 +74,7 @@ _xNIL <-
 @PRE
 <1,1> var("abbrev");
 @POST
-X2.state=N1.$text;
+X2.state = N1.$text;
 FindCity(N1,X2);
 
 @RULES
@@ -87,11 +87,11 @@ _xNIL <-
 @PRE
 <1,1> var("abbrev");
 @POST
-X2.state=N1.$text;
+X2.state = N1.$text;
 FindCity(N1,X2);
 
 
 @RULES
 _xNIL <-
-	_xALPHA		### (1) the state abbreviation
+	_xALPHA	### (1) the state abbreviation
 	@@

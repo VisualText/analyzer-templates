@@ -12,10 +12,10 @@
 @PRE
 <1,1> var("ispart");                 # only fire on the flagged domain tail
 @POST
-X3.domain=N1.$text;          # save the joined ".label" text on _emailx (parent)
+X3.domain = N1.$text;        # save the joined ".label" text on _emailx (parent)
 
 single();
 @RULES
-_word <-	
-	_xWILD [min=1 max=0 match=(\. _xALPHA)]   ### the trailing ".label" run
+_word <-
+	_xWILD [min=1 max=0 match=(\. _xALPHA)]	### (1) the trailing ".label" run
 	@@

@@ -16,20 +16,20 @@ noop();
 
 @RULES
 _xNIL <-
-    _xWHITE [s] ### (1) a whitespace token to excise
-    @@
+	_xWHITE [s]	### (1) a whitespace token to excise
+	@@
 
 # For a ".label.label" tail ending in a country-coded label, copy the resolved
 # country up onto the _email node.
 @PRE
 <4,4> var("country");                 # last label must carry a country value
 @POST
-X3.country= N4.country;       # lift country onto the _email node
+X3.country = N4.country;      # lift country onto the _email node
 
 @RULES
 _xNIL <-
-    \.
-	_xALPHA
-	\.
-	_xALPHA                            ### country-code label
-    @@
+	\.		### (1)
+	_xALPHA	### (2)
+	\.		### (3)
+	_xALPHA	### (4) country-code label
+	@@

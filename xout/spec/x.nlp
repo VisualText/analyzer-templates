@@ -13,13 +13,13 @@
 @NODES _ROOT
 
 @POST
-	# All-caps tokens become "X"; anything else becomes "x".
-	if (strisupper(N.$text))
-		pnrename(N1,"X");
-	else
-		pnrename(N1,"x");
+# All-caps tokens become "X"; anything else becomes "x".
+if (strisupper(N.$text))
+	pnrename(N1,"X");
+else
+	pnrename(N1,"x");
 @RULES
 # Match a single alphanumeric token directly under the root.
 _xNIL <-
-	_xALPHA
+	_xALPHA	### (1)
 	@@

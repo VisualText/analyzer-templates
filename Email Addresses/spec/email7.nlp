@@ -14,6 +14,6 @@ N1.con = MakeCountCon(G.email,"email");   # new "email##" KB concept, kept on th
 AddAttrs(N1);                                    # attach local/domain/tld/country to it
 @RULES
 _xNIL <-
-    _email
-    @@
+	_email	### (1)
+	@@
 

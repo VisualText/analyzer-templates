@@ -10,12 +10,12 @@
 # The first number of the address is the house number, unless it was already
 # claimed as the street number by information2.
 @CHECK
-if(!pnvar(N2,"streetnum"))
-succeed();
+if (!pnvar(N2,"streetnum"))
+	succeed();
 else
-fail();
+	fail();
 @POST
-X2.housenum=N2.$text;
+X2.housenum = N2.$text;
 @RULES
 _xNIL <-
 	_xSTART	### (1) start of the address span
@@ -27,12 +27,12 @@ _xNIL <-
 @PRE
 <1,1> var("direction");
 @CHECK
-if(num(pnvar(N1,"direction"))==1)
-succeed();
+if (num(pnvar(N1,"direction")) == 1)
+	succeed();
 else
-fail();
+	fail();
 @POST
-X2.direction=N2.attr;
+X2.direction = N2.attr;
 @RULES
 _xNIL <-
 	_xALPHA	### (1) the directional word
@@ -40,7 +40,7 @@ _xNIL <-
 
 # Record the pincode token's text as the address pincode field.
 @POST
-X2.pincode=N1.$text;
+X2.pincode = N1.$text;
 @RULES
 _xNIL <-
 	_pincode	### (1) the ZIP/pincode

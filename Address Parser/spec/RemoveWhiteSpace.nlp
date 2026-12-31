@@ -17,5 +17,5 @@ noop();
 @RULES
 
 _xNIL <-
-    _xWHITE [s] ### (1) one or more white-space tokens to excise
-    @@
+	_xWHITE [s]	### (1) one or more white-space tokens to excise
+	@@

@@ -45,11 +45,14 @@ L.one = num(N1.$text);
 L.two = num(N3.$text);
 L.three = num(N5.$text);
 
-if (L.one > 99) {
+if (L.one > 99)
+{
 	S.year = L.one;
 	S.month = L.two;
 	S.day = L.three;
-} else {
+}
+else
+{
 	S.month = L.one;
 	S.day = L.two;
 	S.year = L.three;
