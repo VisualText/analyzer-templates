@@ -17,67 +17,67 @@
 # Variant: local@domain.alpha.alpha where the last two labels form a
 # country-coded tld (e.g. ...edu.uk). Requires known domain + country labels.
 @CHECK
-if((pnvar(N6,"country")||pnvar(N6,"domain"))&&pnvar(N8,"country"))
+if ((pnvar(N6,"country") || pnvar(N6,"domain")) && pnvar(N8,"country"))
 	succeed();
 else
 	fail();
 @POST
-S.local=N2.$text;        # text before the @
-S.domainname= N4.$text;  # domain label after the @
-S.tld=N6.$text;          # first tld label
-S.cd=N8.$text;           # country-domain label
-S.country=N8.country;    # resolved country name
+S.local = N2.$text;      # text before the @
+S.domainname = N4.$text; # domain label after the @
+S.tld = N6.$text;        # first tld label
+S.cd = N8.$text;         # country-domain label
+S.country = N8.country;  # resolved country name
 single();
 
 @RULES
 _email <-
 	_xWILD [one match=(_xWHITE _xSTART \-)]
-	_xWILD [min =1 max=0 match=(_xALPHA _xNUM \. \- \_ \$ \* \' \( \) \! \# \% \& \+ \- \/ \= \? \^ \_ \{ \| \} \~)]	
+	_xWILD [min =1 max=0 match=(_xALPHA _xNUM \. \- \_ \$ \* \' \( \) \! \# \% \& \+ \- \/ \= \? \^ \_ \{ \| \} \~)]
 	\@
 	_xWILD [min =1 max=0 match=(_xALPHA _xNUM \-  )]
-	\.	
+	\.
 	_xALPHA						### (3)
-	\. 
-	_xALPHA 
+	\.
+	_xALPHA
 	@@
 
 # Same shape but no country match: join all three labels into one domainname
 # and call CheckMore to absorb any further ".label" segments that follow.
 @POST
-S.local=N2.$text;
-S.domainname= N4.$text+"."+N6.$text+"."+N8.$text
-S.non=1;
+S.local = N2.$text;
+S.domainname = N4.$text+"."+N6.$text+"."+N8.$text
+S.non = 1;
 CheckMore(N8);                # tag any trailing ".label" tokens for later absorption
 single();
 @RULES
 _email <-
 	_xWILD [one match=(_xWHITE _xSTART \-)]
-	_xWILD [min =1 max=0 match=(_xALPHA _xNUM \. \- \_ \$ \* \' \( \) \! \# \% \& \+ \- \/ \= \? \^ \_ \{ \| \} \~)]	
+	_xWILD [min =1 max=0 match=(_xALPHA _xNUM \. \- \_ \$ \* \' \( \) \! \# \% \& \+ \- \/ \= \? \^ \_ \{ \| \} \~)]
 	\@
 	_xWILD [min =1 max=0 match=(_xALPHA _xNUM \-  )]
-	\.	
+	\.
 	_xALPHA						### (3)
-	\. 
-	_xALPHA 
+	\.
+	_xALPHA
 	@@
 # Simple local@domain.tld: the single tld label must be a known domain/country.
 @CHECK
-if(pnvar(N6,"country")||pnvar(N6,"domain"))
+if (pnvar(N6,"country") || pnvar(N6,"domain"))
 	succeed();
 else
 	fail();
 @POST
-S.local=N2.$text;   # local name
-S.dn= N4.$text;     # domain label
-S.tld=N6.$text;     # tld label
+S.local = N2.$text; # local name
+S.dn = N4.$text;    # domain label
+S.tld = N6.$text;   # tld label
 single();
 @RULES
 _email <-
 	_xWILD [one match=(_xWHITE _xSTART \-)]
-	_xWILD [min =1 max=0 match=(_xALPHA _xNUM \. \- \_ \$ \* \' \( \) \! \# \% \& \+ \- \/ \= \? \^ \_ \{ \| \} \~ )]	
+	_xWILD [min =1 max=0 match=(_xALPHA _xNUM \. \- \_ \$ \* \' \( \) \! \# \% \& \+ \- \/ \= \? \^ \_ \{ \| \} \~ )]
 	\@
 	_xWILD [min =1 max=0 match=(_xALPHA _xNUM  \- \_)]
-	\.	
+	\.
 	_xALPHA						### (3)
 	@@
 ##
@@ -86,16 +86,16 @@ _email <-
 # email11 later prepends the local name. Requires a country-coded final label.
 # In the rule: 4 = domain label, 8 = tld label, 12 = country-code label.
 @CHECK
-if((pnvar(N8,"country")||pnvar(N8,"domain"))&&pnvar(N12,"country"))
+if ((pnvar(N8,"country") || pnvar(N8,"domain")) && pnvar(N12,"country"))
 	succeed();
 else
 	fail();
 @POST
-S.domainname= N4.$text;   # domain label
-S.tld=N8.$text;           # tld label
-S.cd=N12.$text;           # country-domain label
-S.country=N12.country;    # resolved country
-S.nop=1;                      # flag: spelled-out, country-coded variant
+S.domainname = N4.$text;  # domain label
+S.tld = N8.$text;         # tld label
+S.cd = N12.$text;         # country-domain label
+S.country = N12.country;  # resolved country
+S.nop = 1;                    # flag: spelled-out, country-coded variant
 single();
 
 @RULES
@@ -119,8 +119,8 @@ _email <-
 # Spelled-out three-label form with no country test: join the three labels
 # into a single domainname (flagged "nor").
 @POST
-S.domainname= N4.$text+"."+N8.$text+"."+N12.$text;
-S.nor=1;                      # flag: spelled-out three-label variant
+S.domainname = N4.$text+"."+N8.$text+"."+N12.$text;
+S.nor = 1;                    # flag: spelled-out three-label variant
 single();
 
 @RULES
@@ -142,15 +142,15 @@ _email <-
 # Spelled-out two-label form "domain dot tld"; the tld must be known
 # (flagged "nox"). email11 later prepends the local name.
 @CHECK
-if(pnvar(N8,"country")||pnvar(N8,"domain"))
+if (pnvar(N8,"country") || pnvar(N8,"domain"))
 	succeed();
 else
 	fail();
 @POST
 
-S.dn= N4.$text;   # domain label
-S.tld=N8.$text;   # tld label
-S.nox=1;              # flag: spelled-out two-label variant
+S.dn = N4.$text;  # domain label
+S.tld = N8.$text; # tld label
+S.nox = 1;            # flag: spelled-out two-label variant
 single();
 @RULES
 _email <-

@@ -6,7 +6,7 @@
 # MODIFIED:
 ###############################################
 
-@NODES _ROOT 
+@NODES _ROOT
 # For every _address node, create a numbered child "address" concept under the
 # addresses KB and copy the node's fields onto it via AddAttrs().
 @POST

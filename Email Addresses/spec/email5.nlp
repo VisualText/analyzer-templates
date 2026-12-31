@@ -14,7 +14,7 @@
 @POST
 splice(1,1);                 # merge the lone _word into the group
 pnrename(X3,"_email")      # rename parent _emailx -> _email
-X3.spec=1;               # mark as a spliced/special email
+X3.spec = 1;             # mark as a spliced/special email
 
 @RULES
 _emailn <-

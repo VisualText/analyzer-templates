@@ -11,9 +11,9 @@
 # Hyphenated ZIP+4, e.g. 50441-1902. Mark the two numeric halves (part1/part2)
 # and flag the whole span as a pincode.
 @POST
-N1.part1=1;
-N3.part2=1;
-N1.pin=1;
+N1.part1 = 1;
+N3.part2 = 1;
+N1.pin = 1;
 single();
 @RULES
 _pincode <-
@@ -24,13 +24,13 @@ _pincode <-
 
 # A bare number qualifies as a pincode only if 5-7 characters long.
 @CHECK
-if(strlength(N1.$text)>=5&&strlength(N1.$text)<=7)
+if (strlength(N1.$text) >= 5 && strlength(N1.$text) <= 7)
 	succeed();
 else
 	fail();
 @POST
-N.pin=1;
-"output.txt" << N1.$text<<" "<<strlength(N1.$text) << "\n";
+N.pin = 1;
+"output.txt" << N1.$text << " " << strlength(N1.$text) << "\n";
 single();
 @RULES
 _pincode <-
