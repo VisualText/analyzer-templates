@@ -14,4 +14,10 @@
 @NODES _paragraph
 
 @RULES
-_usa <- u \. s \. @@	### u . s . -> single _usa token
+# u . s . -> single _usa token
+_usa <-
+	u	### (1)
+	\.	### (2)
+	s	### (3)
+	\.	### (4)
+	@@

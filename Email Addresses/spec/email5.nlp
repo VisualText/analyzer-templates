@@ -17,6 +17,6 @@ pnrename(X3,"_email")      # rename parent _emailx -> _email
 X3.spec=1;               # mark as a spliced/special email
 
 @RULES
-	_emailn <-	
-		_word
+_emailn <-
+	_word	### (1)
 	@@

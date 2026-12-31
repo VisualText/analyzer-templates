@@ -18,9 +18,9 @@
 
 @RULES
 _LINE <-
-    _xSTART			### (1) beginning of the token stream
-    _xWILD [plus]	### (2) one or more non-newline tokens
-    @@
+	_xSTART			### (1) beginning of the token stream
+	_xWILD [plus]	### (2) one or more non-newline tokens
+	@@
 
 # Subsequent lines: a newline token starts the line and the run continues
 # until the next newline. The line's own "NL" value is carried onto _LINE.
@@ -34,6 +34,6 @@ single();
 
 @RULES
 _LINE <-
-    _xWILD [one]	### (1) the leading newline token
-    _xWILD [star]	### (2) rest of the line up to the next newline
-    @@
+	_xWILD [one]	### (1) the leading newline token
+	_xWILD [star]	### (2) rest of the line up to the next newline
+	@@

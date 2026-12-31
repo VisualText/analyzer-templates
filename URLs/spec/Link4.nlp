@@ -16,7 +16,7 @@ S.subdomain=N1.$text;	# host prefix, e.g. music / www
 S.tld=N4.domain;		# top-level domain, e.g. com
 if(N4.country)
 {
-S.country=N4.country;	# country-code TLD when present
+	S.country=N4.country;	# country-code TLD when present
 }
 if(N4.countryname)
 {
@@ -26,10 +26,10 @@ S.pagepath=N6.$text;	# path after the host
 single();
 @RULES
 _link <-
-	_xALPHA																			### (1) sub-domain
-	\.																				### (2) dot
-	_xWILD [min =1 max=0 match=(_xALPHA _xNUM \-)]									### (3) domain name
-	_domain																			### (4) ".tld(.cc)" domain tail
-	\/
-	_xWILD [min =0 max=0 match=(_xALPHA _xNUM \/ \@ \. \- \_ \$ \+ \! \* \' \( \) _domain)]	### (5) page path
+	_xALPHA																					### (1) sub-domain
+	\.																						### (2) dot
+	_xWILD [min =1 max=0 match=(_xALPHA _xNUM \-)]											### (3) domain name
+	_domain																					### (4) ".tld(.cc)" domain tail
+	\/																						### (5)
+	_xWILD [min =0 max=0 match=(_xALPHA _xNUM \/ \@ \. \- \_ \$ \+ \! \* \' \( \) _domain)]	### (6) page path
 	@@

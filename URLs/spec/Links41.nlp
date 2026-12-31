@@ -16,7 +16,7 @@ X3.domain=N1.$text;
 X3.tld=N2.domain;
 if(N2.country)
 {
-X3.country=N2.country;
+	X3.country=N2.country;
 }
 if(N2.countryname)
 {

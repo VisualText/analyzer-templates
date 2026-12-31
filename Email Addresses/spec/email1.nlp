@@ -18,9 +18,9 @@
 # country-coded tld (e.g. ...edu.uk). Requires known domain + country labels.
 @CHECK
 if((pnvar(N6,"country")||pnvar(N6,"domain"))&&pnvar(N8,"country"))
-succeed();
+	succeed();
 else
-fail();
+	fail();
 @POST
 S.local=N2.$text;        # text before the @
 S.domainname= N4.$text;  # domain label after the @
@@ -63,9 +63,9 @@ _email <-
 # Simple local@domain.tld: the single tld label must be a known domain/country.
 @CHECK
 if(pnvar(N6,"country")||pnvar(N6,"domain"))
-succeed();
+	succeed();
 else
-fail();
+	fail();
 @POST
 S.local=N2.$text;   # local name
 S.dn= N4.$text;     # domain label
@@ -87,9 +87,9 @@ _email <-
 # In the rule: 4 = domain label, 8 = tld label, 12 = country-code label.
 @CHECK
 if((pnvar(N8,"country")||pnvar(N8,"domain"))&&pnvar(N12,"country"))
-succeed();
+	succeed();
 else
-fail();
+	fail();
 @POST
 S.domainname= N4.$text;   # domain label
 S.tld=N8.$text;           # tld label
@@ -143,9 +143,9 @@ _email <-
 # (flagged "nox"). email11 later prepends the local name.
 @CHECK
 if(pnvar(N8,"country")||pnvar(N8,"domain"))
-succeed();
+	succeed();
 else
-fail();
+	fail();
 @POST
 
 S.dn= N4.$text;   # domain label

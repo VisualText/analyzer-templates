@@ -35,12 +35,12 @@ _xNIL <-
 # pincode (part1/part2/pin already flagged by the pincode pass).
 @CHECK
 if(pnvar(N1,"part1")||pnvar(N1,"part2")||pnvar(N1,"pin"))
-fail();
+	fail();
 else
-succeed();
+	succeed();
 @POST
 N1.starting=1;
 @RULES
 _xNIL <-
-	_xNUM							### (1) leading number that starts the address
+	_xNUM	### (1) leading number that starts the address
 	@@

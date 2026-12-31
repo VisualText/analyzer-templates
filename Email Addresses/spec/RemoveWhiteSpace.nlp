@@ -17,5 +17,5 @@ noop();
 @RULES
 
 _xNIL <-
-    _xWHITE [s] ### (1) a single whitespace token
-    @@
+	_xWHITE [s]	### (1) a single whitespace token
+	@@

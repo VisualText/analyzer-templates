@@ -13,20 +13,21 @@
 @NODES _LINE
 
 @POST
-	L.word = N.$text;
-	L.len = strlength(L.word);
-	# Walk the word one character at a time, emitting an x/X per letter.
-	while (L.i < L.len) {
-		L.let = strpiece(L.word,L.i,L.i);
-		L.x = "x";
-		if (striscaps(L.let)) L.x = "X";		# keep caps visible
+L.word = N.$text;
+L.len = strlength(L.word);
+# Walk the word one character at a time, emitting an x/X per letter.
+while (L.i < L.len)
+{
+	L.let = strpiece(L.word,L.i,L.i);
+	L.x = "x";
+	if (striscaps(L.let)) L.x = "X";		# keep caps visible
 		L.str = L.str + L.x;
-		L.i++;
-	}
-	# Swap the token's text for the masked, equal-length string.
-	pnrename(N1,L.str);
+	L.i++;
+}
+# Swap the token's text for the masked, equal-length string.
+pnrename(N1,L.str);
 @RULES
 # Match a single alphanumeric token anywhere in the line.
 _xNIL <-
-	_xALPHA
+	_xALPHA	### (1)
 	@@

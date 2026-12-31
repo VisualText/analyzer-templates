@@ -16,12 +16,12 @@
 
 # A run of only spaces/tabs/CR ending in a newline => an empty line.
 _BLANKLINE <-
-    _xWILD [min=0 max=0 matches=(\  \t \r)] ### (1) leading whitespace
-    \n ### (2) terminating newline
-    @@
+	_xWILD [min=0 max=0 matches=(\  \t \r)]	### (1) leading whitespace
+	\n										### (2) terminating newline
+	@@
 
 # Any run of tokens up to (but not consuming) end-of-line => one content line.
 _LINE <-
-    _xWILD [min=0 max=0 fails=(\r \n)] ### (1) the line's tokens
-    _xWILD [one match=(\n _xEND)] ### (2) newline or end of file
-    @@
+	_xWILD [min=0 max=0 fails=(\r \n)]	### (1) the line's tokens
+	_xWILD [one match=(\n _xEND)]		### (2) newline or end of file
+	@@

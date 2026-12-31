@@ -21,9 +21,9 @@ S.tld=N3.tld;       # carry tld label from the _email
 single();
 @RULES
 _emails <-
-	_xWILD [one match=(_xWHITE _xSTART \-)]
-	_xWILD [min =1 max=0 match=(_xALPHA _xNUM \. \- \_ \$ \* \' \+\+ \( \) )]   ### local-name characters
-	_email	### (1) the spelled-out domain _email
+	_xWILD [one match=(_xWHITE _xSTART \-)]										### (1)
+	_xWILD [min =1 max=0 match=(_xALPHA _xNUM \. \- \_ \$ \* \' \+\+ \( \))]	### (2) local-name characters
+	_email																		### (3) the spelled-out domain _email
 	@@
 
 # nor: three-label spelled-out domain -> add local, keep joined domainname.
@@ -35,9 +35,9 @@ S.domainname=N3.domainname;   # carry joined domain from the _email
 single();
 @RULES
 _emails <-
-	_xWILD [one match=(_xWHITE _xSTART \-)]
-	_xWILD [min =1 max=0 match=(_xALPHA _xNUM \. \- \_ \$ \* \' \+\( \) )]   ### local-name characters
-	_email	### (1)
+	_xWILD [one match=(_xWHITE _xSTART \-)]									### (1)
+	_xWILD [min =1 max=0 match=(_xALPHA _xNUM \. \- \_ \$ \* \' \+\( \))]	### (2) local-name characters
+	_email																	### (3)
 	@@
 
 # nop: country-coded spelled-out domain -> add local, keep all domain fields.
@@ -53,7 +53,7 @@ S.country=N3.country; # resolved country
 single();
 @RULES
 _emails <-
-	_xWILD [one match=(_xWHITE _xSTART \-)]
-	_xWILD [min =1 max=0 match=(_xALPHA _xNUM \. \- \_ \$ \* \' \+\( \) )]   ### local-name characters
-	_email	### (1)
+	_xWILD [one match=(_xWHITE _xSTART \-)]									### (1)
+	_xWILD [min =1 max=0 match=(_xALPHA _xNUM \. \- \_ \$ \* \' \+\( \))]	### (2) local-name characters
+	_email																	### (3)
 	@@
