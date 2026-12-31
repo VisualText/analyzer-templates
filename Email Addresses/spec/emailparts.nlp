@@ -1,0 +1,77 @@
+###############################################
+# FILE: emailparts
+# SUBJ: Find the dots and the spelled-out "at" and "dot"
+# AUTH: David de Hilster
+# CREATED: 2026-12-31
+# MODIFIED:
+###############################################
+
+# An address is made of names with dots between them. This pass marks
+# the dots that are inside a name, so that the next pass can tell
+# "example.com" from the period that ends a sentence. It also finds the
+# ways people spell an address out to hide it from spam robots:
+#
+#   jane at example dot com      jane [at] example [dot] com
+#   jane(at)example.com
+#
+# A _dot or _at made from a word has spelled=1.
+
+@NODES _ROOT
+
+# [dot] (dot) {dot}
+@POST
+S.spelled = 1;
+single();
+
+@RULES
+_dot <-
+	_xWHITE [star]					### (1)
+	_xWILD [one match=(\( \[ \{)]	### (2)
+	_xWHITE [star]					### (3)
+	dot								### (4)
+	_xWHITE [star]					### (5)
+	_xWILD [one match=(\) \] \})]	### (6)
+	_xWHITE [star]					### (7)
+	@@
+
+# [at] (at) {at}
+@POST
+S.spelled = 1;
+single();
+
+@RULES
+_at <-
+	_xWHITE [star]					### (1)
+	_xWILD [one match=(\( \[ \{)]	### (2)
+	_xWHITE [star]					### (3)
+	at								### (4)
+	_xWHITE [star]					### (5)
+	_xWILD [one match=(\) \] \})]	### (6)
+	_xWHITE [star]					### (7)
+	@@
+
+# example DOT com: the word between two names. [lookahead] lets the
+# second name start the next match, as in "mail dot example dot com".
+@POST
+S.spelled = 1;
+singler(2,4);
+
+@RULES
+_dot <-
+	_xWILD [one match=(_xALPHA _xNUM)]				### (1)
+	_xWHITE [plus]									### (2)
+	dot												### (3)
+	_xWHITE [plus]									### (4)
+	_xWILD [one lookahead match=(_xALPHA _xNUM)]	### (5)
+	@@
+
+# example.com: a dot with no space on either side
+@POST
+singler(2,2);
+
+@RULES
+_dot <-
+	_xWILD [one match=(_xALPHA _xNUM \_ \-)]			### (1)
+	\.													### (2)
+	_xWILD [one lookahead match=(_xALPHA _xNUM \_ \-)]	### (3)
+	@@

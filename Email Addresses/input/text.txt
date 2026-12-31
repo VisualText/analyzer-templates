@@ -1,30 +1,44 @@
-John Smith can be reached at john.smith@emailprovider.com for any 
-inquiries about the project. Meanwhile, Sarah Johnson's contact information 
-is sarah_j@example.org, and she's available for collaboration. If you need 
-technical support, please contact support-team123@techsupport.net, and 
-they will assist you promptly. For general questions, you can also reach 
-out to info.business@company-inc.com, and our team will be happy to help.
-euhwu@i3734h2ibfba.com iojwoije woiejr, email id: alice.smith@dept.departmentname.university.edu.uk
-support.team@my_company-123.support 12345@numeric-email-address.5678 This address contains a hyphen in both the local and domain parts, which is allowed in email addresses. custom.name@example-email.net It combines letters, a period, a hyphen, and underscores in both the local and domain parts.
-user_name@subdomain.co.uk
-please send an email at kenethfpp at mails dot yahoo dot uk. But dont spam charitysc123 at 243 dot org
-john.doe@example.com
-mary.smith123@gmail.com
-jane_doe@outlook.co.uk
-steve-jones@yahoo.com
-jennifer.smith+work@emaildomain.net
+In a sentence
+Write to john.smith@example.com, or to our office (office@example.org).
+Is sarah_j@example.net still right? Her old one was <sarah@mail.example.net>.
+"support-team123@example.io" answers within a day; mailto:billing@example.com is slower.
+Send the form to HR.Desk@EXAMPLE.COM.
+
+Names before the @
+a@example.com
+first.middle.last@example.com
+jennifer.smith+work@example.net
+no_reply@example.info
+steve-jones@example.com
+user1234@example.com
+12345@example.com
+
+Hosts
 contact.us@my-website.org
-user1234@subdomain.example.com
-support_team@company-inc.com
-user@email.tld
-info@mycompany.net
-sales@e-commerce-site.org
-custom.er123@domain-name.com
-webmaster@emailserver.biz
-no_reply@noreply-domain.info
 admin@server123.net
-test.email@emailprovider.co
-marketing.department@email.org
-me@myname.me
-contact-sales@email-service.io
-support@customer-service.pro
+alice.smith@dept.cs.example.edu
+jane_doe@example.co.uk
+k.tanaka@mail.example.ac.jp
+orders@shop.example.com.au
+anna@example.de
+info@example.museum
+me@example.me
+hello@example.photography
+
+Lists
+x@example.com, y@example.org; z@sub.example.net
+To: a.jones@example.com,b.lee@example.com
+
+Spelled out, to hide from spam robots
+Please write to kenneth at mail dot example dot co dot uk.
+But do not spam charity123 at 243 dot org.
+jane [at] example [dot] com
+jane(at)example.com
+JOHN DOT DOE AT EXAMPLE DOT COM
+
+Not addresses
+We meet at noon dot dot dot
+Look at example.com for details, or follow @example on every network.
+The pressure was 3.5 at 2.1 bar.
+user@localhost and user@example.notanending have no known ending.
+user@example and @example.com are not complete.
