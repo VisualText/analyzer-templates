@@ -21,8 +21,8 @@
 keepreadings(N2,"pos=verb vform=pastpart");
 @RULES
 _xNIL <-
-	_xWILD [one match=(have has had having)]
-	_xALPHA [lookahead reading="pos=verb vform=pastpart"]
+	_xWILD [one match=(have has had having)]				### (1)
+	_xALPHA [lookahead reading="pos=verb vform=pastpart"]	### (2)
 	@@
 
 # SHE LEAVES: the first is a pronoun ("I" and "who" are also nouns)
@@ -32,12 +32,12 @@ keepreadings(N2,"pos=verb");
 dropreadings(N2,"vform=pastpart");
 @RULES
 _xNIL <-
-	_xWILD [one match=(I you he she it we they who)]
-	_xALPHA [lookahead reading="pos=verb tense=present"]
+	_xWILD [one match=(I you he she it we they who)]		### (1)
+	_xALPHA [lookahead reading="pos=verb tense=present"]	### (2)
 	@@
 _xNIL <-
-	_xWILD [one match=(I you he she it we they who)]
-	_xALPHA [lookahead reading="pos=verb tense=past"]
+	_xWILD [one match=(I you he she it we they who)]	### (1)
+	_xALPHA [lookahead reading="pos=verb tense=past"]	### (2)
 	@@
 
 # to WRITE
@@ -45,8 +45,8 @@ _xNIL <-
 keepreadings(N2,"pos=verb vform=base");
 @RULES
 _xNIL <-
-	_xWILD [one match=(to)]
-	_xALPHA [lookahead reading="pos=verb vform=base"]
+	_xWILD [one match=(to)]								### (1)
+	_xALPHA [lookahead reading="pos=verb vform=base"]	### (2)
 	@@
 
 # the LEAVES
@@ -54,6 +54,6 @@ _xNIL <-
 dropreadings(N2,"pos=verb");
 @RULES
 _xNIL <-
-	_xWILD [one match=(a an the this that these those my your his her its our their)]
-	_xALPHA [lookahead reading="pos=noun"]
+	_xWILD [one match=(a an the this that these those my your his her its our their)]	### (1)
+	_xALPHA [lookahead reading="pos=noun"]												### (2)
 	@@

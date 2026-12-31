@@ -20,4 +20,4 @@ _paragraph <-
 	_LINE						### (1) the first line of the paragraph
 	_xWILD [star match=(_LINE)]	### (2) any further non-blank lines that follow
 	@@
-    
+

@@ -28,11 +28,10 @@ _xNIL <-
 
 # A recognized _telephone gets its own numbered Telephone concept.
 @POST
-S.con=MakeCountCon(X2.con,"Telephone");
+S.con = MakeCountCon(X2.con,"Telephone");
 AddTelephone(S.con,N1);
 
 @RULES
 _xNIL <-
 	_telephone	### (1) a phone-number token
 	@@
-	

@@ -16,8 +16,8 @@ noop();
 @RULES
 
 _punct <-
-    _xPUNCT [s] ### (1) one or more punctuation tokens to excise
-    @@
+	_xPUNCT [s]	### (1) one or more punctuation tokens to excise
+	@@
 
 # For ordinals like "1ST", "2ND": excise the trailing ST/ND/RD/TH so the number
 # (e.g. house number 1ST ST -> 1) survives on its own.
@@ -28,6 +28,6 @@ noop();
 @RULES
 
 _xNIL <-
-    _xNUM								### (1) the number (kept)
-    _xWILD [one match=(ST ND RD TH)]	### (2) the ordinal suffix (excised)
-    @@
+	_xNUM								### (1) the number (kept)
+	_xWILD [one match=(ST ND RD TH)]	### (2) the ordinal suffix (excised)
+	@@

@@ -14,11 +14,11 @@
 @RULES
 
 _BLANKLINE <-
-    _xWILD [min=0 max=0 matches=(\  \t \r)] ### (1) optional spaces/tabs/CR
-    \n ### (2) newline
-    @@
+	_xWILD [min=0 max=0 matches=(\  \t \r)]	### (1) optional spaces/tabs/CR
+	\n										### (2) newline
+	@@
 
 _LINE <-
-    _xWILD [min=0 max=0 fails=(\r \n)] ### (1) line content up to end-of-line
-    _xWILD [one match=(\n _xEND)] ### (2) terminated by newline or end of text
-    @@
+	_xWILD [min=0 max=0 fails=(\r \n)]	### (1) line content up to end-of-line
+	_xWILD [one match=(\n _xEND)]		### (2) terminated by newline or end of text
+	@@

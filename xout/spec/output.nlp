@@ -25,7 +25,8 @@ L.file = openfile(L.filename);
 # closefile(L("debug"));
 
 # Emit each line node's masked text, one per line.
-while (L.node) {
+while (L.node)
+{
 	L.file << pnvar(L.node,"$treetext") << "\n";
 	L.node = pnnext(L.node);
 }

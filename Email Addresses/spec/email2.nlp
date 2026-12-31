@@ -14,6 +14,6 @@
 <2,2> var("ispart");   # element 2 must be flagged as part of the domain
 @RULES
 _emailx <-
-	_email
-	_xWILD [min=1 max=0 match=(\. _xALPHA)]   ### trailing ".label" domain segments
+	_email									### (1)
+	_xWILD [min=1 max=0 match=(\. _xALPHA)]	### (2) trailing ".label" domain segments
 	@@

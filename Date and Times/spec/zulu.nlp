@@ -43,5 +43,5 @@ group(2,2,"_zulu");
 @RULES
 _zulu <-
 	_time	### (1) the time
-	z
+	z		### (2)
 	@@

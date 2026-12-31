@@ -6,13 +6,13 @@
 # MODIFIED:
 ###############################################
 
-@NODES _ROOT 
+@NODES _ROOT
 # The word after an _address must carry the KB "country" attribute; copy its
 # text onto the address node as "countryname".
 @PRE
 <2,2> var("country");
 @POST
-N1.countryname=N2.$text;
+N1.countryname = N2.$text;
 @RULES
 _xNIL <-
 	_address	### (1) the parsed address

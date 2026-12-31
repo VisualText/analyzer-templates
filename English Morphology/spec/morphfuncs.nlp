@@ -13,13 +13,15 @@
 # reading (pos, root, number, tense ...). "readings" is how many are
 # left: more than 1 means the word is still ambiguous.
 #---------------------------------------------------------------
-AddWord(L.node) {
+AddWord(L.node)
+{
 	L.con = MakeCountCon(G.words,"word");
 	addstrval(L.con,"text",pnvar(L.node,"$text"));
 
 	L.all = readings(L.node);
 	L.best = L.all[0];
-	if (!L.best) {
+	if (!L.best)
+	{
 		addstrval(L.con,"unknown","true");
 		return L.con;
 	}
@@ -34,7 +36,8 @@ AddWord(L.node) {
 #   inflect()      the one form that fits a condition best, or 0
 #   inflections()  every form that fits it
 #---------------------------------------------------------------
-AddLemma(L.root,L.pos) {
+AddLemma(L.root,L.pos)
+{
 	if (!L.root || !L.pos)
 		return 0;
 	L.group = getconcept(G.lemmas,L.pos);
@@ -50,7 +53,8 @@ AddLemma(L.root,L.pos) {
 
 	L.forms = inflections(L.root,"pos=" + L.pos + " guess=1");
 	L.i = 0;
-	while (L.form = L.forms[L.i]) {
+	while (L.form = L.forms[L.i])
+	{
 		addstrval(L.lemma,"form",L.form);
 		L.i++;
 	}
@@ -60,7 +64,8 @@ AddLemma(L.root,L.pos) {
 #---------------------------------------------------------------
 # AddForm: add a form, if the word has it.
 #---------------------------------------------------------------
-AddForm(L.con,L.attr,L.form) {
+AddForm(L.con,L.attr,L.form)
+{
 	if (L.form)
 		addstrval(L.con,L.attr,L.form);
 }

@@ -21,18 +21,18 @@ _text <-
 # Host shape "word.domain.domain/path": alpha + two _domain tails.
 # Fields are written back onto the parent _link node (index 3).
 @POST
-X3.domain=N1.$text;
-X3.subdomain=N2.domain;
-X3.tld=N3.domain;
-if(N3.country)
+X3.domain = N1.$text;
+X3.subdomain = N2.domain;
+X3.tld = N3.domain;
+if (N3.country)
 {
-X3.country=N3.country;
+	X3.country = N3.country;
 }
-if(N3.countryname)
+if (N3.countryname)
 {
-	X3.countryname=N3.countryname;
+	X3.countryname = N3.countryname;
 }
-X3.pagepath=N5.$text;
+X3.pagepath = N5.$text;
 
 @RULES
 _nameofsite <-
@@ -46,18 +46,18 @@ _nameofsite <-
 # Host shape "sub.domain.tld/path": subdomain (1), domain name (3),
 # ".tld(.cc)" tail (4), then the page path (6).
 @POST
-X3.domain=N3.$text;
-X3.subdomain=N1.$text;
-X3.tld=N4.domain;
-if(N4.country)
+X3.domain = N3.$text;
+X3.subdomain = N1.$text;
+X3.tld = N4.domain;
+if (N4.country)
 {
-X3.country=N4.country;
+	X3.country = N4.country;
 }
-if(N4.countryname)
+if (N4.countryname)
 {
-	X3.countryname=N4.countryname;
+	X3.countryname = N4.countryname;
 }
-X3.pagepath=N6.$text;
+X3.pagepath = N6.$text;
 
 @RULES
 _nameofsite <-
@@ -72,18 +72,18 @@ _nameofsite <-
 # Same "sub.domain.tld/path" shape as above (duplicate rule kept for the
 # grammar's ordered matching); extracts the same subdomain/domain/tld/path.
 @POST
-X3.domain=N3.$text;
-X3.subdomain=N1.$text;
-X3.tld=N4.domain;
-if(N4.country)
+X3.domain = N3.$text;
+X3.subdomain = N1.$text;
+X3.tld = N4.domain;
+if (N4.country)
 {
-X3.country=N4.country;
+	X3.country = N4.country;
 }
-if(N4.countryname)
+if (N4.countryname)
 {
-	X3.countryname=N4.countryname;
+	X3.countryname = N4.countryname;
 }
-X3.pagepath=N6.$text;
+X3.pagepath = N6.$text;
 
 @RULES
 _nameofsite <-
@@ -98,24 +98,25 @@ _nameofsite <-
 # a second _domain it is treated as sub+tld, otherwise the single tail is
 # the tld (and any country code).
 @POST
-X3.domain=N1.$text;
-if(N4.domain)
+X3.domain = N1.$text;
+if (N4.domain)
 {
-	X3.sd=N2.domain;
-	X3.tld=N4.domain;
+	X3.sd = N2.domain;
+	X3.tld = N4.domain;
 }
-else{
-X3.tld=N2.domain;
-if(N2.country)
+else
 {
-X3.country=N2.country;
+	X3.tld = N2.domain;
+	if (N2.country)
+	{
+		X3.country = N2.country;
+	}
+	if (N2.countryname)
+	{
+		X3.countryname = N2.countryname;
+	}
 }
-if(N2.countryname)
-{
-	X3.countryname=N2.countryname;
-}
-}
-X3.pagepath=N4.$text;
+X3.pagepath = N4.$text;
 
 @RULES
 _nameofsite <-																			### (2)

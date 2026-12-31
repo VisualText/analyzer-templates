@@ -13,8 +13,8 @@
 @PRE
 <1,1> var("usps");
 @POST
-X2.streetsuff=N1.usps;
-X2.streettype=N1.$text;
+X2.streetsuff = N1.usps;
+X2.streettype = N1.$text;
 StreetName(N1,X2);
 @RULES
 _xNIL <-

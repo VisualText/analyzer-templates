@@ -18,7 +18,7 @@ singler(2,2);	# make _endSent span only element 2 (the punctuation)
 
 @RULES
 _endSent <-
-    _xWILD [s one match=(_xALPHA _xNUM)]					### (1) word/number before the mark
-    _xWILD [one trig match=(\. \? \!)]						### (2) the terminal punctuation (trigger)
-    _xWILD [one match=(_xWHITE _xALPHA _xNUM _xEND _xCTRL)]	### (3) whitespace / end that follows
-    @@
+	_xWILD [s one match=(_xALPHA _xNUM)]					### (1) word/number before the mark
+	_xWILD [one trig match=(\. \? \!)]						### (2) the terminal punctuation (trigger)
+	_xWILD [one match=(_xWHITE _xALPHA _xNUM _xEND _xCTRL)]	### (3) whitespace / end that follows
+	@@
