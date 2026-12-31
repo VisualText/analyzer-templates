@@ -23,7 +23,7 @@ The smallest possible analyzer skeleton — no dictionary, no rules. Use this wh
 A date and time analyzer that recognizes common date and time expressions in text.
 
 ### [Email Addresses](Email%20Addresses/README.md)
-Identifies email addresses across a variety of formats. For each match it extracts the local name, domain name, and top-level domain (TLD), and emits the result as JSON.
+Finds email addresses, also spelled-out ones (*jane at example dot com*), and splits each into name, subdomain, domain, ending and country. One loose rule and one strict function that checks every match.
 
 ### [English Morphology](English%20Morphology/README.md)
 Finds the root and features of English words (*leaves*: *leaf* or *leave*), uses context to choose between readings, and makes other forms of a word with `inflect` and `inflections`. Needs NLP Engine 5.1.0 or later.
