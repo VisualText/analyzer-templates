@@ -11,8 +11,8 @@
 # Rural Route address, e.g. "RR 2 BOX 152 A": store the route number, box number
 # and mark the address type as RuralRoute (fields go on the _address node via X()).
 @POST
-X2.routenum = N2.$text+" "+N3.$text;
-X2.boxnum = N5.$text+" "+N6.$text;
+X2.routenum = N2.$text + " " + N3.$text;
+X2.boxnum = N5.$text + " " + N6.$text;
 X2.type = "RuralRoute";
 
 @RULES
@@ -28,9 +28,9 @@ _ruralroute <-
 # Highway Contract address, e.g. "HC 72 BOX 293 A": store the HC number, box
 # number and mark the type as HighwayContract.
 @POST
-X2.hcnum = N2.$text+" "+N3.$text;
-X.boxnum =  N5.$text+" "+N6.$text;
-X2.type =  "HighwayContract";
+X2.hcnum = N2.$text + " " + N3.$text;
+X.boxnum = N5.$text + " " + N6.$text;
+X2.type = "HighwayContract";
 
 @RULES
 _highwayContract <-
@@ -44,7 +44,7 @@ _highwayContract <-
 
 # Plain PO Box address: store the box number and mark the type as "post".
 @POST
-X2.boxnum = N2.$text+" "+N3.$text;
+X2.boxnum = N2.$text + " " + N3.$text;
 X2.type = "post"
 
 @RULES

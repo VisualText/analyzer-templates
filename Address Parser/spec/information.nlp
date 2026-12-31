@@ -10,8 +10,8 @@
 
 # Rural Route address, e.g. "RR 2 BOX 152": store route and box numbers.
 @POST
-X.routenum = N2.$text+" "+N3.$text;
-X.boxnum = N5.$text+" "+N6.$text;
+X.routenum = N2.$text + " " + N3.$text;
+X.boxnum = N5.$text + " " + N6.$text;
 # AddRuralRoute(X("con"),"rural-route",L("num1"),L("num2"));
 single();
 
@@ -27,8 +27,8 @@ _ruralroute <-
 
 # Highway Contract address, e.g. "HC 72 BOX 293": store route and box numbers.
 @POST
-X.routenum = N2.$text+" "+N3.$text;
-X.boxnum =  N5.$text+" "+N6.$text;
+X.routenum = N2.$text + " " + N3.$text;
+X.boxnum = N5.$text + " " + N6.$text;
 # AddRuralRoute(X("con"),"highway-contract",L("num1"),L("num2"));
 single();
 
@@ -44,7 +44,7 @@ _highwayContract <-
 
 # Plain PO Box address: store the box number.
 @POST
-X.boxnum = N2.$text+" "+N3.$text;
+X.boxnum = N2.$text + " " + N3.$text;
 # AddPostBox(X("con"),"postbox",L("num2"));
 single();
 

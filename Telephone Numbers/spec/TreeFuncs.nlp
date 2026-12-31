@@ -55,7 +55,7 @@ PNIncrement(L.node,L.var)
 	L.val = pnvar(L.node,L.var);
 	if (L.val)
 	{
-		pnreplaceval(L.node,L.var,L.val+1);
+		pnreplaceval(L.node,L.var,L.val + 1);
 	}
 	else
 	{

@@ -103,14 +103,14 @@ XMLOut(L.out)
 	while (next(L.con))
 	{
 		L.out << "\t\t{" << "\n";
-		L.out << "\t\t\"" << "emailadd-id" << "\":" << "\""+str(L.count)+"\""+",\n";
+		L.out << "\t\t\"" << "emailadd-id" << "\":" << "\"" + str(L.count) + "\"" + ",\n";
 		CheckName(L.con,L.out);
 		L.out << "\t}," << "\n";
 		L.con = next(L.con);
 		L.count++;
 	}
 	L.out << "\t\t{" << "\n";
-	L.out << "\t\t\"" << "emailadd-id" << "\":" << "\""+str(L.count)+"\""+",\n";
+	L.out << "\t\t\"" << "emailadd-id" << "\":" << "\"" + str(L.count) + "\"" + ",\n";
 	CheckName(L.con,L.out);
 	L.out << "\t}" << "\n";
 	L.con = next(L.con);
