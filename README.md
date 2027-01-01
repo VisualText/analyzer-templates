@@ -44,7 +44,7 @@ Finds telephone numbers written in many ways (North American, international with
 Finds links, with or without a scheme, and splits each into scheme, subdomain, domain, ending, country, port, path, query and fragment. Leaves out the punctuation after a link. Loose rules and one strict function that checks every match.
 
 ### [XOUT](xout/README.md)
-A utility analyzer that masks all alphanumeric text as `x`. Useful for sanitizing or redacting sample text while preserving structure.
+Masks a text: every letter becomes `x` or `X` and every digit `9`, while punctuation, spacing and line ends stay. Use it to share the layout of a document without its content. Comes with six invented resumes.
 
 ## Using a Template
 

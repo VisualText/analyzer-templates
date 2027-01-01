@@ -1,0 +1,28 @@
+Dr. Tomás Ejemplo, Ph.D.
+Department of Chemistry, Example University, 1 University Ave, Sampleville, CA 90001
+tomas.ejemplo@chem.example.edu | +1 (213) 555-0167 | ORCID 0000-0000-0000-0000
+
+ACADEMIC APPOINTMENTS
+2020-        Associate Professor of Chemistry, Example University
+2014-2020    Assistant Professor of Chemistry, Example University
+2011-2014    Postdoctoral Fellow, Sample Institute of Technology
+
+EDUCATION
+Ph.D., Physical Chemistry, University of Placeholder, 2011
+    Thesis: "Ultrafast Dynamics of Solvated Electrons"
+B.Sc., Chemistry (summa cum laude), Universidad de Ejemplo, 2006
+
+SELECTED PUBLICATIONS
+[1] Ejemplo, T.; Sample, R. J. "Title of an invented paper." J. Example Chem. 2022, 45 (3), 1021-1030.
+[2] Ejemplo, T. et al. "Another invented title." Sample Lett. 2019, 12, 88-95. doi:10.0000/example.2019.0088
+[3] Placeholder, A. B.; Ejemplo, T. "A third one." Proc. Ex. Acad. Sci. 2016, 113, E4567.
+
+GRANTS
+2021-2025   Example Science Foundation, Award #1234567, $450,000 (PI)
+2017-2020   Sample Research Council, Grant No. SRC-17-0042, $180,000 (co-PI)
+
+TEACHING
+CHEM 101 General Chemistry (320 students); CHEM 540 Spectroscopy (18 students)
+
+AWARDS
+Example Early Career Award (2018); Outstanding Teaching Award (2016, 2019)

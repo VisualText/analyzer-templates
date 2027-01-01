@@ -6,29 +6,25 @@
 # MODIFIED:
 ###############################################
 
-# After every alphanumeric token has been x-ed out, dump the resulting
-# tree back to disk as plain text. One line node is written per output
-# line, into a mirror file under the input/X/ folder.
+# Write the masked text to input/X/<name of the input file>.
+#
+# Each token is written by the name of its node: the pass "words" gave
+# the words and numbers their masked names, and the name of a white
+# space or punctuation node is the character itself. ($text and
+# $treetext give one space for any run of white space, so they would
+# lose the indents and the tabs.)
 
 @CODE
 
-# Start at the first top-level (line) node under the root.
-L.node = pndown(pnroot());
-# Destination: input/X/<inputhead>.<inputtail>, mirroring the source name.
-L.filename = G.$apppath + "\\input\\X\\" + G.$inputhead + "." + G.$inputtail;
-
+# "/" works on Windows, Linux and macOS.
+L.filename = G.$apppath + "/input/X/" + G.$inputhead + "." + G.$inputtail;
 L.file = openfile(L.filename);
 
-# L("debugname") = G("$inputpath") + "debug.txt";
-# L("debug") = openfile(L("debugname"),"app");
-# L("debug") << L("filename") << "\n";
-# closefile(L("debug"));
-
-# Emit each line node's masked text, one per line.
-while (L.node)
+# The nodes under the root are the lines, and their children the tokens.
+for (L.line = pndown(pnroot()); L.line; L.line = pnnext(L.line))
 {
-	L.file << pnvar(L.node,"$treetext") << "\n";
-	L.node = pnnext(L.node);
+	for (L.token = pndown(L.line); L.token; L.token = pnnext(L.token))
+		L.file << pnname(L.token);
 }
 
 closefile(L.file);
