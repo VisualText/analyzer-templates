@@ -1,0 +1,299 @@
+# Country names in English
+afghanistan country=1 iso2=af iso3=afg pos=noun
+albania country=1 iso2=al iso3=alb pos=noun
+algeria country=1 iso2=dz iso3=dza pos=noun
+american samoa country=1 iso2=as iso3=asm pos=noun
+andorra country=1 iso2=ad iso3=and pos=noun
+angola country=1 iso2=ao iso3=ago pos=noun
+anguilla country=1 iso2=ai iso3=aia pos=noun
+antarctica country=1 iso2=aq iso3=ata pos=noun
+antigua and barbuda country=1 iso2=ag iso3=atg pos=noun
+argentina country=1 iso2=ar iso3=arg pos=noun
+armenia country=1 iso2=am iso3=arm pos=noun
+aruba country=1 iso2=aw iso3=abw pos=noun
+australia country=1 iso2=au iso3=aus pos=noun
+austria country=1 iso2=at iso3=aut pos=noun
+azerbaijan country=1 iso2=az iso3=aze pos=noun
+bahamas country=1 iso2=bs iso3=bhs pos=noun
+bahrain country=1 iso2=bh iso3=bhr pos=noun
+bangladesh country=1 iso2=bd iso3=bgd pos=noun
+barbados country=1 iso2=bb iso3=brb pos=noun
+belarus country=1 iso2=by iso3=blr pos=noun
+belgium country=1 iso2=be iso3=bel pos=noun
+belize country=1 iso2=bz iso3=blz pos=noun
+benin country=1 iso2=bj iso3=ben pos=noun
+bermuda country=1 iso2=bm iso3=bmu pos=noun
+bhutan country=1 iso2=bt iso3=btn pos=noun
+bolivia country=1 iso2=bo iso3=bol pos=noun
+plurinational state of bolivia country=1 iso2=bo iso3=bol pos=noun
+bonaire, sint eustatius and saba country=1 iso2=bq iso3=bes pos=noun
+bosnia and herzegovina country=1 iso2=ba iso3=bih pos=noun
+botswana country=1 iso2=bw iso3=bwa pos=noun
+bouvet island country=1 iso2=bv iso3=bvt pos=noun
+brazil country=1 iso2=br iso3=bra pos=noun
+british indian ocean territory country=1 iso2=io iso3=iot pos=noun
+brunei darussalam country=1 iso2=bn iso3=brn pos=noun
+bulgaria country=1 iso2=bg iso3=bgr pos=noun
+burkina faso country=1 iso2=bf iso3=bfa pos=noun
+burundi country=1 iso2=bi iso3=bdi pos=noun
+cabo verde country=1 iso2=cv iso3=cpv pos=noun
+cambodia country=1 iso2=kh iso3=khm pos=noun
+cameroon country=1 iso2=cm iso3=cmr pos=noun
+canada country=1 iso2=ca iso3=can pos=noun
+cayman islands country=1 iso2=ky iso3=cym pos=noun
+central african republic country=1 iso2=cf iso3=caf pos=noun
+chad country=1 iso2=td iso3=tcd pos=adj
+chad pos=noun
+chile country=1 iso2=cl iso3=chl pos=noun
+china country=1 iso2=cn iso3=chn pos=noun
+christmas island country=1 iso2=cx iso3=cxr pos=noun
+cocos country=1 iso2=cc iso3=cck pos=noun
+cocos islands country=1 iso2=cc iso3=cck pos=noun
+colombia country=1 iso2=co iso3=col pos=noun
+comoros country=1 iso2=km iso3=com pos=noun
+congo country=1 iso2=cg iso3=cog pos=noun
+republic of the congo country=1 iso2=cg iso3=cog pos=noun
+the democratic republic of the congo country=1 iso2=cd iso3=cod pos=noun
+cook islands country=1 iso2=ck iso3=cok pos=noun
+costa rica country=1 iso2=cr iso3=cri pos=noun
+croatia country=1 iso2=hr iso3=hrv pos=noun
+cuba country=1 iso2=cu iso3=cub pos=noun
+curaçao country=1 iso2=cw iso3=cuw pos=noun
+cyprus country=1 iso2=cy iso3=cyp pos=noun
+czechia country=1 iso2=cz iso3=cze pos=noun
+côte d'ivoire country=1 iso2=ci iso3=civ pos=noun
+denmark country=1 iso2=dk iso3=dnk pos=noun
+djibouti country=1 iso2=dj iso3=dji pos=noun
+dominica country=1 iso2=dm iso3=dma pos=noun
+dominican republic country=1 iso2=do iso3=dom pos=noun
+ecuador country=1 iso2=ec iso3=ecu pos=noun
+egypt country=1 iso2=eg iso3=egy pos=noun
+el salvador country=1 iso2=sv iso3=slv pos=noun
+equatorial guinea country=1 iso2=gq iso3=gnq pos=noun
+eritrea country=1 iso2=er iso3=eri pos=noun
+estonia country=1 iso2=ee iso3=est pos=noun
+eswatini country=1 iso2=sz iso3=swz pos=noun
+ethiopia country=1 iso2=et iso3=eth pos=noun
+falkland islands country=1 iso2=fk iso3=flk pos=noun
+faroe islands country=1 iso2=fo iso3=fro pos=noun
+fiji country=1 iso2=fj iso3=fji pos=noun
+finland country=1 iso2=fi iso3=fin pos=noun
+france country=1 iso2=fr iso3=fra pos=noun
+french guiana country=1 iso2=gf iso3=guf pos=noun
+french polynesia country=1 iso2=pf iso3=pyf pos=noun
+french southern territories country=1 iso2=tf iso3=atf pos=noun
+gabon country=1 iso2=ga iso3=gab pos=noun
+gambia country=1 iso2=gm iso3=gmb pos=noun
+georgia country=1 iso2=ge iso3=geo pos=noun
+germany country=1 iso2=de iso3=deu pos=noun
+ghana country=1 iso2=gh iso3=gha pos=noun
+gibraltar country=1 iso2=gi iso3=gib pos=noun
+greece country=1 iso2=gr iso3=grc pos=noun
+greenland country=1 iso2=gl iso3=grl pos=noun
+grenada country=1 iso2=gd iso3=grd pos=noun
+guadeloupe country=1 iso2=gp iso3=glp pos=noun
+guam country=1 iso2=gu iso3=gum pos=noun
+guatemala country=1 iso2=gt iso3=gtm pos=noun
+guernsey country=1 iso2=gg iso3=ggy pos=noun
+guinea country=1 iso2=gn iso3=gin pos=noun
+guinea-bissau country=1 iso2=gw iso3=gnb pos=noun
+guyana country=1 iso2=gy iso3=guy pos=noun
+haiti country=1 iso2=ht iso3=hti pos=noun
+heard island and mcdonald islands country=1 iso2=hm iso3=hmd pos=noun
+holy see country=1 iso2=va iso3=vat pos=noun
+honduras country=1 iso2=hn iso3=hnd pos=noun
+hong kong country=1 iso2=hk iso3=hkg pos=noun
+hungary country=1 iso2=hu iso3=hun pos=noun
+iceland country=1 iso2=is iso3=isl pos=noun
+india country=1 iso2=in iso3=ind pos=noun
+indonesia country=1 iso2=id iso3=idn pos=noun
+iran country=1 iso2=ir iso3=irn pos=noun
+islamic republic of iran country=1 iso2=ir iso3=irn pos=noun
+iraq country=1 iso2=iq iso3=irq pos=noun
+ireland country=1 iso2=ie iso3=irl pos=noun
+isle of man country=1 iso2=im iso3=imn pos=noun
+israel country=1 iso2=il iso3=isr pos=noun
+italy country=1 iso2=it iso3=ita pos=noun
+jamaica country=1 iso2=jm iso3=jam pos=noun
+japan country=1 iso2=jp iso3=jpn pos=noun
+japan pos=verb
+jersey country=1 iso2=je iso3=jey pos=noun
+jordan country=1 iso2=jo iso3=jor pos=noun
+kazakhstan country=1 iso2=kz iso3=kaz pos=noun
+kenya country=1 iso2=ke iso3=ken pos=noun
+kiribati country=1 iso2=ki iso3=kir pos=noun
+korea country=1 iso2=kr iso3=kor pos=noun
+the democratic people's republic of korea country=1 iso2=kp iso3=prk pos=noun
+north korea country=1 iso2=kp iso3=prk pos=noun
+south korea country=1 iso2=kr iso3=kor pos=noun
+republic of korea country=1 iso2=kr iso3=kor pos=noun
+kuwait country=1 iso2=kw iso3=kwt pos=noun
+kyrgyzstan country=1 iso2=kg iso3=kgz pos=noun
+lao people's democratic republic country=1 iso2=la iso3=lao pos=noun
+latvia country=1 iso2=lv iso3=lva pos=noun
+lebanon country=1 iso2=lb iso3=lbn pos=noun
+lesotho country=1 iso2=ls iso3=lso pos=noun
+liberia country=1 iso2=lr iso3=lbr pos=noun
+libya country=1 iso2=ly iso3=lby pos=noun
+liechtenstein country=1 iso2=li iso3=lie pos=noun
+lithuania country=1 iso2=lt iso3=ltu pos=noun
+luxembourg country=1 iso2=lu iso3=lux pos=noun
+macao country=1 iso2=mo iso3=mac pos=noun
+madagascar country=1 iso2=mg iso3=mdg pos=noun
+malawi country=1 iso2=mw iso3=mwi pos=noun
+malaysia country=1 iso2=my iso3=mys pos=noun
+maldives country=1 iso2=mv iso3=mdv pos=noun
+mali country=1 iso2=ml iso3=mli pos=noun
+malta country=1 iso2=mt iso3=mlt pos=noun
+malvinas country=1 iso2=fk iso3=flk pos=noun
+marshall islands country=1 iso2=mh iso3=mhl pos=noun
+martinique country=1 iso2=mq iso3=mtq pos=noun
+mauritania country=1 iso2=mr iso3=mrt pos=noun
+mauritius country=1 iso2=mu iso3=mus pos=noun
+mayotte country=1 iso2=yt iso3=myt pos=noun
+mexico country=1 iso2=mx iso3=mex pos=noun
+micronesia country=1 iso2=fm iso3=fsm pos=noun
+federated states of micronesia country=1 iso2=fm iso3=fsm pos=noun
+moldova country=1 iso2=md iso3=mda pos=noun
+the republic of moldova country=1 iso2=md iso3=mda pos=noun
+monaco country=1 iso2=mc iso3=mco pos=noun
+mongolia country=1 iso2=mn iso3=mng pos=noun
+montenegro country=1 iso2=me iso3=mne pos=noun
+montserrat country=1 iso2=ms iso3=msr pos=noun
+morocco country=1 iso2=ma iso3=mar pos=noun
+mozambique country=1 iso2=mz iso3=moz pos=noun
+myanmar country=1 iso2=mm iso3=mmr pos=noun
+namibia country=1 iso2=na iso3=nam pos=noun
+nauru country=1 iso2=nr iso3=nru pos=noun
+nepal country=1 iso2=np iso3=npl pos=noun
+netherlands country=1 iso2=nl iso3=nld pos=noun
+new caledonia country=1 iso2=nc iso3=ncl pos=noun
+new zealand country=1 iso2=nz iso3=nzl pos=noun
+nicaragua country=1 iso2=ni iso3=nic pos=noun
+niger country=1 iso2=ne iso3=ner pos=noun
+nigeria country=1 iso2=ng iso3=nga pos=noun
+niue country=1 iso2=nu iso3=niu pos=noun
+norfolk island country=1 iso2=nf iso3=nfk pos=noun
+northern mariana islands country=1 iso2=mp iso3=mnp pos=noun
+norway country=1 iso2=no iso3=nor pos=noun
+oman country=1 iso2=om iso3=omn pos=noun
+pakistan country=1 iso2=pk iso3=pak pos=noun
+palau country=1 iso2=pw iso3=plw pos=noun
+palestine, state of country=1 iso2=ps iso3=pse pos=noun
+panama country=1 iso2=pa iso3=pan pos=noun
+papua new guinea country=1 iso2=pg iso3=png pos=noun
+paraguay country=1 iso2=py iso3=pry pos=noun
+peru country=1 iso2=pe iso3=per pos=noun
+philippines country=1 iso2=ph iso3=phl pos=noun
+pitcairn country=1 iso2=pn iso3=pcn pos=noun
+poland country=1 iso2=pl iso3=pol pos=noun
+portugal country=1 iso2=pt iso3=prt pos=noun
+puerto rico country=1 iso2=pr iso3=pri pos=noun
+qatar country=1 iso2=qa iso3=qat pos=noun
+republic of north macedonia country=1 iso2=mk iso3=mkd pos=noun
+romania country=1 iso2=ro iso3=rou pos=noun
+russian federation country=1 iso2=ru iso3=rus pos=noun
+rwanda country=1 iso2=rw iso3=rwa pos=noun
+réunion country=1 iso2=re iso3=reu pos=noun
+saint barthélemy country=1 iso2=bl iso3=blm pos=noun
+saint helena, ascension and tristan da cunha country=1 iso2=sh iso3=shn pos=noun
+saint kitts and nevis country=1 iso2=kn iso3=kna pos=noun
+saint lucia country=1 iso2=lc iso3=lca pos=noun
+saint martin country=1 iso2=mf iso3=maf pos=noun
+saint pierre and miquelon country=1 iso2=pm iso3=spm pos=noun
+saint vincent and the grenadines country=1 iso2=vc iso3=vct pos=noun
+samoa country=1 iso2=ws iso3=wsm pos=noun
+san marino country=1 iso2=sm iso3=smr pos=noun
+sao tome and principe country=1 iso2=st iso3=stp pos=noun
+saudi arabia country=1 iso2=sa iso3=sau pos=noun
+senegal country=1 iso2=sn iso3=sen pos=noun
+serbia country=1 iso2=rs iso3=srb pos=noun
+seychelles country=1 iso2=sc iso3=syc pos=noun
+sierra leone country=1 iso2=sl iso3=sle pos=noun
+singapore country=1 iso2=sg iso3=sgp pos=noun
+sint maarten country=1 iso2=sx iso3=sxm pos=noun
+slovakia country=1 iso2=sk iso3=svk pos=noun
+slovenia country=1 iso2=si iso3=svn pos=noun
+solomon islands country=1 iso2=sb iso3=slb pos=noun
+somalia country=1 iso2=so iso3=som pos=noun
+south africa country=1 iso2=za iso3=zaf pos=noun
+south georgia and the south sandwich islands country=1 iso2=gs iso3=sgs pos=noun
+south sudan country=1 iso2=ss iso3=ssd pos=noun
+spain country=1 iso2=es iso3=esp pos=noun
+sri lanka country=1 iso2=lk iso3=lka pos=noun
+sudan country=1 iso2=sd iso3=sdn pos=noun
+suriname country=1 iso2=sr iso3=sur pos=noun
+svalbard and jan mayen country=1 iso2=sj iso3=sjm pos=noun
+sweden country=1 iso2=se iso3=swe pos=noun
+switzerland country=1 iso2=ch iso3=che pos=noun
+syrian arab republic country=1 iso2=sy iso3=syr pos=noun
+taiwan country=1 iso2=tw iso3=twn pos=noun
+tajikistan country=1 iso2=tj iso3=tjk pos=noun
+tanzania country=1 iso2=tz iso3=tza pos=noun
+united republic of tanzania country=1 iso2=tz iso3=tza pos=noun
+thailand country=1 iso2=th iso3=tha pos=noun
+timor-leste country=1 iso2=tl iso3=tls pos=noun
+togo country=1 iso2=tg iso3=tgo pos=noun
+tokelau country=1 iso2=tk iso3=tkl pos=noun
+tonga country=1 iso2=to iso3=ton pos=noun
+trinidad and tobago country=1 iso2=tt iso3=tto pos=noun
+tunisia country=1 iso2=tn iso3=tun pos=noun
+turkey country=1 iso2=tr iso3=tur pos=noun
+turkmenistan country=1 iso2=tm iso3=tkm pos=noun
+turks and caicos islands country=1 iso2=tc iso3=tca pos=noun
+tuvalu country=1 iso2=tv iso3=tuv pos=noun
+uganda country=1 iso2=ug iso3=uga pos=noun
+ukraine country=1 iso2=ua iso3=ukr pos=noun
+united arab emirates country=1 iso2=ae iso3=are pos=noun
+united kingdom of great britain and northern ireland country=1 iso2=gb iso3=gbr pos=noun
+united states minor outlying islands country=1 iso2=um iso3=umi pos=noun
+united states of america country=1 iso2=us iso3=usa pos=noun
+united states virgin islands country=1 iso2=vi iso3=vir pos=noun
+uruguay country=1 iso2=uy iso3=ury pos=noun
+uzbekistan country=1 iso2=uz iso3=uzb pos=noun
+vanuatu country=1 iso2=vu iso3=vut pos=noun
+venezuela country=1 iso2=ve iso3=ven pos=noun
+bolivarian republic of venezuela country=1 iso2=ve iso3=ven pos=noun
+viet nam country=1 iso2=vn iso3=vnm pos=noun
+virgin islands country=1 iso2=vg iso3=vgb pos=noun
+wallis and futuna country=1 iso2=wf iso3=wlf pos=noun
+western sahara country=1 iso2=eh iso3=esh pos=noun
+yemen country=1 iso2=ye iso3=yem pos=noun
+zambia country=1 iso2=zm iso3=zmb pos=noun
+zimbabwe country=1 iso2=zw iso3=zwe pos=noun
+åland islands country=1 iso2=ax iso3=ala pos=noun
+
+# Common names
+
+usa country=1 iso2=us iso3=usa pos=noun
+us country=1 iso2=us iso3=usa pos=noun
+united states country=1 iso2=us iso3=usa pos=noun
+america country=1 iso2=us iso3=usa pos=noun
+uk country=1 iso2=gb iso3=gbr pos=noun
+united kingdom country=1 iso2=gb iso3=gbr pos=noun
+great britain country=1 iso2=gb iso3=gbr pos=noun
+britain country=1 iso2=gb iso3=gbr pos=noun
+england country=1 iso2=gb iso3=gbr pos=noun
+scotland country=1 iso2=gb iso3=gbr pos=noun
+wales country=1 iso2=gb iso3=gbr pos=noun
+russia country=1 iso2=ru iso3=rus pos=noun
+vietnam country=1 iso2=vn iso3=vnm pos=noun
+syria country=1 iso2=sy iso3=syr pos=noun
+laos country=1 iso2=la iso3=lao pos=noun
+ivory coast country=1 iso2=ci iso3=civ pos=noun
+czech republic country=1 iso2=cz iso3=cze pos=noun
+brunei country=1 iso2=bn iso3=brn pos=noun
+north macedonia country=1 iso2=mk iso3=mkd pos=noun
+macedonia country=1 iso2=mk iso3=mkd pos=noun
+palestine country=1 iso2=ps iso3=pse pos=noun
+holland country=1 iso2=nl iso3=nld pos=noun
+burma country=1 iso2=mm iso3=mmr pos=noun
+cape verde country=1 iso2=cv iso3=cpv pos=noun
+east timor country=1 iso2=tl iso3=tls pos=noun
+swaziland country=1 iso2=sz iso3=swz pos=noun
+vatican city country=1 iso2=va iso3=vat pos=noun
+the gambia country=1 iso2=gm iso3=gmb pos=noun
+the bahamas country=1 iso2=bs iso3=bhs pos=noun
+the netherlands country=1 iso2=nl iso3=nld pos=noun
+the philippines country=1 iso2=ph iso3=phl pos=noun
+uae country=1 iso2=ae iso3=are pos=noun

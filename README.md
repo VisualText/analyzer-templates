@@ -11,7 +11,7 @@ For more on the NLP++ language and tooling, see the [VisualText / NLP++ project 
 Each folder in this repository is a self-contained analyzer template with its own `README.md`, sample `input/`, knowledge base (`kb/`), grammar/passes (`spec/`), and working directory (`tmp/`).
 
 ### [Address Parser](Address%20Parser/README.md)
-A parser for American (USPS-format) postal addresses. Extracts house number, street name and suffix/type, city, state, ZIP code, and address type. Also handles Rural Route and Highway Contract addresses, exposing the extracted fields as JSON.
+Finds United States postal addresses in a sentence or on an envelope and splits each into number, street, unit, city, state and ZIP code. Also reads PO boxes, rural routes, highway contracts and military addresses. Built on the library dictionaries, with one strict function that checks every match.
 
 ### [Bare English](Bare%20English/README.md)
 A bare-minimum parser bundled with the full English dictionary. A good starting point when you need dictionary lookup but don't want any domain-specific grammar pre-wired.

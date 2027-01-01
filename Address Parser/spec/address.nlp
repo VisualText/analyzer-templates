@@ -1,0 +1,93 @@
+###############################################
+# FILE: address
+# SUBJ: Find the addresses and record them
+# AUTH: David de Hilster
+# CREATED: 2026-12-31
+# MODIFIED:
+###############################################
+
+# The rules here are loose: a number or a box, some words, a
+# separator, some words, a state and ZIP code. AddressParse (in
+# addrfuncs) is strict: it reads the parts and says whether they make
+# an address. When it says no, the rule fails and the next number in
+# the text gets its chance. "In 2019, John moved to 45 Elm St NW,
+# Portland, OR 97201" therefore starts at 45, not at 2019.
+#
+# The arguments of AddressParse are the first and last node of the
+# street, of the unit and of the city, then the region.
+
+@NODES _ROOT
+
+# 1801 California St, Suite 2400, Denver, CO 80202
+@CHECK
+if (!AddressParse(N1,LastOf(N1,lasteltnode(2)),eltnode(4),lasteltnode(4),eltnode(6),lasteltnode(6),N8,0,0))
+	fail();
+
+@POST
+S.con = AddressAdd(N1,LastOf(N1,lasteltnode(2)),eltnode(4),lasteltnode(4),eltnode(6),lasteltnode(6),N8,0);
+single();
+
+@RULES
+_address <-
+	_xWILD [one match=(_xNUM _numword _zip _pobox _route)]					### (1) house number or box
+	_xWILD [min=0 max=12 fail=(_sep _break _region _zip \? \! \: \; \( \))]	### (2) street
+	_sep																	### (3)
+	_xWILD [min=1 max=5 fail=(_sep _break _region _zip \? \! \: \; \( \))]	### (4) unit
+	_sep																	### (5)
+	_xWILD [min=1 max=8 fail=(_sep _break _region _zip \? \! \: \; \( \))]	### (6) city
+	_sep [opt]																### (7)
+	_xWILD [one match=(_region _zip)]										### (8)
+	@@
+
+# 4321 Oak St, Oakton, MD 12345-6789
+@CHECK
+if (!AddressParse(N1,LastOf(N1,lasteltnode(2)),0,0,eltnode(4),lasteltnode(4),N6,0,0))
+	fail();
+
+@POST
+S.con = AddressAdd(N1,LastOf(N1,lasteltnode(2)),0,0,eltnode(4),lasteltnode(4),N6,0);
+single();
+
+@RULES
+_address <-
+	_xWILD [one match=(_xNUM _numword _zip _pobox _route)]					### (1) house number or box
+	_xWILD [min=0 max=12 fail=(_sep _break _region _zip \? \! \: \; \( \))]	### (2) street
+	_sep																	### (3)
+	_xWILD [min=1 max=8 fail=(_sep _break _region _zip \? \! \: \; \( \))]	### (4) city
+	_sep [opt]																### (5)
+	_xWILD [one match=(_region _zip)]										### (6)
+	@@
+
+# 123 Main Street SW, 98106-1234: no city or state
+@CHECK
+if (!AddressParse(N1,LastOf(N1,lasteltnode(2)),0,0,0,0,N4,0,0))
+	fail();
+
+@POST
+S.con = AddressAdd(N1,LastOf(N1,lasteltnode(2)),0,0,0,0,N4,0);
+single();
+
+@RULES
+_address <-
+	_xWILD [one match=(_xNUM _numword _zip _pobox _route)]					### (1) house number or box
+	_xWILD [min=0 max=12 fail=(_sep _break _region _zip \? \! \: \; \( \))]	### (2) street
+	_sep																	### (3)
+	_xWILD [one match=(_region _zip)]										### (4)
+	@@
+
+# 12 1ST ST NW HAMPTON IA 50441: nothing between street and city.
+# The last argument tells AddressParse to find where the city starts.
+@CHECK
+if (!AddressParse(N1,LastOf(N1,lasteltnode(2)),0,0,0,0,N3,1,0))
+	fail();
+
+@POST
+S.con = AddressAdd(N1,LastOf(N1,lasteltnode(2)),0,0,0,0,N3,1);
+single();
+
+@RULES
+_address <-
+	_xWILD [one match=(_xNUM _numword _zip _pobox _route)]					### (1) house number or box
+	_xWILD [min=1 max=16 fail=(_sep _break _region _zip \? \! \: \; \( \))]	### (2) street and city
+	_xWILD [one match=(_region _zip)]										### (3)
+	@@

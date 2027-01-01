@@ -1,0 +1,36 @@
+###############################################
+# FILE: country
+# SUBJ: Add the country that follows an address
+# AUTH: David de Hilster
+# CREATED: 2026-12-31
+# MODIFIED:
+###############################################
+
+@NODES _ROOT
+
+# ... DC 20008, USA. A short name must be in capitals: "us" is also a
+# pronoun. The country must be on the same line or after a comma.
+@CHECK
+if (!N3.country)
+	fail();
+if (strlength(N3.$text) <= 3 && !strisupper(N3.$text))
+	fail();
+
+@POST
+addstrval(N1.con,"country",N3.$text);
+addstrval(N1.con,"text",N1.$text);
+
+@RULES
+_xNIL <-
+	_address								### (1)
+	_sep [opt]								### (2)
+	_xWILD [one match=(_xALPHA _phrase)]	### (3)
+	@@
+
+@POST
+addstrval(N1.con,"text",N1.$text);
+
+@RULES
+_xNIL <-
+	_address	### (1)
+	@@
