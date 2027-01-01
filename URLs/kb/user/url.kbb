@@ -1,0 +1,23 @@
+# Names that come before a country code in an ending: co.uk, com.au,
+# ac.jp. With one of these, the name before it is the domain:
+# shop.example.co.uk is the domain "example".
+urldata
+  secondlevel
+    ac
+    co
+    com
+    edu
+    gob
+    gov
+    gouv
+    govt
+    ltd
+    mil
+    ne
+    net
+    nhs
+    nom
+    or
+    org
+    plc
+    sch

@@ -1,19 +1,45 @@
-In the world of technology, [artificial intelligence](https://en.wikipedia.org/wiki/Artificial_intelligence) has become a major player. From autonomous vehicles to smart homes, AI is changing the way we live and work. One of the most exciting developments is in the field of [machine learning](https://en.wikipedia.org/wiki/Machine_learning), where computers can learn and improve from experience without being explicitly programmed.
+With a scheme
+The docs are at https://docs.example.org/guide/install.html.
+Old mirror: http://mirror.example.net/pub/
+Files: ftp://ftp.example.com/files/file.zip
+Other schemes: s3://my-bucket/data/2024/file.csv and git://git.example.org/project.git
 
-If you're interested in staying up-to-date with the latest tech trends, consider following reputable tech news websites like [TechCrunch](https://techcrunch.com/) and [Wired](https://www.wired.com/). These sources provide insightful articles and in-depth analysis on the ever-evolving tech landscape.
+Without a scheme
+Go to www.visualtext.org for the manuals.
+Your inbox is at mail.google.com/mail/u/0
+Short link: bit.ly/123xyz
+Try example.com, example.museum or shop.example.co.uk.
 
-For those looking to enhance their coding skills, websites like [Codecademy](https://www.codecademy.com/) and [Coursera](https://www.coursera.org/) offer a wide range of online courses in programming and data science.
-
-Explore the fascinating world of AI and tech, and you'll discover a wealth of opportunities to learn and grow!
-
-Final domain is in www.artrmidjifwoith-jvjf.cpa.aero. Apart from this a file transfer protocal hyperlink ftp://ftp.example.com/myfile.zip.
-https://download.mozilla.org.uk/?product=firefox-latest-ssl&os=win64&lang=en-US
-For any further assistnace go to https://music.youtube.com/channel/UCE5XNpliPM-SmyFEp61tL_g. This is the bext website out there
-https://play.google.com/store/apps/details?id=com.example.app.
-https://www.google.com/search?q=example.
-ftp://ftp.example.com/files/file.zip
-https://www.facebook.com/user.
-https://bit.ly/123xyz
-https://www.proxyserver.com/browse?url=https://www.example.com
+Path, query and fragment
 https://www.example.com/videos/video.mp4
-https://github.com/VisualText/py-package-nlpengine/tree/main/NLPPlus/analyzers
+https://www.google.com/search?q=natural+language&hl=en
+https://en.wikipedia.org/wiki/NLP#History
+https://www.proxyserver.com/browse?url=https://www.example.com
+
+Port, user and IP address
+http://localhost:3000/
+http://10.0.4.17:8080/admin
+ftp://anon:secret@ftp.example.org/pub/
+example.com:8443/status
+
+Country endings
+https://www.bbc.co.uk/news
+https://shop.example.com.au/cart
+https://www.example.de/impressum
+
+With punctuation around it
+Is it https://example.com/search?q=nlp+tools&page=2?
+"https://example.com/quoted" and <https://example.net/angle> are the same kind.
+Read [the guide](https://docs.example.org/guide/) first.
+See (https://example.org/in-brackets).
+One with brackets of its own: https://en.wikipedia.org/wiki/NLP_(disambiguation).
+
+Capitals and other alphabets
+HTTPS://WWW.EXAMPLE.COM/Path?Q=1
+https://münchen.example.de/straße
+
+Not links
+He wrote to jane.doe@example.com about readme.md and setup.py.
+Files: index.html, main.rs, report.docx, archive.tar.gz
+Version 2.5.1.3 is out. I said no.It was late.
+The ratio is 3.5/5 and the time 10:30.

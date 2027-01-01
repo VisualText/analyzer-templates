@@ -41,7 +41,7 @@ Lays out the basics of paragraph and sentence segmentation with dictionary looku
 Recognizes telephone numbers in many international and US formats (e.g. `212.456.7890`, `+1 212-456-7890`, `1-212-456-7890`). For each number it extracts the area code, prefix, station, and phone type (mobile/landline).
 
 ### [URLs](URLs/README.md)
-Identifies hyperlinks of many shapes and extracts the scheme (http/https/ftp/…), sub-domain, domain name, page path, and top-level domain, emitting the result as JSON.
+Finds links, with or without a scheme, and splits each into scheme, subdomain, domain, ending, country, port, path, query and fragment. Leaves out the punctuation after a link. Loose rules and one strict function that checks every match.
 
 ### [XOUT](xout/README.md)
 A utility analyzer that masks all alphanumeric text as `x`. Useful for sanitizing or redacting sample text while preserving structure.

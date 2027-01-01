@@ -1,0 +1,25 @@
+The docs moved to https://docs.example.org/guide/install.html#linux last week.
+Our staging server is http://10.0.4.17:8080/admin (ask for a password).
+See www.visualtext.org, or mail.google.com/mail/u/0 for your inbox.
+Download from ftp://files.example.co.uk/pub/tool-2.1.tar.gz.
+Is it https://example.com/search?q=nlp+tools&page=2?
+"https://shop.example.com.au/cart" is the cart page.
+Run the dev server on http://localhost:3000/ and open it.
+He wrote to jane.doe@example.com about readme.md and setup.py.
+Read more at example.com/blog.
+Wikipedia: https://en.wikipedia.org/wiki/Natural_language_processing_(disambiguation).
+The file is at s3://my-bucket/data/2024/file.csv
+Version 2.5.is out. I said no.It was late.
+
+Try HTTPS://WWW.EXAMPLE.COM/Path?Q=1 in capitals.
+Mail us: mailto:info@example.org or call.
+<https://example.net/a,b;c>
+Link in quotes: 'https://example.io/x'.
+It's at http://[::1]:8080/ locally.
+IDN: https://münchen.example.de/straße
+Port only: example.com:8443/status
+User: ftp://anon:secret@ftp.example.org/pub/
+See example.museum and nytimes.com, also t.co/abc and docs.python.org/3/.
+Trailing dots... https://example.com/a/...
+Files: index.html, main.rs, report.docx, archive.tar.gz, v1.2.3
+Check http://example.com/a(b)c) too.

@@ -1,0 +1,284 @@
+###############################################
+# FILE: urlfuncs
+# SUBJ: Functions that check a link and take it apart
+# AUTH: David de Hilster
+# CREATED: 2026-12-31
+# MODIFIED:
+###############################################
+
+@DECL
+
+#---------------------------------------------------------------
+# TextOf: the text from node L.first to L.last. A link has no white
+# space, so the tokens are put together as they are.
+#---------------------------------------------------------------
+TextOf(L.first,L.last)
+{
+	L.str = 0;
+	for (L.node = L.first; L.node; L.node = pnnext(L.node))
+	{
+		if (L.str)
+			L.str = L.str + pnvar(L.node,"$text");
+		else
+			L.str = pnvar(L.node,"$text");
+		if (L.node == L.last)
+			break;
+	}
+	return L.str;
+}
+
+LastOf(L.first,L.last)
+{
+	if (L.last)
+		return L.last;
+	return L.first;
+}
+
+# Before and After: the parts of L.str around position L.at
+Before(L.str,L.at)
+{
+	if (L.at <= 0)
+		return 0;
+	return strpiece(L.str,0,L.at - 1);
+}
+
+After(L.str,L.at)
+{
+	if (L.at >= strlength(L.str))
+		return 0;
+	return strpiece(L.str,L.at,strlength(L.str) - 1);
+}
+
+# 1 if L.str has a "(" that still needs its ")"
+IsOpen(L.str)
+{
+	return strchrcount(L.str,"(") > strchrcount(L.str,")");
+}
+
+# 1 if L.name can be a name in a host: letters, digits and hyphens,
+# and no hyphen at either end
+IsName(L.name)
+{
+	if (!L.name || strstartswith(L.name,"-") || strendswith(L.name,"-"))
+		return 0;
+	L.chars = split(L.name,"");
+	for (L.i = 0; L.i < strlength(L.name); L.i++)
+	{
+		L.c = L.chars[L.i];
+		if (!strisalpha(L.c) && !strisdigit(L.c) && L.c != "-")
+			return 0;
+	}
+	return 1;
+}
+
+# JoinNames: names L.from up to, not including, L.to, with dots
+# between them. (strjoin needs an array, and one name is not one.)
+JoinNames(L.names,L.from,L.to)
+{
+	L.str = L.names[L.from];
+	for (L.i = L.from + 1; L.i < L.to; L.i++)
+		L.str = L.str + "." + L.names[L.i];
+	return L.str;
+}
+
+#---------------------------------------------------------------
+# The endings come from url-domains.dict (com, org, museum ...) and
+# url-countries.dict (uk, de ...).
+#   IsEnding   1 for any of them
+#   IsGeneric  1 for one that is not a two-letter country code
+#   Country    the country of a two-letter code, or 0
+#---------------------------------------------------------------
+IsEnding(L.name)
+{
+	L.word = dictfindword(L.name);
+	if (!L.word)
+		return 0;
+	if (numval(L.word,"domain") || strval(L.word,"urlcountry"))
+		return 1;
+	return 0;
+}
+
+IsGeneric(L.name)
+{
+	return IsEnding(L.name) && strlength(L.name) > 2;
+}
+
+Country(L.name)
+{
+	if (strlength(L.name) != 2)
+		return 0;
+	L.word = dictfindword(L.name);
+	if (!L.word)
+		return 0;
+	return strval(L.word,"urlcountry");
+}
+
+#---------------------------------------------------------------
+# UrlParse: decide whether the nodes are a link. Returns 0 if not.
+# If L.con is given, also records the parts in it.
+#
+#   L.first-L.last  the nodes
+#   L.schemed       1 if it starts with a scheme: https://
+#   L.close         1 if the last node is a ")" that ends a phrase.
+#                   It is part of the link only if a "(" needs it.
+#
+#   https://jane@shop.example.co.uk:8080/cart/view?id=7&x=1#top
+#   scheme  user host               port path      query    fragment
+#
+# The host is read from the end:
+#   shop.example.co.uk -> tld=co.uk domain=example subdomain=shop
+#
+# A scheme is proof enough: http://localhost:3000 is a link. Without
+# one, "readme.md" and "no.It was late" look like hosts too (md is
+# Moldova and it is Italy). A host without a scheme therefore needs a
+# known ending, and one of:
+#   www in front            www.example.de
+#   a longer ending         example.com, example.museum
+#   an ending such as       example.co.uk
+#   a path                  bit.ly/123xyz
+#---------------------------------------------------------------
+UrlParse(L.first,L.last,L.schemed,L.close,L.con)
+{
+	L.url = TextOf(L.first,L.last);
+	if (L.close && !IsOpen(Before(L.url,strlength(L.url) - 1)))
+		return 0;
+	L.rest = L.url;
+
+	if (L.schemed)
+	{
+		L.at = strindexof(L.rest,"://");
+		L.scheme = strtolower(Before(L.rest,L.at));
+		L.rest = After(L.rest,L.at + 3);
+	}
+
+	# From the end: #fragment, then ?query, then /path
+	L.at = strindexof(L.rest,"#");
+	if (L.at >= 0)
+	{
+		L.fragment = After(L.rest,L.at + 1);
+		L.rest = Before(L.rest,L.at);
+	}
+	L.at = strindexof(L.rest,"?");
+	if (L.at >= 0)
+	{
+		L.query = After(L.rest,L.at + 1);
+		L.rest = Before(L.rest,L.at);
+	}
+	L.at = strindexof(L.rest,"/");
+	if (L.at >= 0)
+	{
+		L.path = After(L.rest,L.at);
+		L.rest = Before(L.rest,L.at);
+	}
+
+	# What is left: user@host:port
+	L.at = strlastindexof(L.rest,"@");
+	if (L.at >= 0)
+	{
+		L.user = Before(L.rest,L.at);
+		L.rest = After(L.rest,L.at + 1);
+	}
+	L.at = strlastindexof(L.rest,":");
+	if (L.at >= 0)
+	{
+		L.port = After(L.rest,L.at + 1);
+		if (!L.port || !strisdigit(L.port))
+			return 0;
+		L.rest = Before(L.rest,L.at);
+	}
+	if (!L.rest)
+		return 0;
+	L.host = strtolower(L.rest);
+
+	# The names of the host
+	L.names = split(L.host,".");
+	L.n = arraylength(L.names);
+	L.digits = 0;
+	for (L.i = 0; L.i < L.n; L.i++)
+	{
+		if (!IsName(L.names[L.i]))
+			return 0;
+		if (strisdigit(L.names[L.i]))
+			L.digits++;
+	}
+
+	if (L.n == 4 && L.digits == 4)
+	{
+		# 10.0.4.17, and with a scheme only: 2.5.1.3 can be a version
+		if (!L.schemed)
+			return 0;
+		L.ip = L.host;
+	}
+	else if (L.n == 1)
+	{
+		# localhost, my-bucket
+		if (!L.schemed)
+			return 0;
+		L.domain = L.host;
+	}
+	else
+	{
+		L.tld = L.names[L.n - 1];
+		L.d = L.n - 2;
+		if (L.n >= 3 && Country(L.tld) && findconcept(G.secondlevel,L.names[L.n - 2]))
+		{
+			L.tld = L.names[L.n - 2] + "." + L.tld;
+			L.d = L.n - 3;
+			L.strong = 1;
+		}
+		L.domain = L.names[L.d];
+		if (L.d > 0)
+			L.subdomain = JoinNames(L.names,0,L.d);
+		L.country = Country(L.names[L.n - 1]);
+
+		if (!L.schemed)
+		{
+			if (!IsEnding(L.names[L.n - 1]) || strisdigit(L.domain))
+				return 0;
+			if (!L.strong && !IsGeneric(L.tld) && !L.path && L.names[0] != "www")
+				return 0;
+		}
+	}
+
+	if (!L.con)
+		return 1;
+
+	addstrval(L.con,"url",L.url);
+	if (L.scheme)
+		addstrval(L.con,"scheme",L.scheme);
+	if (L.user)
+		addstrval(L.con,"user",L.user);
+	addstrval(L.con,"host",L.host);
+	if (L.ip)
+		addstrval(L.con,"ip",L.ip);
+	if (L.subdomain)
+		addstrval(L.con,"subdomain",L.subdomain);
+	if (L.domain)
+		addstrval(L.con,"domain",L.domain);
+	if (L.tld)
+		addstrval(L.con,"tld",L.tld);
+	if (L.country)
+		addstrval(L.con,"country",L.country);
+	if (L.port)
+		addstrval(L.con,"port",L.port);
+	if (L.path)
+		addstrval(L.con,"path",L.path);
+	if (L.query)
+		addstrval(L.con,"query",L.query);
+	if (L.fragment)
+		addstrval(L.con,"fragment",L.fragment);
+	return 1;
+}
+
+#---------------------------------------------------------------
+# UrlAdd: add a concept for a link and record its parts.
+#---------------------------------------------------------------
+UrlAdd(L.first,L.last,L.schemed,L.close)
+{
+	G.count++;
+	L.con = makeconcept(G.urls,"url" + str(G.count));
+	UrlParse(L.first,L.last,L.schemed,L.close,L.con);
+	return L.con;
+}
+
+@@DECL

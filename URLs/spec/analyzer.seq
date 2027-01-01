@@ -1,16 +1,7 @@
-dicttok	nil	# Gen:   Convert input to token list
-nlp	KBFuncs	# Library of KB/link helper functions
-nlp	funcs	# Analyzer-specific helpers (attrs, JSON output)
-nlp	kbinit	# Grab the Links concept from the KB
-nlp	Lines	# Segment text into _LINE / _BLANKLINE nodes
-nlp	removeblankline	# Drop blank lines
-nlp	Links	# Match domain tails (.name / .name.cc)
-nlp	Link1	# Flag lines that contain a link as _conlink
-nlp	Link2	# Match full schemed URLs (scheme://host/path)
-nlp	Link3	# Trim trailing punctuation off a link (_extra)
-nlp	Link4	# Match sub-domain host URLs with a page path
-nlp	Link5	# Match bare host URLs and set domain parts
-nlp	Link6	# More bare-host URL shapes and domain parts
-nlp	Link7	# Build a link concept and attach its attributes
-nlp	Link8	# Dump the Links KB concept for inspection
-nlp	output	# Write extracted links to output.json
+dicttok	nil	# Tokens, with the dictionaries looked up
+nlp	KBFuncs	# Library of knowledge base functions
+nlp	urlfuncs	# UrlParse: check a link and take it apart
+nlp	kbinit	# Make the "urls" concept
+nlp	ends	# Mark the punctuation that ends a phrase
+nlp	url	# Find the links and record them
+nlp	output	# Write urls.kbb and output.json

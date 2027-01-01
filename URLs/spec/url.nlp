@@ -1,0 +1,103 @@
+###############################################
+# FILE: url
+# SUBJ: Find the links and record them
+# AUTH: David de Hilster
+# CREATED: 2026-12-31
+# MODIFIED:
+###############################################
+
+# The rules are loose: a start, then everything up to white space or
+# to the punctuation that ends a phrase (see the pass "ends").
+# UrlParse (in urlfuncs) is strict: it reads the parts and says
+# whether they make a link.
+#
+# Each rule comes twice. The first takes a ")" at the end, and
+# UrlParse says no unless a "(" in the link needs it:
+#   https://en.wikipedia.org/wiki/NLP_(disambiguation)    yes
+#   [Wired](https://www.wired.com/)                       no
+
+@NODES _ROOT
+
+# https://docs.example.org/guide/install.html#linux
+@CHECK
+if (!UrlParse(N1,N7,1,1,0))
+	fail();
+
+@POST
+S.con = UrlAdd(N1,N7,1,1);
+single();
+
+@RULES
+_url <-
+	_xALPHA												### (1) scheme
+	_xWILD [star match=(_xALPHA _xNUM \+ \- \.)]		### (2)
+	\:													### (3)
+	\/													### (4)
+	\/													### (5)
+	_xWILD [plus fail=(_xWHITE _end _close \< \> \")]	### (6) the rest
+	_close												### (7)
+	@@
+
+@CHECK
+if (!UrlParse(N1,lasteltnode(6),1,0,0))
+	fail();
+
+@POST
+S.con = UrlAdd(N1,lasteltnode(6),1,0);
+single();
+
+@RULES
+_url <-
+	_xALPHA												### (1) scheme
+	_xWILD [star match=(_xALPHA _xNUM \+ \- \.)]		### (2)
+	\:													### (3)
+	\/													### (4)
+	\/													### (5)
+	_xWILD [plus fail=(_xWHITE _end _close \< \> \")]	### (6) the rest
+	@@
+
+# jane.doe@example.com is an email address. It is taken here so that
+# "example.com" is not found as a link.
+@RULES
+_email <-
+	_xWILD [plus match=(_xALPHA _xNUM \. \_ \- \+)]	### (1)
+	\@												### (2)
+	_xWILD [plus match=(_xALPHA _xNUM \. \-)]		### (3)
+	@@
+
+# www.visualtext.org    mail.google.com/mail/u/0
+# With no scheme, UrlParse asks for a known ending and more: see there.
+@CHECK
+if (!UrlParse(N1,N6,0,1,0))
+	fail();
+
+@POST
+S.con = UrlAdd(N1,N6,0,1);
+single();
+
+@RULES
+_url <-
+	_xWILD [one match=(_xALPHA _xNUM)]					### (1)
+	_xWILD [star match=(_xALPHA _xNUM \-)]				### (2)
+	\.													### (3)
+	_xWILD [one match=(_xALPHA _xNUM)]					### (4)
+	_xWILD [star fail=(_xWHITE _end _close \< \> \")]	### (5) the rest
+	_close												### (6)
+	@@
+
+@CHECK
+if (!UrlParse(N1,LastOf(N4,lasteltnode(5)),0,0,0))
+	fail();
+
+@POST
+S.con = UrlAdd(N1,LastOf(N4,lasteltnode(5)),0,0);
+single();
+
+@RULES
+_url <-
+	_xWILD [one match=(_xALPHA _xNUM)]					### (1)
+	_xWILD [star match=(_xALPHA _xNUM \-)]				### (2)
+	\.													### (3)
+	_xWILD [one match=(_xALPHA _xNUM)]					### (4)
+	_xWILD [star fail=(_xWHITE _end _close \< \> \")]	### (5) the rest
+	@@

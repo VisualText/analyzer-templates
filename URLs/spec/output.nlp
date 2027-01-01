@@ -1,13 +1,14 @@
 ###############################################
 # FILE: output
-# SUBJ: Write the extracted links to output.json
-# AUTH: Kruthika
-# CREATED: 2023-11-2 20:0:27
+# SUBJ: Write the results as KBB and JSON
+# AUTH: David de Hilster
+# CREATED: 2026-12-31
 # MODIFIED:
 ###############################################
 
 @CODE
-# Serialize all collected link concepts as a JSON array to output.json
-# (in the run's log folder) via the XMLOut helper in funcs.nlp.
-XMLOut("output.json")
+
+SaveKB("urls.kbb",G.urls,2);
+JsonKB("output.json",G.urls);
+
 @@CODE

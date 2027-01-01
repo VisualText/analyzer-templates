@@ -1,14 +1,21 @@
 ###############################################
 # FILE: kbinit
-# SUBJ: Initialize the Links knowledge-base concept
-# AUTH: Kruthika
-# CREATED: 2023-11-2 15:48:30
+# SUBJ: Make the concept that collects the links
+# AUTH: David de Hilster
+# CREATED: 2026-12-31
 # MODIFIED:
 ###############################################
 
 @CODE
 
-# Fetch (creating if needed) the "Links" concept under the KB root; each
-# link found later becomes a child concept of G("links").
-G.links = getconcept(findroot(),"Links");
+# One concept per link found: url1, url2 ... Numbered concepts with
+# the same base name come out of JsonKB as a JSON array.
+G.urls = getconcept(findroot(),"urls");
+rmchildren(G.urls);
+G.count = 0;
+
+# From kb/user/url.kbb: the names that come before a country code in
+# endings such as co.uk and com.au.
+G.secondlevel = findconcept(findconcept(findroot(),"urldata"),"secondlevel");
+
 @@CODE
