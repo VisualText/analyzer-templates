@@ -1,0 +1,589 @@
+###############################################
+# FILE: datefuncs
+# SUBJ: Functions that check dates and times and record them
+# AUTH: David de Hilster
+# CREATED: 2026-12-31
+# MODIFIED:
+###############################################
+
+@DECL
+
+#---------------------------------------------------------------
+# Small helpers
+#---------------------------------------------------------------
+Num(L.node)
+{
+	return num(pnvar(L.node,"$text"));
+}
+
+Len(L.node)
+{
+	return strlength(pnvar(L.node,"$text"));
+}
+
+# 7 -> "07"
+Pad(L.n)
+{
+	if (L.n < 10)
+		return "0" + str(L.n);
+	return str(L.n);
+}
+
+IsCap(L.node)
+{
+	return strisupper(strpiece(pnvar(L.node,"$text"),0,0));
+}
+
+# SameLine: 1 if no node after L.first, up to L.last, starts a line.
+# The tokenizer gives the first token of a line the attribute NL.
+SameLine(L.first,L.last)
+{
+	if (!L.first || !L.last || L.first == L.last)
+		return 1;
+	for (L.node = pnnext(L.first); L.node; L.node = pnnext(L.node))
+	{
+		if (pnvar(L.node,"NL"))
+			return 0;
+		if (L.node == L.last)
+			break;
+	}
+	return 1;
+}
+
+# Glued: 1 if no node after L.first, up to L.last, has a space before
+# it. (NOSP: no space before the token.)
+Glued(L.first,L.last)
+{
+	if (L.first == L.last)
+		return 1;
+	for (L.node = pnnext(L.first); L.node; L.node = pnnext(L.node))
+	{
+		if (!pnvar(L.node,"NOSP"))
+			return 0;
+		if (L.node == L.last)
+			break;
+	}
+	return 1;
+}
+
+# InNumber: 1 if the nodes L.first to L.last are in the middle of
+# something longer, such as 192.168.1.1, 1:10:04:23 or v2.10.2014.
+# L.time is 1 for a time. A time can have a hyphen on either side
+# (12:30-13:15) and a T before it (2017-02-03T09:04:08).
+InNumber(L.first,L.last,L.time)
+{
+	L.prev = pnprev(L.first);
+	if (L.prev && pnvar(L.first,"NOSP"))
+	{
+		L.text = pnvar(L.prev,"$text");
+		if (strisdigit(L.text) || L.text == "." || L.text == "/" || L.text == ":"
+			|| L.text == "," || L.text == "$")
+		return 1;
+		if (L.text == "-" && !L.time)
+			return 1;
+		if (strisalpha(L.text) && !(L.time && strequalnocase(L.text,"t")))
+			return 1;
+	}
+	L.next = pnnext(L.last);
+	if (L.next && pnvar(L.next,"NOSP"))
+	{
+		L.text = pnvar(L.next,"$text");
+		if (strisdigit(L.text) || L.text == "/" || L.text == ":")
+			return 1;
+		if (L.text == "-" && !L.time)
+			return 1;
+		L.after = pnnext(L.next);
+		if ((L.text == "." || L.text == ",") && L.after && pnvar(L.after,"NOSP")
+			&& strisdigit(pnvar(L.after,"$text")))
+		return 1;
+	}
+	return 0;
+}
+
+#---------------------------------------------------------------
+# Years, months and days
+#---------------------------------------------------------------
+DaysIn(L.month,L.year)
+{
+	if (L.month == 2)
+	{
+		if (!L.year)
+			return 29;
+		# A leap year: every fourth year, but of the years that end
+		# in 00 only those that can be divided by 400
+		L.r4 = L.year % 4;
+		L.r100 = L.year % 100;
+		L.r400 = L.year % 400;
+		if (L.r400 == 0)
+			return 29;
+		if (L.r4 == 0 && L.r100 != 0)
+			return 29;
+		return 28;
+	}
+	if (L.month == 4 || L.month == 6 || L.month == 9 || L.month == 11)
+		return 30;
+	return 31;
+}
+
+# 1 for a number of four digits from 1000 to 2999
+IsYear(L.node)
+{
+	if (!L.node || !strisdigit(pnvar(L.node,"$text")) || Len(L.node) != 4)
+		return 0;
+	return Num(L.node) >= 1000 && Num(L.node) <= 2999;
+}
+
+# YearOf: 2014 for "2014" and for "14", 1987 for "87", 0 for others
+YearOf(L.node)
+{
+	if (IsYear(L.node))
+		return Num(L.node);
+	if (Len(L.node) != 2)
+		return 0;
+	if (Num(L.node) < 50)
+		return 2000 + Num(L.node);
+	return 1900 + Num(L.node);
+}
+
+# DateOk: 1 if the month is 1 to 12 and the day is in the month.
+# A day or a year of 0 means that it was not given.
+DateOk(L.year,L.month,L.day)
+{
+	if (L.month < 1 || L.month > 12)
+		return 0;
+	L.days = DaysIn(L.month,L.year);
+	if (L.day > L.days)
+		return 0;
+	return 1;
+}
+
+#---------------------------------------------------------------
+# NumericDate: 1 if the three numbers make a date. Sets G.year,
+# G.month, G.day and G.ambiguous.
+#
+#   2024-12-31    the year first: year, month, day
+#   25/12/2024    a number above 12 is the day
+#   04.12.2023    with periods: day, month (as written in Europe)
+#   3/4/2024      can be both: G.dayfirst decides, and G.ambiguous is 1
+#
+# The year has four digits, or two with "/" and "-". So 1.2.3 and
+# 1/2/3 are not dates.
+#---------------------------------------------------------------
+NumericDate(L.a,L.s1,L.b,L.s2,L.c)
+{
+	G.year = 0;
+	G.month = 0;
+	G.day = 0;
+	G.ambiguous = 0;
+	L.sep = pnvar(L.s1,"$text");
+	if (pnvar(L.s2,"$text") != L.sep)
+		return 0;
+	if (!SameLine(L.a,L.c) || InNumber(L.a,L.c,0))
+		return 0;
+	if (L.sep == ".")
+	{
+		# 11. 12. 2014: a space can follow the period
+		if (!pnvar(L.s1,"NOSP") || !pnvar(L.s2,"NOSP"))
+			return 0;
+	}
+	else if (!Glued(L.a,L.c))
+		return 0;
+
+	if (Len(L.a) == 4)
+	{
+		if (!IsYear(L.a) || Len(L.b) > 2 || Len(L.c) > 2)
+			return 0;
+		L.year = Num(L.a);
+		L.month = Num(L.b);
+		L.day = Num(L.c);
+	}
+	else
+	{
+		if (Len(L.a) > 2 || Len(L.b) > 2)
+			return 0;
+		L.year = YearOf(L.c);
+		if (!L.year || (L.sep == "." && Len(L.c) != 4))
+			return 0;
+		L.x = Num(L.a);
+		L.y = Num(L.b);
+		L.dayfirst = G.dayfirst;
+		if (L.sep == ".")
+			L.dayfirst = 1;
+		if (L.x > 12 && L.y <= 12)
+			L.dayfirst = 1;
+		else if (L.y > 12 && L.x <= 12)
+			L.dayfirst = 0;
+		else if (L.x != L.y && L.sep != ".")
+			G.ambiguous = 1;
+		if (L.dayfirst)
+		{
+			L.day = L.x;
+			L.month = L.y;
+		}
+		else
+		{
+			L.month = L.x;
+			L.day = L.y;
+		}
+	}
+	if (L.day < 1 || !DateOk(L.year,L.month,L.day))
+		return 0;
+	G.year = L.year;
+	G.month = L.month;
+	G.day = L.day;
+	return 1;
+}
+
+#---------------------------------------------------------------
+# NameDate: 1 if the nodes make a date with the name of a month.
+# Sets G.year, G.month and G.day.
+#
+#   L.daynode    a number (19), an _ordinal (19th) or a word (first), or 0
+#   L.monthnode  the word for the month. The dictionary
+#                en-monthsdays.dict gives it the attribute "month".
+#   L.yearnode   a number of four digits, or 0
+#   L.of         not 0 if a word such as "first" can be the day:
+#                "the first of May", "May first", and not "first May"
+#   L.first, L.last   the first and last node, to check the line
+#
+# With no year, the month needs a capital: "July 4" and not "you may
+# 5 times".
+#---------------------------------------------------------------
+NameDate(L.daynode,L.monthnode,L.yearnode,L.of,L.first,L.last)
+{
+	G.year = 0;
+	G.month = 0;
+	G.day = 0;
+	G.ambiguous = 0;
+	L.month = pnvar(L.monthnode,"month");
+	if (!L.month || !SameLine(L.first,L.last))
+		return 0;
+
+	L.day = 0;
+	if (L.daynode)
+	{
+		if (pnname(L.daynode) == "_ordinal")
+			L.day = pnvar(L.daynode,"num");
+		else if (strisdigit(pnvar(L.daynode,"$text")))
+		{
+			if (Len(L.daynode) > 2 || InNumber(L.daynode,L.daynode,0))
+				return 0;
+			L.day = Num(L.daynode);
+		}
+		else if (L.of)
+			L.day = pnvar(L.daynode,"ordinal");
+		if (L.day < 1)
+			return 0;
+	}
+
+	L.year = 0;
+	if (L.yearnode)
+	{
+		if (!IsYear(L.yearnode) || InNumber(L.yearnode,L.yearnode,0))
+			return 0;
+		L.year = Num(L.yearnode);
+	}
+	if (!L.year && !IsCap(L.monthnode))
+		return 0;
+	if (!DateOk(L.year,L.month,L.day))
+		return 0;
+	G.year = L.year;
+	G.month = L.month;
+	G.day = L.day;
+	return 1;
+}
+
+# KeepMarks: a new node gets the marks of its first token. NL: it
+# starts a line. NOSP: no space before it. Without them, a date at
+# the end of a line would join the time at the start of the next.
+KeepMarks(L.node)
+{
+	L.child = pndown(L.node);
+	if (!L.child)
+		return;
+	if (pnvar(L.child,"NL"))
+		pnreplaceval(L.node,"NL",1);
+	if (pnvar(L.child,"NOSP"))
+		pnreplaceval(L.node,"NOSP",1);
+}
+
+# FillDate: put what NumericDate or NameDate found on the node
+FillDate(L.node)
+{
+	KeepMarks(L.node);
+	if (G.year)
+		pnreplaceval(L.node,"year",G.year);
+	if (G.month)
+		pnreplaceval(L.node,"month",G.month);
+	if (G.day)
+		pnreplaceval(L.node,"day",G.day);
+	if (G.ambiguous)
+		pnreplaceval(L.node,"ambiguous",1);
+}
+
+#---------------------------------------------------------------
+# LoneYear: 1 if the number is a year by itself. Any number from
+# 1900 to 2099 could be one ("2004 customers"), so it needs a reason:
+#   a word before it      in 2008, since 1999, from 1999
+#   a year before it      from 1999 to 2004, 1999-2004
+#   nothing else          2004 alone on a line
+#---------------------------------------------------------------
+LoneYear(L.node)
+{
+	if (!IsYear(L.node) || Num(L.node) < 1900 || Num(L.node) > 2099 || InNumber(L.node,L.node,0))
+		return 0;
+	L.prev = pnprev(L.node);
+	L.next = pnnext(L.node);
+	if (pnvar(L.node,"NL") || !L.prev)
+	{
+		if (!L.next || pnvar(L.next,"NL"))
+			return 1;
+		return 0;
+	}
+	L.word = strtolower(pnvar(L.prev,"$text"));
+	if (L.word == "in" || L.word == "since" || L.word == "during" || L.word == "until"
+		|| L.word == "till" || L.word == "circa" || L.word == "year" || L.word == "from"
+	|| L.word == "by")
+	return 1;
+	if (L.word == "to" || L.word == "and" || L.word == "-")
+	{
+		L.before = pnprev(L.prev);
+		if (L.before && pnvar(L.before,"yearonly"))
+			return 1;
+	}
+	return 0;
+}
+
+#---------------------------------------------------------------
+# TimeParse: 1 if the numbers make a time. Sets G.hour, G.minute,
+# G.second, G.hassec and G.fraction. The hour is from 0 to 23:
+# 2:21 p.m. gives 14.
+#
+#   L.h, L.m, L.s   the number nodes. L.m and L.s can be 0.
+#   L.f             the part of a second (08.001), or 0
+#   L.ampm          am, pm or an _ampm node, or 0
+#---------------------------------------------------------------
+TimeParse(L.h,L.m,L.s,L.f,L.ampm)
+{
+	L.last = L.h;
+	if (L.m)
+		L.last = L.m;
+	if (L.s)
+		L.last = L.s;
+	if (L.f)
+		L.last = L.f;
+	if (!Glued(L.h,L.last) || !SameLine(L.h,L.ampm) || InNumber(L.h,L.last,1))
+		return 0;
+
+	# 16:05:33+02:00 and 16:05:33-05:00: the part after the sign is a
+	# time zone and not a time. 12:30-13:15 is two times: a time zone
+	# comes after a time with seconds, and has none itself.
+	L.prev = pnprev(L.h);
+	if (L.prev && pnvar(L.h,"NOSP"))
+	{
+		L.sign = pnvar(L.prev,"$text");
+		L.before = pnprev(L.prev);
+		if (L.sign == "+")
+			return 0;
+		if (L.sign == "-" && !L.s && L.before && pnvar(L.before,"hassec"))
+			return 0;
+	}
+
+	if (Len(L.h) > 2)
+		return 0;
+	L.hour = Num(L.h);
+	L.minute = 0;
+	L.second = 0;
+	if (L.m)
+	{
+		if (Len(L.m) != 2)
+			return 0;
+		L.minute = Num(L.m);
+	}
+	if (L.s)
+	{
+		if (Len(L.s) != 2)
+			return 0;
+		L.second = Num(L.s);
+	}
+	if (L.hour > 23 || L.minute > 59 || L.second > 59)
+		return 0;
+
+	if (L.ampm)
+	{
+		if (L.hour < 1 || L.hour > 12)
+			return 0;
+		L.pm = pnvar(L.ampm,"pm") || strequalnocase(pnvar(L.ampm,"$text"),"pm");
+		if (L.pm && L.hour < 12)
+			L.hour = L.hour + 12;
+		if (!L.pm && L.hour == 12)
+			L.hour = 0;
+	}
+
+	G.hour = L.hour;
+	G.minute = L.minute;
+	G.second = L.second;
+	G.hassec = 0;
+	if (L.s)
+		G.hassec = 1;
+	G.fraction = 0;
+	if (L.f)
+		G.fraction = pnvar(L.f,"$text");
+	return 1;
+}
+
+# FillTime: put what TimeParse found on the node. The hour and the
+# minute can be 0, so "hastime" says that the node has a time.
+FillTime(L.node)
+{
+	KeepMarks(L.node);
+	pnreplaceval(L.node,"hastime",1);
+	pnreplaceval(L.node,"hour",G.hour);
+	pnreplaceval(L.node,"minute",G.minute);
+	pnreplaceval(L.node,"second",G.second);
+	pnreplaceval(L.node,"hassec",G.hassec);
+	if (G.fraction)
+		pnreplaceval(L.node,"fraction",G.fraction);
+}
+
+#---------------------------------------------------------------
+# Time zones
+#---------------------------------------------------------------
+# ZoneOffset: "-05:00" for the node of EST. timezones.dict gives the
+# attributes sign, hour and min.
+ZoneOffset(L.node)
+{
+	L.sign = pnvar(L.node,"sign");
+	L.hour = num(pnvar(L.node,"hour"));
+	L.min = num(pnvar(L.node,"min"));
+	if (L.sign != "-")
+	{
+		if (!L.hour && !L.min)
+			return "Z";
+		L.sign = "+";
+	}
+	return L.sign + Pad(L.hour) + ":" + Pad(L.min);
+}
+
+# AddZone: L.node is the new node around the time L.time and its zone
+AddZone(L.time,L.node,L.offset,L.zone)
+{
+	CopyParts(L.node,L.time);
+	pnreplaceval(L.node,"offset",L.offset);
+	if (L.zone)
+		pnreplaceval(L.node,"zone",L.zone);
+}
+
+#---------------------------------------------------------------
+# CopyParts: copy the parts of the date or time L.from to the node L.to.
+#---------------------------------------------------------------
+CopyParts(L.to,L.from)
+{
+	KeepMarks(L.to);
+	L.names = split("year month day weekday ambiguous fraction offset zone"," ");
+	for (L.i = 0; L.i < arraylength(L.names); L.i++)
+	{
+		if (pnvar(L.from,L.names[L.i]))
+			pnreplaceval(L.to,L.names[L.i],pnvar(L.from,L.names[L.i]));
+	}
+	if (pnvar(L.from,"hastime"))
+	{
+		pnreplaceval(L.to,"hastime",1);
+		pnreplaceval(L.to,"hour",pnvar(L.from,"hour"));
+		pnreplaceval(L.to,"minute",pnvar(L.from,"minute"));
+		pnreplaceval(L.to,"second",pnvar(L.from,"second"));
+		pnreplaceval(L.to,"hassec",pnvar(L.from,"hassec"));
+	}
+}
+
+#---------------------------------------------------------------
+# DateAdd: add a concept for the node of a date or a time.
+#
+#   kind   date, time, datetime, year or weekday
+#   iso    the standard form (ISO 8601):
+#            2014-12-11    2014-12    --12-11 (no year)    2014
+#            10:06    10:06:23.001Z    17:30-08:00
+#            2014-12-11T10:06
+#---------------------------------------------------------------
+DateAdd(L.node)
+{
+	G.count++;
+	L.con = makeconcept(G.dates,"date" + str(G.count));
+	L.year = pnvar(L.node,"year");
+	L.month = pnvar(L.node,"month");
+	L.day = pnvar(L.node,"day");
+	L.weekday = pnvar(L.node,"weekday");
+
+	L.date = 0;
+	if (L.year && L.month && L.day)
+		L.date = str(L.year) + "-" + Pad(L.month) + "-" + Pad(L.day);
+	else if (L.year && L.month)
+		L.date = str(L.year) + "-" + Pad(L.month);
+	else if (L.month && L.day)
+		L.date = "--" + Pad(L.month) + "-" + Pad(L.day);
+	else if (L.year)
+		L.date = str(L.year);
+
+	L.time = 0;
+	if (pnvar(L.node,"hastime"))
+	{
+		L.time = Pad(pnvar(L.node,"hour")) + ":" + Pad(pnvar(L.node,"minute"));
+		if (pnvar(L.node,"hassec"))
+			L.time = L.time + ":" + Pad(pnvar(L.node,"second"));
+		if (pnvar(L.node,"fraction"))
+			L.time = L.time + "." + pnvar(L.node,"fraction");
+		if (pnvar(L.node,"offset"))
+			L.time = L.time + pnvar(L.node,"offset");
+	}
+
+	L.kind = "date";
+	L.iso = L.date;
+	if (L.date && L.time)
+	{
+		L.kind = "datetime";
+		L.iso = L.date + "T" + L.time;
+	}
+	else if (L.time)
+	{
+		L.kind = "time";
+		L.iso = L.time;
+	}
+	else if (!L.month && L.year)
+		L.kind = "year";
+	else if (!L.date)
+		L.kind = "weekday";
+
+	addstrval(L.con,"text",pnvar(L.node,"$text"));
+	addstrval(L.con,"kind",L.kind);
+	if (L.iso)
+		addstrval(L.con,"iso",L.iso);
+	if (L.weekday)
+	{
+		L.days = split("Monday Tuesday Wednesday Thursday Friday Saturday Sunday"," ");
+		addstrval(L.con,"weekday",L.days[L.weekday - 1]);
+	}
+	if (L.year)
+		addnumval(L.con,"year",L.year);
+	if (L.month)
+		addnumval(L.con,"month",L.month);
+	if (L.day)
+		addnumval(L.con,"day",L.day);
+	if (L.time)
+	{
+		addnumval(L.con,"hour",pnvar(L.node,"hour"));
+		addnumval(L.con,"minute",pnvar(L.node,"minute"));
+		if (pnvar(L.node,"hassec"))
+			addnumval(L.con,"second",pnvar(L.node,"second"));
+	}
+	if (pnvar(L.node,"fraction"))
+		addstrval(L.con,"fraction",pnvar(L.node,"fraction"));
+	if (pnvar(L.node,"offset"))
+		addstrval(L.con,"offset",pnvar(L.node,"offset"));
+	if (pnvar(L.node,"zone"))
+		addstrval(L.con,"zone",pnvar(L.node,"zone"));
+	if (pnvar(L.node,"ambiguous"))
+		addnumval(L.con,"ambiguous",1);
+	return L.con;
+}
+
+@@DECL

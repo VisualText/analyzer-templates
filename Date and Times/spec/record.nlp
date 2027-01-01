@@ -1,0 +1,17 @@
+###############################################
+# FILE: record
+# SUBJ: Put each date and time in the knowledge base
+# AUTH: David de Hilster
+# CREATED: 2026-12-31
+# MODIFIED:
+###############################################
+
+@NODES _ROOT
+
+@POST
+DateAdd(N1);
+
+@RULES
+_xNIL <-
+	_xWILD [one match=(_date _time)]	### (1)
+	@@
