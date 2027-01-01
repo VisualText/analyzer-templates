@@ -1,0 +1,28 @@
+Jordan A. Example
+1234 Sample Street, Apt 5B, Springfield, IL 62704
+Phone: (217) 555-0142   Email: jordan.example@example.com
+LinkedIn: www.example.com/in/jordan-example
+
+SUMMARY
+Data engineer with 7 years of experience building pipelines in Python and SQL.
+Led a team of 4 and cut nightly load time from 6 hours to 45 minutes.
+
+EXPERIENCE
+
+Senior Data Engineer, Northwind Sample Co., Chicago, IL        Mar 2021 - Present
+- Designed a streaming ingest service handling 2.5 million events per day.
+- Moved 140 batch jobs from cron to an orchestrator; failures fell by 60%.
+- Mentored 3 junior engineers.
+
+Data Engineer, Contoso Example Ltd., St. Louis, MO             Jun 2017 - Feb 2021
+- Built the reporting warehouse (PostgreSQL 12) used by 300 analysts.
+- Wrote data-quality checks that caught 1,200 bad records in the first month.
+
+EDUCATION
+B.S. Computer Science, Example State University, 2017. GPA 3.7/4.0
+
+SKILLS
+Python, SQL, Spark, Airflow, Docker, Git, AWS (S3, Lambda, Redshift)
+
+REFERENCES
+Available on request.
