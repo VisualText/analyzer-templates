@@ -1,0 +1,42 @@
+Titles and initials
+
+Dr. Maria Lopez met Sen. John R. Tillman and Prof. A. B. Chen. Mr. T. Jones Jr. agreed.
+
+Abbreviations that are also words
+
+See Fig. 3 on p. 12 and invoice No. 4471. I said no. Then I left. On Mar. 3 the sun came out. We sat in the sun. Then it rained.
+
+Abbreviations with periods inside
+
+He moved to the U.S. In 2019 he came back. The U.S. budget grew, i.e. it did not shrink. We met at 10 a.m. on Monday. We left at 5 p.m. It was late.
+
+Abbreviations at the end of a sentence
+
+She works at Acme Inc. The company makes anvils. Acme Inc. reported a loss. They sell nails, screws, etc. He prefers bolts.
+
+Numbers
+
+Prices rose 3.5% to $2.10. The report covers 2019-2023. Version 2.1 is out.
+
+Questions, exclamations and dots
+
+Was it approved? No! Well... maybe. What?! Really?? Yes.
+
+Quotes and brackets
+
+"We will try again," she said. "Is this it?" he asked. He said: "No comment." Then he left. The answer (see p. 9) is simple. (It always is.) We agreed.
+
+Lists
+
+1. Buy milk.
+2. Call Mr. Ortiz.
+
+Lines that wrap
+
+This sentence starts on one line
+and ends on the next. This one
+does too.
+
+A web address
+
+Visit www.example.com. It works.

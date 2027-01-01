@@ -35,7 +35,7 @@ A starter analyzer that builds, saves, and exports a knowledge base as JSON. Sho
 A two-way data interface between the NLPPlus packages ([Python](https://pypi.org/project/NLPPlus/) and [NPM](https://www.npmjs.com/package/nlpplus)) and an analyzer: imports JSON handed in by a script into the knowledge base (via the `json2kbb` pass) and exports the knowledge base back out as `output.json`.
 
 ### [Paragraphs Sentences](Paragraphs%20Sentences/README.md)
-Lays out the basics of paragraph and sentence segmentation with dictionary lookup. Intended as a starting point — each domain has its own quirks (abbreviations, lists, etc.) that can fool sentence enders and will need domain-specific handling.
+Splits a text into paragraphs and sentences. One function decides whether a period ends a sentence, with a dictionary of abbreviations (`Dr.`, `No. 5`, `Inc.`), initials, `U.S.`, numbers, quotes and lists. A base for analyzers that work sentence by sentence.
 
 ### [Telephone Numbers](Telephone%20Numbers/README.md)
 Recognizes telephone numbers in many international and US formats (e.g. `212.456.7890`, `+1 212-456-7890`, `1-212-456-7890`). For each number it extracts the area code, prefix, station, and phone type (mobile/landline).

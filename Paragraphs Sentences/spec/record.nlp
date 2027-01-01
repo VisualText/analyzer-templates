@@ -1,0 +1,28 @@
+###############################################
+# FILE: record
+# SUBJ: Put paragraphs and sentences in the knowledge base
+# AUTH: David de Hilster
+# CREATED: 2026-12-31
+# MODIFIED:
+###############################################
+
+# X is the _paragraph node that the sentence is in. Its concept is
+# made when its first sentence comes by.
+
+@PATH _ROOT _paragraph
+
+@POST
+if (!X.con)
+{
+	G.count++;
+	X.con = makeconcept(G.paragraphs,"paragraph" + str(G.count));
+	X.count = 0;
+}
+X.count++;
+L.con = makeconcept(X.con,"sentence" + str(X.count));
+addstrval(L.con,"text",N1.$text);
+
+@RULES
+_xNIL <-
+	_sentence	### (1)
+	@@

@@ -1,0 +1,18 @@
+###############################################
+# FILE: kbinit
+# SUBJ: Make the concept that collects the paragraphs
+# AUTH: David de Hilster
+# CREATED: 2026-12-31
+# MODIFIED:
+###############################################
+
+@CODE
+
+# One concept per paragraph (paragraph1, paragraph2 ...), each with a
+# concept per sentence (sentence1, sentence2 ...). Numbered concepts
+# with the same base name come out of JsonKB as a JSON array.
+G.paragraphs = getconcept(findroot(),"paragraphs");
+rmchildren(G.paragraphs);
+G.count = 0;
+
+@@CODE
