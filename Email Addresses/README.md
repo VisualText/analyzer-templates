@@ -1,45 +1,56 @@
 # Email Addresses
 
-An analyzer that finds email addresses in text and breaks each one into its parts.
+Finds email addresses in text and splits each into its parts: the name, the domain, the subdomain, the ending and the country.
 
 ## Analyzer Notes
 
-This is an NLP++ analyzer that scans plain text, locates the email addresses it contains, and decomposes each one into its component fields. A wide variety of address shapes are recognized, including:
+Needs **NLP Engine 5.2.0** or later.
 
-- Standard addresses, e.g. `john.doe@example.com`, `mary.smith123@gmail.com`
-- Local names with `.`, `_`, `-`, or `+` tags, e.g. `sarah_j@example.org`, `jennifer.smith+work@emaildomain.net`, `support-team123@techsupport.net`
-- Hyphenated and multi-label domains, e.g. `contact.us@my-website.org`, `user1234@subdomain.example.com`
-- Country-coded top-level domains, e.g. `jane_doe@outlook.co.uk`, `alice.smith@dept.departmentname.university.edu.uk`
-- Spelled-out, anti-spam forms, e.g. `kenethfpp at mails dot yahoo dot uk` (the words `at` and `dot` stand in for `@` and `.`)
+For *Write to jane_doe@mail.example.co.uk today* the output is:
 
-Sample addresses to try live in `input/text.txt`.
+```
+address=jane_doe@mail.example.co.uk, local=jane_doe, subdomain=mail, domain=example, tld=co.uk, country=United Kingdom
+```
 
-### Fields extracted
+It also reads addresses that are spelled out to hide them from spam robots: *jane at example dot com*, *jane [at] example [dot] com*, *jane(at)example.com*.
 
-For each email address the analyzer pulls out and stores the following, then emits them as JSON:
-
-- **local** — the local name, i.e. the text before the `@`, e.g. `john.doe`
-- **domainname** / **dn** — the registered domain, e.g. `example`, `my-website`
-- **tld** — the top-level domain, e.g. `com`, `org`, `net`
-- **cd** / **country** — the country-code label and its resolved country name when the address uses a country-coded TLD, e.g. `uk`
-
-Each address is collected under the `Emailaddrs` concept in the knowledge base and given a numeric `emailadd-id`.
+To run the analyzer, put a text file in the `input` folder (two samples are provided) and run it. The results are in `output.json` and `emails.kbb` in the output log (e.g. `input/<file>.txt_log/`).
 
 ## How it works
 
-The analyzer runs a short sequence of NLP++ passes:
+One loose rule finds everything with the shape of an address. A strict function then decides whether it is one. A new kind of address therefore needs no new rule.
 
-- **kbinit** creates the `Emailaddrs` root concept in the knowledge base (KB).
-- **funcs** declares the helper functions used to extend, store, and JSON-serialize the matches.
-- **Lines** segments the input into individual lines so addresses are matched one line at a time.
-- **email1** is the core recognizer: several rule variants match `local@domain.tld` shapes (single-dot, multi-dot, and country-coded domains) as well as the spelled-out `at`/`dot` forms, and record the `local`, `domain`, `tld`, and `country` fields.
-- **email11 / email12** attach a preceding local name to the spelled-out domain variants and normalize the result back into a single `_email` node.
-- **email2–email6** gather any trailing `.label` domain segments (e.g. the `.uk` in `...university.edu.uk`) into the address, tidy up whitespace, and lift the resolved country onto the node.
-- **email7** stores each finished address as a numbered `email` concept under `Emailaddrs` and copies its fields onto that concept.
-- **output** serializes the collected KB to JSON.
+- **`emailparts`** marks the dots that are inside a name (`example.com`), so that the period at the end of a sentence is left out. It also finds the spelled-out `at` and `dot`.
+- **`email`** has the rule: names, an `@`, names. It calls `EmailParse` to check the match and to record it.
+- **`emailfuncs`** has `EmailParse`. It reads the names after the `@` from the end:
+  1. The last name must be a known ending (`com`, `org`, `uk` ...).
+  2. A two-letter country code after `co`, `com`, `ac` and the like makes one ending: `co.uk`.
+  3. The name before the ending is the domain. Anything before that is the subdomain.
+- **`kbinit`** and **`output`** create the `emails` concept and write it with `SaveKB` and `JsonKB`.
 
-## Output
+## The knowledge
 
-After a run, the extracted addresses are written as JSON to the run's log folder, e.g. `input/text.txt_log/output.json`.
+| File in `kb/user` | Has | From |
+|---|---|---|
+| `url-domains.dict` | The endings: `com`, `org`, `museum`, `photography` ... | `misc` in the VisualText files |
+| `url-countries.dict` | The country codes and their countries | `misc` in the VisualText files |
+| `email.kbb` | The names that come before a country code: `co`, `com`, `ac` ... | This template |
 
-To run the analyzer, place a text file containing the text to be parsed in the `input` folder, then run the analyzer over it.
+The rules don't match on the dictionary words. A word such as `co` or `dot` is an ending only when it is the last name of an address, and the function looks it up there with `dictfindword`.
+
+## What it leaves out
+
+- An address whose ending is not in the dictionaries, such as `user@localhost`. Add the ending to `url-domains.dict` if you need it.
+- A plain *at* needs spelled-out dots: *look at example.com* is not an address, and *jane at example dot com* is one.
+- Addresses with quotes or spaces in the name (`"jane doe"@example.com`).
+
+## Good to know
+
+- With a plain *at*, the analyzer guesses. *See you at 5 at cafe dot com* gives `5@cafe.com`.
+- The domain is written in lower case. The name before the `@` stays as it was written.
+
+## Extending it
+
+- **Stricter or looser checks** go in `EmailParse`, in `emailfuncs.nlp`.
+- **Other ways of hiding an address** (`jane AT example DOT com` already works; `jane -at- example` doesn't) go in `emailparts.nlp`, as one more rule that makes an `_at` or a `_dot`.
+- **More second-level names** go in `email.kbb`.

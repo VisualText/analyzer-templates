@@ -1,17 +1,21 @@
 ###############################################
 # FILE: kbinit
-# SUBJ: Initialize the knowledge base for collecting email addresses
-# AUTH: Kruthika
-# CREATED: 2023-10-27 21:47:0
+# SUBJ: Create the knowledge base for the results
+# AUTH: David de Hilster
+# CREATED: 2026-12-31
 # MODIFIED:
 ###############################################
 
 @CODE
 
-# Grab (creating if needed) the "Emailaddrs" concept under the KB root.
-# G("email") is the parent node under which every matched email address
-# is later stored as a child concept (see email7 / MakeCountCon).
-# G("kb") = getconcept(findroot(),"kb");
-# SaveKB("mykb.kbb",G("kb"),2);
-G.email = getconcept(findroot(),"Emailaddrs");
+# One concept per address found: email1, email2 ... Numbered concepts
+# with the same base name come out of JsonKB as a JSON array.
+G.emails = getconcept(findroot(),"emails");
+rmchildren(G.emails);
+G.count = 0;
+
+# From kb/user/email.kbb: the labels that come before a country code
+# in endings such as co.uk and com.au.
+G.secondlevel = findconcept(findconcept(findroot(),"emaildata"),"secondlevel");
+
 @@CODE
