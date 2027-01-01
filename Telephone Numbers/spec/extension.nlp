@@ -1,0 +1,35 @@
+###############################################
+# FILE: extension
+# SUBJ: Add the extension and the text of each number
+# AUTH: David de Hilster
+# CREATED: 2026-12-31
+# MODIFIED:
+###############################################
+
+@NODES _ROOT
+
+# 1-800-555-0123 ext. 42    (646) 555-0177 x204
+@POST
+addstrval(N1.con,"extension",N7.$text);
+addstrval(N1.con,"text",phrasetext());
+S.con = N1.con;
+single();
+
+@RULES
+_telephone <-
+	_telephone									### (1)
+	\, [opt]									### (2)
+	\  [opt]									### (3)
+	_xWILD [one match=(x ext extn extension)]	### (4)
+	\. [opt]									### (5)
+	\  [opt]									### (6)
+	_xNUM										### (7)
+	@@
+
+@POST
+addstrval(N1.con,"text",N1.$text);
+
+@RULES
+_xNIL <-
+	_telephone	### (1)
+	@@

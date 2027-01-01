@@ -1,0 +1,23 @@
+# Words that say a telephone number follows. A run of digits with
+# nothing else (2125550142) is taken as a number only after one of
+# these. phonelabel is the kind of line, when the word gives it.
+phone phonecue=1
+telephone phonecue=1
+tel phonecue=1
+ph phonecue=1
+call phonecue=1
+dial phonecue=1
+ring phonecue=1
+hotline phonecue=1
+helpline phonecue=1
+whatsapp phonecue=1
+sms phonecue=1
+fax phonecue=1 phonelabel=fax
+mobile phonecue=1 phonelabel=mobile
+mob phonecue=1 phonelabel=mobile
+cell phonecue=1 phonelabel=mobile
+cellphone phonecue=1 phonelabel=mobile
+home phonecue=1 phonelabel=home
+work phonecue=1 phonelabel=work
+office phonecue=1 phonelabel=work
+direct phonecue=1 phonelabel=work
