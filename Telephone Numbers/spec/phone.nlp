@@ -1,0 +1,63 @@
+###############################################
+# FILE: phone
+# SUBJ: Find the numbers and record them
+# AUTH: David de Hilster
+# CREATED: 2026-12-31
+# MODIFIED:
+###############################################
+
+# One loose rule: up to seven groups of digits, each with a separator
+# and brackets that may or may not be there. PhoneParse (in
+# phonefuncs) is strict: it reads the groups and looks for the longest
+# run of them that makes a telephone number. In
+#   He ran 212 456 7890 24 times.
+# the rule matches four groups and PhoneParse keeps three.
+#
+# PhoneParse says which elements of the rule are the number (G.from
+# and G.to), and singler reduces only those.
+#
+# This pass is recursive ("rec" in the sequence): it runs again until
+# it finds nothing new. In "646 555 0101 917 555 0102" the rule
+# matches six groups and keeps three, and the next run finds the rest.
+
+@NODES _ROOT
+
+@CHECK
+if (!PhoneParse(N1,N2,N3,0))
+	fail();
+
+@POST
+S.con = PhoneAdd(N1,N2,N3);
+singler(G.from,G.to);
+
+@RULES
+_telephone <-
+	\+ [opt]							### (1)
+	\( [opt]							### (2)
+	_xNUM								### (3) group 1
+	\) [opt]							### (4)
+	_xWILD [opt match=(\  \- \. \/)]	### (5)
+	\( [opt]							### (6)
+	_xNUM [opt]							### (7) group 2
+	\) [opt]							### (8)
+	_xWILD [opt match=(\  \- \. \/)]	### (9)
+	\( [opt]							### (10)
+	_xNUM [opt]							### (11) group 3
+	\) [opt]							### (12)
+	_xWILD [opt match=(\  \- \. \/)]	### (13)
+	\( [opt]							### (14)
+	_xNUM [opt]							### (15) group 4
+	\) [opt]							### (16)
+	_xWILD [opt match=(\  \- \. \/)]	### (17)
+	\( [opt]							### (18)
+	_xNUM [opt]							### (19) group 5
+	\) [opt]							### (20)
+	_xWILD [opt match=(\  \- \. \/)]	### (21)
+	\( [opt]							### (22)
+	_xNUM [opt]							### (23) group 6
+	\) [opt]							### (24)
+	_xWILD [opt match=(\  \- \. \/)]	### (25)
+	\( [opt]							### (26)
+	_xNUM [opt]							### (27) group 7
+	\) [opt]							### (28)
+	@@

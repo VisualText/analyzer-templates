@@ -1,8 +1,7 @@
-dicttok	nil	# Gen:   Convert input to token list
-nlp	KBFuncs	# KB helper functions
-nlp	TreeFuncs	# Parse-tree/concept helper functions
-nlp	kbinit	# Initialize the telephones KB root concept
-nlp	Lines	# Segment input into lines
-nlp	telephone	# Match telephone numbers, extract area/prefix/station
-nlp	telKB	# Store each match as a KB concept
-nlp	output	# Save telephones KB (.kbb) and JSON
+dicttok	nil	# Tokens, with the dictionaries looked up
+nlp	KBFuncs	# Library of knowledge base functions
+nlp	phonefuncs	# PhoneParse: check a number and take it apart
+nlp	kbinit	# Make the "telephones" concept
+rec	phone	# Find the numbers and record them
+nlp	extension	# Add the extension and the text
+nlp	output	# Write telephones.kbb and output.json
