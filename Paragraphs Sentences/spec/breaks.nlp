@@ -1,0 +1,25 @@
+###############################################
+# FILE: breaks
+# SUBJ: Mark the token after an empty line
+# AUTH: David de Hilster
+# CREATED: 2026-12-31
+# MODIFIED:
+###############################################
+
+# The tokenizer (dicttokz) leaves out the white space and gives the
+# first token of a line the attribute NL: the number of line ends
+# before it. Two or more means an empty line, and a new paragraph.
+
+@NODES _ROOT
+
+@CHECK
+if (N1.NL < 2)
+	fail();
+
+@POST
+N1.newpar = 1;
+
+@RULES
+_xNIL <-
+	_xANY	### (1)
+	@@

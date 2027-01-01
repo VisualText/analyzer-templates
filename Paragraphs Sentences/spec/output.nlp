@@ -1,0 +1,14 @@
+###############################################
+# FILE: output
+# SUBJ: Write the results as KBB and JSON
+# AUTH: David de Hilster
+# CREATED: 2026-12-31
+# MODIFIED:
+###############################################
+
+@CODE
+
+SaveKB("paragraphs.kbb",G.paragraphs,2);
+JsonKB("output.json",G.paragraphs);
+
+@@CODE
