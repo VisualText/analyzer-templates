@@ -1,0 +1,155 @@
+###############################################
+# FILE: sentfuncs
+# SUBJ: Decide whether a period, ? or ! ends a sentence
+# AUTH: David de Hilster
+# CREATED: 2026-12-31
+# MODIFIED:
+###############################################
+
+@DECL
+
+Text(L.node)
+{
+	if (!L.node)
+		return 0;
+	return pnvar(L.node,"$text");
+}
+
+LastOf(L.first,L.last)
+{
+	if (L.last)
+		return L.last;
+	return L.first;
+}
+
+IsCap(L.node)
+{
+	return strisupper(strpiece(pnvar(L.node,"$text"),0,0));
+}
+
+IsLower(L.node)
+{
+	return strislower(strpiece(pnvar(L.node,"$text"),0,0));
+}
+
+# A quote or bracket that opens: the next sentence can start with it
+IsOpener(L.node)
+{
+	L.text = pnvar(L.node,"$text");
+	return L.text == "\"" || L.text == "'" || L.text == "(" || L.text == "["
+	|| L.text == "“" || L.text == "‘" || L.text == "«";
+}
+
+# StartsLikeSentence: 1 if the word has a capital and is one of the
+# words that sentences often start with: The, He, In, It ... (from
+# en-function-words.dict). A name has a capital anywhere: "U.S.
+# Attorney". A word such as "The" has one only at a start.
+StartsLikeSentence(L.node)
+{
+	return IsCap(L.node) && pnvar(L.node,"functword");
+}
+
+#---------------------------------------------------------------
+# Dotted: 1 if the word before the period is the last part of an
+# abbreviation with periods inside: U.S.  a.m.  i.e.  Ph.D.
+# (NOSP: no space before the token.)
+#---------------------------------------------------------------
+Dotted(L.word)
+{
+	L.dot = pnprev(L.word);
+	if (!L.dot || !pnvar(L.word,"NOSP") || pnvar(L.dot,"$text") != ".")
+		return 0;
+	L.before = pnprev(L.dot);
+	return L.before && pnvar(L.dot,"NOSP") && strisalpha(pnvar(L.before,"$text"));
+}
+
+#---------------------------------------------------------------
+# EndsSentence: 1 if a sentence ends at this punctuation.
+#
+#   L.first   the ".", "?" or "!"
+#   L.last    the last of the punctuation, quotes and brackets that
+#             come with it:  ."   ?)   ...
+#
+# The tests, in order:
+#   1. Nothing after it: the paragraph ends, and so does the sentence.
+#   2. No space after it: 3.5, example.com, "e.g.,"            no
+#   3. A small letter after it: "etc. and", "Go!" he said      no
+#   4. A "?" or "!"                                            yes
+#   The rest is for a period, and looks at the word before it:
+#   5. A number that starts a line: "1. First point"           no
+#   6. An abbreviation (abbreviations.dict):
+#        never    Dr. Smith                                    no
+#        cap      Sen. Smith, Mar. 7 (with a capital)          no
+#        num      No. 5, p. 12 (before a number)               no
+#        maybe    Acme Inc. reported                           see 8
+#   7. One capital letter: John R. Jones                       see 8
+#      Letters with periods: U.S., a.m.                        see 8
+#   8. After "maybe", a letter or U.S.: the sentence ends only if
+#      the next word starts like a sentence: "the U.S. In 2019"
+#   9. Anything else                                           yes
+#---------------------------------------------------------------
+EndsSentence(L.first,L.last)
+{
+	# 1
+	L.next = pnnext(L.last);
+	if (!L.next)
+		return 1;
+
+	# 2
+	if (pnvar(L.next,"NOSP"))
+		return 0;
+
+	# The word that the next sentence would start with
+	L.start = L.next;
+	while (IsOpener(L.start) && pnnext(L.start))
+		L.start = pnnext(L.start);
+
+	# 3
+	if (IsLower(L.start))
+		return 0;
+
+	# 4
+	if (pnvar(L.first,"$text") != ".")
+		return 1;
+
+	L.word = pnprev(L.first);
+	if (!L.word || !pnvar(L.first,"NOSP"))
+		return 1;
+	L.text = pnvar(L.word,"$text");
+
+	# 5
+	if (strisdigit(L.text))
+	{
+		if (strlength(L.text) <= 3 && (pnvar(L.word,"NL") || !pnprev(L.word)))
+			return 0;
+		return 1;
+	}
+
+	# 6
+	L.abbrev = pnvar(L.word,"abbrev");
+	L.maybe = 0;
+	if (L.abbrev == "never")
+		return 0;
+	if (L.abbrev == "cap" && IsCap(L.word) && (IsCap(L.start) || strisdigit(pnvar(L.start,"$text")))
+		&& !StartsLikeSentence(L.start))
+	return 0;
+	if (L.abbrev == "num" && strisdigit(pnvar(L.start,"$text")))
+		return 0;
+	if (L.abbrev == "maybe")
+		L.maybe = 1;
+
+	# 7
+	if (strlength(L.text) == 1 && strisupper(L.text))
+		L.maybe = 1;
+	if (Dotted(L.word))
+		L.maybe = 1;
+
+	# 8
+	if (L.maybe)
+		return StartsLikeSentence(L.start);
+
+	# 9
+	return 1;
+}
+
+@@DECL

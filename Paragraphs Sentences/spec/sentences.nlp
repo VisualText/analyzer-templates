@@ -1,19 +1,18 @@
 ###############################################
-# FILE: sentences.pat
-# SUBJ: Group tokens up to a boundary marker into _sentence nodes
+# FILE: sentences
+# SUBJ: Make the sentences
 # AUTH: David de Hilster
-# CREATED: 22/Apr/20 18:24:07
+# CREATED: 2026-12-31
 # MODIFIED:
 ###############################################
 
-# Build a _sentence from everything up to and including the next boundary,
-# where a boundary is an _endSent marker (from sentenceEnders) or a
-# _BLANKLINE. The [fail=...] wildcard consumes tokens until it hits one.
+# A sentence is everything up to the next end. The last sentence of a
+# paragraph may have none: a title has no period.
 
 @NODES _paragraph
 
 @RULES
 _sentence <-
-	_xWILD [fail=(_endSent _BLANKLINE)]			### (1) sentence body, up to a boundary
-	_xWILD [one match=(_endSent _BLANKLINE)]	### (2) the boundary that closes the sentence
+	_xWILD [plus fail=(_endSent)]	### (1)
+	_endSent [opt]					### (2)
 	@@

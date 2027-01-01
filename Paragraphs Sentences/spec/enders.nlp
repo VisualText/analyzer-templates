@@ -1,0 +1,32 @@
+###############################################
+# FILE: enders
+# SUBJ: Mark the punctuation that ends a sentence
+# AUTH: David de Hilster
+# CREATED: 2026-12-31
+# MODIFIED:
+###############################################
+
+# The rule finds every ".", "?" and "!", with the quotes and brackets
+# that close after it. EndsSentence (in sentfuncs) decides whether a
+# sentence ends there. Most of what makes sentences hard is in that
+# one function: abbreviations, initials, numbers, quotes.
+
+@NODES _paragraph
+
+# A quote that closes has no space before it (NOSP): "Go!" he said.
+# A quote with a space before it opens the next sentence: Go! "Now."
+@PRE
+<2,2> var("NOSP");
+
+@CHECK
+if (!EndsSentence(N1,LastOf(N1,lasteltnode(2))))
+	fail();
+
+@POST
+single();
+
+@RULES
+_endSent <-
+	_xWILD [one match=(\. \? \!)]						### (1)
+	_xWILD [star match=(\. \? \! \" \' \) \] \” \’ \»)]	### (2)
+	@@

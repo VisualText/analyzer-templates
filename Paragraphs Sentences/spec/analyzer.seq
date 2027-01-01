@@ -1,8 +1,10 @@
-dicttokz	nil	# Gen:   Convert input to token list
-nlp	LinesDictTokZ	# Group tokens into _LINE nodes (one per source line)
-nlp	paragraphs	# Group consecutive lines into _paragraph nodes
-nlp	linesRemove	# Dissolve _LINE nodes into flat paragraph token lists
-nlp	abbreviations	# Protect dotted abbreviations (e.g. U.S.) from sentence enders
-nlp	initials	# Protect middle initials (e.g. R.) from sentence enders
-nlp	sentenceEnders	# Mark terminal . ? ! as sentence boundaries
-nlp	sentences	# Group tokens up to each boundary into _sentence nodes
+dicttokz	nil	# Tokens without white space, with the dictionaries looked up
+nlp	KBFuncs	# Library of knowledge base functions
+nlp	sentfuncs	# EndsSentence: does this period end a sentence?
+nlp	kbinit	# Make the "paragraphs" concept
+nlp	breaks	# Mark the token after an empty line
+nlp	paragraphs	# Make the paragraphs
+nlp	enders	# Mark the punctuation that ends a sentence
+nlp	sentences	# Make the sentences
+nlp	record	# Put paragraphs and sentences in the knowledge base
+nlp	output	# Write paragraphs.kbb and output.json

@@ -1,0 +1,95 @@
+# Abbreviations that are written with a period, and what the period
+# after each can be. The attribute abbrev says when the word is an
+# abbreviation:
+#   never   always, and its period never ends a sentence: Dr. Smith
+#   cap     only with a capital and before a name or a number. These
+#           are words too: Sen. Smith, Mar. 7, and "the sun. Then"
+#   num     only before a number: No. 5, p. 12, and "I said no. Then"
+#   maybe   always, and its period can also end the sentence:
+#           Acme Inc. reported ... / He left Acme Inc. The next day ...
+
+mr abbrev=never
+mrs abbrev=never
+ms abbrev=never
+dr abbrev=never
+prof abbrev=never
+messrs abbrev=never
+mme abbrev=never
+mlle abbrev=never
+vs abbrev=never
+approx abbrev=never
+dept abbrev=never
+univ abbrev=never
+assn abbrev=never
+jan abbrev=never
+feb abbrev=never
+aug abbrev=never
+sept abbrev=never
+oct abbrev=never
+nov abbrev=never
+dec abbrev=never
+tues abbrev=never
+thurs abbrev=never
+
+sen abbrev=cap
+rep abbrev=cap
+gov abbrev=cap
+gen abbrev=cap
+col abbrev=cap
+lt abbrev=cap
+sgt abbrev=cap
+capt abbrev=cap
+cmdr abbrev=cap
+adm abbrev=cap
+maj abbrev=cap
+rev abbrev=cap
+hon abbrev=cap
+pres abbrev=cap
+supt abbrev=cap
+st abbrev=cap
+mt abbrev=cap
+ft abbrev=cap
+mar abbrev=cap
+apr abbrev=cap
+jun abbrev=cap
+jul abbrev=cap
+sep abbrev=cap
+mon abbrev=cap
+tue abbrev=cap
+wed abbrev=cap
+thu abbrev=cap
+thur abbrev=cap
+fri abbrev=cap
+sat abbrev=cap
+sun abbrev=cap
+
+no abbrev=num
+nos abbrev=num
+p abbrev=num
+pp abbrev=num
+fig abbrev=num
+figs abbrev=num
+sec abbrev=num
+ch abbrev=num
+vol abbrev=num
+vols abbrev=num
+eq abbrev=num
+art abbrev=num
+para abbrev=num
+ext abbrev=num
+
+inc abbrev=maybe
+corp abbrev=maybe
+co abbrev=maybe
+ltd abbrev=maybe
+llc abbrev=maybe
+bros abbrev=maybe
+etc abbrev=maybe
+jr abbrev=maybe
+sr abbrev=maybe
+phd abbrev=maybe
+esq abbrev=maybe
+al abbrev=maybe
+ave abbrev=maybe
+blvd abbrev=maybe
+rd abbrev=maybe
