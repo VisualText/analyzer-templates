@@ -1,9 +1,11 @@
-dicttokz	nil	# Gen:   Convert input to token list
-nlp	funcs	# Declare shared helper functions (NumberType)
-nlp	numbers	# Tag numbers as candidate month/day/year values
-nlp	ordinals	# Recognize ordinals (1st, 2nd) and am/pm markers
-nlp	times	# Recognize clock times (10:04:23 pm, 10:04am)
-nlp	zulu	# Recognize zulu / ISO 8601 timestamps
-nlp	dates	# Recognize date expressions in many formats
-nlp	datesDay	# Recognize dates with weekdays and standalone years
-nlp	highlight	# Highlight recognized _date and _time nodes
+dicttokz	nil	# Tokens without white space, with the dictionaries looked up
+nlp	KBFuncs	# Library of knowledge base functions
+nlp	datefuncs	# Functions that check dates and times
+nlp	kbinit	# Make the "dates" concept, and the settings
+nlp	parts	# 3rd, twenty-first, a.m., p.m.
+nlp	times	# 10:04:23 pm, 9am, noon
+nlp	zones	# Z, +02:00, EST
+nlp	dates	# 2/4/2005, 19 February 2013, June 3rd, 2012
+rec	join	# Weekday with date, date with time, years
+nlp	record	# Put each date and time in the knowledge base
+nlp	output	# Write dates.kbb and output.json

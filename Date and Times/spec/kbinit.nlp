@@ -1,0 +1,21 @@
+###############################################
+# FILE: kbinit
+# SUBJ: Make the concept that collects the dates, and the settings
+# AUTH: David de Hilster
+# CREATED: 2026-12-31
+# MODIFIED:
+###############################################
+
+@CODE
+
+# One concept per date or time found: date1, date2 ... Numbered
+# concepts with the same base name come out of JsonKB as a JSON array.
+G.dates = getconcept(findroot(),"dates");
+rmchildren(G.dates);
+G.count = 0;
+
+# 3/4/2024: the 4th of March (0, as in the United States) or the 3rd
+# of April (1, as in most other countries)?
+G.dayfirst = 0;
+
+@@CODE

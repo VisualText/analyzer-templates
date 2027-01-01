@@ -1,0 +1,61 @@
+###############################################
+# FILE: parts
+# SUBJ: Ordinals and a.m./p.m.
+# AUTH: David de Hilster
+# CREATED: 2026-12-31
+# MODIFIED:
+###############################################
+
+@NODES _ROOT
+
+# 3rd, 21st. NOSP means that there is no space before the token.
+@CHECK
+if (!N2.NOSP || strlength(N1.$text) > 2)
+	fail();
+
+@POST
+S.num = num(N1.$text);
+single();
+
+@RULES
+_ordinal <-
+	_xNUM								### (1)
+	_xWILD [one match=(st nd rd th)]	### (2)
+	@@
+
+# twenty-first, thirty-first. The words first to ninth have the
+# attribute "ordinal" from ordinals.dict.
+@CHECK
+if (!N3.ordinal || N3.ordinal > 9)
+	fail();
+
+@POST
+S.num = N3.ordinal + 20;
+if (strequalnocase(N1.$text,"thirty"))
+	S.num = N3.ordinal + 30;
+single();
+
+@RULES
+_ordinal <-
+	_xWILD [one match=(twenty thirty)]	### (1)
+	\-									### (2)
+	_xALPHA								### (3)
+	@@
+
+# a.m.  p.m.
+@CHECK
+if (!N2.NOSP || !N3.NOSP)
+	fail();
+
+@POST
+if (strequalnocase(N1.$text,"p"))
+	S.pm = 1;
+single();
+
+@RULES
+_ampm <-
+	_xWILD [one match=(a p)]	### (1)
+	\.							### (2)
+	m							### (3)
+	\. [opt]					### (4)
+	@@

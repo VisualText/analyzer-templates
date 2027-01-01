@@ -1,0 +1,83 @@
+###############################################
+# FILE: zones
+# SUBJ: Add the time zone to a time
+# AUTH: David de Hilster
+# CREATED: 2026-12-31
+# MODIFIED:
+###############################################
+
+# A zone is recorded as "offset", the difference with UTC (Z, +02:00,
+# -05:00), and as "zone" when the text has a name (EST).
+
+@NODES _ROOT
+
+# 09:04:08Z
+@CHECK
+if (!N2.NOSP || N2.$text != "Z")
+	fail();
+
+@POST
+L.time = N1;
+AddZone(L.time,group(1,2,"_time"),"Z",0);
+
+@RULES
+_xNIL <-
+	_time	### (1)
+	z		### (2)
+	@@
+
+# 20:16:26+00:00
+@CHECK
+if (!N2.NOSP || !N3.NOSP || !N4.NOSP || !N5.NOSP)
+	fail();
+if (strlength(N3.$text) != 2 || strlength(N5.$text) != 2)
+	fail();
+
+@POST
+L.time = N1;
+L.offset = N2.$text + N3.$text + ":" + N5.$text;
+AddZone(L.time,group(1,5,"_time"),L.offset,0);
+
+@RULES
+_xNIL <-
+	_time						### (1)
+	_xWILD [one match=(\+ \-)]	### (2)
+	_xNUM						### (3)
+	\:							### (4)
+	_xNUM						### (5)
+	@@
+
+# 10:55:50 +0000
+@CHECK
+if (!N3.NOSP || strlength(N3.$text) != 4)
+	fail();
+
+@POST
+L.time = N1;
+L.offset = N2.$text + strpiece(N3.$text,0,1) + ":" + strpiece(N3.$text,2,3);
+AddZone(L.time,group(1,3,"_time"),L.offset,0);
+
+@RULES
+_xNIL <-
+	_time						### (1)
+	_xWILD [one match=(\+ \-)]	### (2)
+	_xNUM						### (3)
+	@@
+
+# 10:17 pm EST. The names come from timezones.dict. Many are also
+# words (act, bit, eat, west), so a name counts only in capitals.
+@CHECK
+if (!N2.timezone || !strisupper(N2.$text))
+	fail();
+
+@POST
+L.time = N1;
+L.offset = ZoneOffset(N2);
+L.zone = N2.$text;
+AddZone(L.time,group(1,2,"_time"),L.offset,L.zone);
+
+@RULES
+_xNIL <-
+	_time	### (1)
+	_xALPHA	### (2)
+	@@

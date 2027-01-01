@@ -1,51 +1,112 @@
 ###############################################
 # FILE: times
-# SUBJ: Recognize clock times and store hour/min/sec and am/pm
+# SUBJ: Find the times
 # AUTH: David de Hilster
-# CREATED: 2024-6-1 11:56:34
+# CREATED: 2026-12-31
 # MODIFIED:
 ###############################################
 
+# Each rule gives a shape. TimeParse (in datefuncs) says whether the
+# numbers make a time (25:61 does not) and FillTime puts the hour,
+# minute and second on the new node.
+
 @NODES _ROOT
 
-###############################################
-# 10:04:23 pm
-###############################################
+# 09:04:08.001    09:04:08,00123
+@CHECK
+if (!N6.NOSP || !N7.NOSP || !TimeParse(N1,N3,N5,N7,N8))
+	fail();
 
-# hh:mm:ss with optional am/pm; store hour, min, sec, and (if present)
-# the "am" attribute set to the first 2 chars of the meridiem node name.
 @POST
-S.hour = num(N1.$text);
-S.min = num(N3.$text);
-S.sec = num(N5.$text);
-if (N6) S.am = strpiece(pnname(N6),1,2);
-single();
+FillTime(group(1,8,"_time"));
 
 @RULES
-_time <-
-	_xNUM							### (1) hour
-	\:								### (2) colon
-	_xNUM							### (3) minute
-	\:								### (4) colon
-	_xNUM							### (5) second
-	_xWILD [star match=(_am _pm)]	### (6) optional am/pm marker
+_xNIL <-
+	_xNUM								### (1) hour
+	\:									### (2)
+	_xNUM								### (3) minute
+	\:									### (4)
+	_xNUM								### (5) second
+	_xWILD [one match=(\. \,)]			### (6)
+	_xNUM								### (7) part of a second
+	_xWILD [opt match=(am pm _ampm)]	### (8)
 	@@
 
-###############################################
-# 10:04am
-###############################################
+# 10:04:23 pm
+@CHECK
+if (!TimeParse(N1,N3,N5,0,N6))
+	fail();
 
-# hh:mm with optional am/pm (no seconds); store hour, min, and am marker.
 @POST
-S.hour = num(N1.$text);
-S.min = num(N3.$text);
-if (N4) S.am = strpiece(pnname(N4),1,2);
-single();
+FillTime(group(1,6,"_time"));
 
 @RULES
-_time <-
-	_xNUM							### (1) hour
-	\:								### (2) colon
-	_xNUM							### (3) minute
-	_xWILD [star match=(_am _pm)]	### (4) optional am/pm marker
+_xNIL <-
+	_xNUM								### (1) hour
+	\:									### (2)
+	_xNUM								### (3) minute
+	\:									### (4)
+	_xNUM								### (5) second
+	_xWILD [opt match=(am pm _ampm)]	### (6)
+	@@
+
+# 10:04am    14:30
+@CHECK
+if (!TimeParse(N1,N3,0,0,N4))
+	fail();
+
+@POST
+FillTime(group(1,4,"_time"));
+
+@RULES
+_xNIL <-
+	_xNUM								### (1) hour
+	\:									### (2)
+	_xNUM								### (3) minute
+	_xWILD [opt match=(am pm _ampm)]	### (4)
+	@@
+
+# 6.30pm: a period between hour and minute, only with am or pm
+@CHECK
+if (!TimeParse(N1,N3,0,0,N4))
+	fail();
+
+@POST
+FillTime(group(1,4,"_time"));
+
+@RULES
+_xNIL <-
+	_xNUM								### (1) hour
+	\.									### (2)
+	_xNUM								### (3) minute
+	_xWILD [one match=(am pm _ampm)]	### (4)
+	@@
+
+# 9am    2 p.m.
+@CHECK
+if (!TimeParse(N1,0,0,0,N2))
+	fail();
+
+@POST
+FillTime(group(1,2,"_time"));
+
+@RULES
+_xNIL <-
+	_xNUM								### (1) hour
+	_xWILD [one match=(am pm _ampm)]	### (2)
+	@@
+
+# noon    midnight
+@POST
+G.hour = 0;
+if (strequalnocase(N1.$text,"noon"))
+	G.hour = 12;
+G.minute = 0;
+G.hassec = 0;
+G.fraction = 0;
+FillTime(group(1,1,"_time"));
+
+@RULES
+_xNIL <-
+	_xWILD [one match=(noon midnight)]	### (1)
 	@@
