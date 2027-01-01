@@ -1,0 +1,37 @@
+###############################################
+# FILE: ends
+# SUBJ: Mark the punctuation that ends a phrase
+# AUTH: David de Hilster
+# CREATED: 2026-12-31
+# MODIFIED:
+###############################################
+
+# The period, comma or bracket after a link is not part of it:
+#   See https://example.com/a.    (https://example.com/a), and
+# Inside a link the same characters are part of it:
+#   https://example.com/a.b,c
+# What tells them apart is the white space after them. This pass
+# marks them, and the link rules stop there.
+
+@NODES _ROOT
+
+# A ")" gets a node of its own, because it can be the last character
+# of a link: https://en.wikipedia.org/wiki/NLP_(disambiguation)
+@POST
+singler(1,1);
+
+@RULES
+_close <-
+	\)															### (1)
+	_xWILD [star match=(\. \, \; \: \! \? \' \" \] \> \* \))]	### (2)
+	_xWILD [one lookahead match=(_xWHITE _xEND)]				### (3)
+	@@
+
+@POST
+singler(1,1);
+
+@RULES
+_end <-
+	_xWILD [plus match=(\. \, \; \: \! \? \' \" \] \> \*)]	### (1)
+	_xWILD [one lookahead match=(_xWHITE _xEND _close)]		### (2)
+	@@
