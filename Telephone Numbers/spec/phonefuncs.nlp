@@ -1,0 +1,404 @@
+###############################################
+# FILE: phonefuncs
+# SUBJ: Functions that check a telephone number and take it apart
+# AUTH: David de Hilster
+# CREATED: 2026-12-31
+# MODIFIED:
+###############################################
+
+@DECL
+
+Text(L.node)
+{
+	if (!L.node)
+		return 0;
+	return pnvar(L.node,"$text");
+}
+
+IsNum(L.node)
+{
+	if (!L.node)
+		return 0;
+	return strisdigit(pnvar(L.node,"$text"));
+}
+
+# $text gives a space for any white space, also for a line end. The
+# name of the node is the character itself.
+IsSpace(L.node)
+{
+	if (!L.node)
+		return 0;
+	return pnname(L.node) == " ";
+}
+
+IsLineEnd(L.node)
+{
+	return pnname(L.node) == "\n";
+}
+
+IsSeparator(L.node)
+{
+	L.text = Text(L.node);
+	return IsSpace(L.node) || L.text == "-" || L.text == "." || L.text == "/";
+}
+
+# Part of L.str from position L.from, L.len characters long
+Piece(L.str,L.from,L.len)
+{
+	return strpiece(L.str,L.from,L.from + L.len - 1);
+}
+
+After(L.str,L.at)
+{
+	if (L.at >= strlength(L.str))
+		return 0;
+	return strpiece(L.str,L.at,strlength(L.str) - 1);
+}
+
+# 2 to 9: the first digit of an area code and of an exchange
+IsTwoToNine(L.digit)
+{
+	return L.digit != "0" && L.digit != "1";
+}
+
+#---------------------------------------------------------------
+# CountryCode: the country code that L.digits starts with, or 0.
+# The codes come from tel-country-codes.dict. No code is the start of
+# another, so the first one found is the only one.
+#---------------------------------------------------------------
+CountryCode(L.digits)
+{
+	for (L.len = 1; L.len <= 3; L.len++)
+	{
+		if (strlength(L.digits) > L.len)
+		{
+			L.word = dictfindword(Piece(L.digits,0,L.len));
+			if (L.word && numval(L.word,"ccode"))
+				return Piece(L.digits,0,L.len);
+		}
+	}
+	return 0;
+}
+
+#---------------------------------------------------------------
+# Cue: the word before the number that says it is one: "Tel", "Fax:",
+# "call us on". Looks back over at most five words on the same line,
+# and not past a ";" or another number: in "mobile 07700 900123;
+# landline 020 7946 0018" the word "mobile" is for the first only.
+# The words come from phone.dict.
+#---------------------------------------------------------------
+Cue(L.first)
+{
+	L.words = 0;
+	for (L.node = pnprev(L.first); L.node && L.words < 5; L.node = pnprev(L.node))
+	{
+		L.text = pnvar(L.node,"$text");
+		if (IsLineEnd(L.node) || L.text == ";" || pnname(L.node) == "_telephone")
+			return 0;
+		if (pnvar(L.node,"phonecue"))
+			return L.node;
+		if (strisalpha(L.text) || strisdigit(L.text))
+			L.words++;
+		# NL: the first token of a line
+		if (pnvar(L.node,"NL"))
+			return 0;
+	}
+	return 0;
+}
+
+#---------------------------------------------------------------
+# PhoneParse: decide whether a telephone number starts here. Returns
+# 0 if not. If L.con is given, also records the parts in it.
+#
+#   L.plus, L.open, L.num   the nodes of the first three elements of
+#                           the rule: "+", "(" and the first group
+#
+# Sets G.from and G.to: the elements of the rule that are the number.
+# Group i of the rule is element 4i-1, and its ")" is element 4i.
+#
+# The kinds of number, and what each needs:
+#
+#   international   +44 20 7946 0958, 011 44 20 ..., 0044 20 ...
+#                   a known country code, 8 to 15 digits in all
+#   nanp            (212) 555-0142, 212-555-0142, 1 212 555 0142
+#                   North America: groups of 3, 3 and 4 digits; the
+#                   area code and the exchange start with 2 to 9
+#   national        030 12345678, 01 23 45 67 89
+#                   starts with 0, two groups or more, 9 to 11 digits
+#   local           555-0188
+#                   3 and 4 digits with a hyphen
+#---------------------------------------------------------------
+PhoneParse(L.plus,L.open,L.num,L.con)
+{
+	# No number starts in the middle of another: 2023-12-25 12:00,
+	# 192.168.212.555
+	L.first = L.num;
+	if (L.open)
+		L.first = L.open;
+	if (L.plus)
+		L.first = L.plus;
+	L.prev = pnprev(L.first);
+	if (L.prev && pnvar(L.first,"NOSP"))
+	{
+		L.text = pnvar(L.prev,"$text");
+		if (strisdigit(L.text) || strisalpha(L.text) || L.text == "-" || L.text == "."
+			|| L.text == "/" || L.text == ":" || L.text == "," || L.text == "$" || L.text == "#")
+		return 0;
+	}
+
+	# Read the groups, as the rule does. For each group:
+	#   L.digits[i]   its digits
+	#   L.sep[i]      the separator before it
+	#   L.paren[i]    1 if it is in brackets: (212)
+	L.n = 0;
+	L.node = L.num;
+	L.sepnode = 0;
+	L.opened = L.open;
+	while (L.node && L.n < 7)
+	{
+		if (!IsNum(L.node))
+			break;
+		L.digits[L.n] = pnvar(L.node,"$text");
+		L.sep[L.n] = Text(L.sepnode);
+		L.paren[L.n] = 0;
+		L.node = pnnext(L.node);
+		if (Text(L.node) == ")")
+		{
+			if (L.opened)
+				L.paren[L.n] = 1;
+			else
+			{
+				L.n++;
+				break;
+			}
+			L.node = pnnext(L.node);
+		}
+		else if (L.opened)
+		{
+			# "(" with no ")": the bracket is not part of the number
+			if (L.n > 0)
+				break;
+			L.open = 0;
+		}
+		L.n++;
+
+		L.sepnode = 0;
+		L.opened = 0;
+		if (IsSeparator(L.node))
+		{
+			L.sepnode = L.node;
+			L.node = pnnext(L.node);
+		}
+		if (Text(L.node) == "(")
+		{
+			L.opened = L.node;
+			L.node = pnnext(L.node);
+		}
+		else if (!L.sepnode && !L.paren[L.n - 1])
+			break;
+	}
+
+	# Try all the groups, then one fewer, and so on. A number can
+	# only stop before a space: "212 456 7890 24 times", and not
+	# "978-3-16-148410-0".
+	L.cue = Cue(L.first);
+	for (L.k = L.n; L.k >= 1; L.k--)
+	{
+		if (L.k == L.n || L.sep[L.k] == " ")
+		{
+			L.kind = PhoneKind(L.digits,L.sep,L.paren,L.k,L.plus,L.cue);
+			if (L.kind)
+				break;
+		}
+	}
+	if (!L.kind)
+		return 0;
+
+	# A number does not go on as 12:30, 3kg or 555-0188-A either
+	if (L.k == L.n && L.node && pnvar(L.node,"NOSP"))
+	{
+		L.text = pnvar(L.node,"$text");
+		if (!L.sepnode && (L.text == ":" || strisalpha(L.text)))
+			return 0;
+		if (L.sepnode && Text(L.sepnode) != " " && strtrim(L.text))
+			return 0;
+	}
+
+	G.from = 3;
+	if (L.open)
+		G.from = 2;
+	if (L.plus)
+		G.from = 1;
+	G.to = 4 * L.k - 1;
+	if (L.paren[L.k - 1])
+		G.to = 4 * L.k;
+
+	if (!L.con)
+		return 1;
+
+	addstrval(L.con,"kind",L.kind);
+	if (G.e164)
+		addstrval(L.con,"e164",G.e164);
+	if (G.countrycode)
+	{
+		addstrval(L.con,"countrycode",G.countrycode);
+		L.word = dictfindword(G.countrycode);
+		if (L.word && strval(L.word,"country"))
+			addstrval(L.con,"country",strval(L.word,"country"));
+	}
+	if (G.area)
+		addstrval(L.con,"area",G.area);
+	if (G.exchange)
+		addstrval(L.con,"exchange",G.exchange);
+	if (G.line)
+		addstrval(L.con,"line",G.line);
+	if (G.national)
+		addstrval(L.con,"national",G.national);
+	if (L.cue && pnvar(L.cue,"phonelabel"))
+		addstrval(L.con,"label",pnvar(L.cue,"phonelabel"));
+	return 1;
+}
+
+#---------------------------------------------------------------
+# PhoneKind: the kind of number that the first L.k groups make, or 0.
+# Sets G.e164, G.countrycode, G.area, G.exchange, G.line, G.national.
+#---------------------------------------------------------------
+PhoneKind(L.digits,L.sep,L.paren,L.k,L.plus,L.cue)
+{
+	G.e164 = 0;
+	G.countrycode = 0;
+	G.area = 0;
+	G.exchange = 0;
+	G.line = 0;
+	G.national = 0;
+
+	# All the digits. "+44 (0)20 7946 0958": the (0) is dialled only
+	# inside the country, and is left out.
+	L.all = 0;
+	L.shape = 0;
+	for (L.i = 0; L.i < L.k; L.i++)
+	{
+		if (!(L.plus && L.i > 0 && L.paren[L.i] && L.digits[L.i] == "0"))
+		{
+			if (L.all)
+			{
+				L.all = L.all + L.digits[L.i];
+				L.shape = L.shape + "-" + str(strlength(L.digits[L.i]));
+			}
+			else
+			{
+				L.all = L.digits[L.i];
+				L.shape = str(strlength(L.digits[L.i]));
+			}
+		}
+	}
+	L.len = strlength(L.all);
+
+	# 011 44 20 ... and 0044 20 ...: the prefixes for a call abroad
+	L.abroad = L.plus;
+	if (!L.plus && L.k >= 3)
+	{
+		if (L.digits[0] == "011")
+		{
+			L.all = After(L.all,3);
+			L.abroad = 1;
+		}
+		else if (strstartswith(L.all,"00"))
+		{
+			L.all = After(L.all,2);
+			L.abroad = 1;
+		}
+		L.len = strlength(L.all);
+	}
+
+	if (L.abroad)
+	{
+		if (L.len < 8 || L.len > 15)
+			return 0;
+		L.code = CountryCode(L.all);
+		if (!L.code)
+			return 0;
+		L.rest = After(L.all,strlength(L.code));
+		if (L.code == "1")
+		{
+			if (!Nanp(L.rest))
+				return 0;
+			return "nanp";
+		}
+		G.countrycode = L.code;
+		G.national = L.rest;
+		G.e164 = "+" + L.all;
+		return "international";
+	}
+
+	# North America: 212-555-0142, (212) 555-0142, 1-212-555-0142
+	if (L.shape == "3-3-4" || L.shape == "1-3-3-4")
+	{
+		L.ten = L.all;
+		if (L.len == 11)
+		{
+			if (L.digits[0] != "1")
+				return 0;
+			L.ten = After(L.all,1);
+		}
+		if (!Nanp(L.ten))
+			return 0;
+		return "nanp";
+	}
+
+	# 2125550142: digits and nothing else, so only after "Tel", "Fax" ...
+	if (L.k == 1 && L.cue)
+	{
+		L.ten = L.all;
+		if (L.len == 11 && strstartswith(L.all,"1"))
+			L.ten = After(L.all,1);
+		if (Nanp(L.ten))
+			return "nanp";
+	}
+
+	# 555-0188
+	if (L.shape == "3-4" && L.sep[1] == "-" && IsTwoToNine(Piece(L.all,0,1)))
+	{
+		G.exchange = L.digits[0];
+		G.line = L.digits[1];
+		return "local";
+	}
+
+	# 030 12345678, 01 23 45 67 89
+	if (strstartswith(L.all,"0") && L.len >= 9 && L.len <= 11 && (L.k >= 2 || L.cue))
+	{
+		G.national = L.all;
+		return "national";
+	}
+	return 0;
+}
+
+#---------------------------------------------------------------
+# Nanp: 1 if the ten digits are a North American number. Sets
+# G.area, G.exchange, G.line and G.e164.
+#---------------------------------------------------------------
+Nanp(L.ten)
+{
+	if (strlength(L.ten) != 10)
+		return 0;
+	if (!IsTwoToNine(Piece(L.ten,0,1)) || !IsTwoToNine(Piece(L.ten,3,1)))
+		return 0;
+	G.area = Piece(L.ten,0,3);
+	G.exchange = Piece(L.ten,3,3);
+	G.line = Piece(L.ten,6,4);
+	G.e164 = "+1" + L.ten;
+	return 1;
+}
+
+#---------------------------------------------------------------
+# PhoneAdd: add a concept for a number and record its parts.
+#---------------------------------------------------------------
+PhoneAdd(L.plus,L.open,L.num)
+{
+	G.count++;
+	L.con = makeconcept(G.telephones,"telephone" + str(G.count));
+	PhoneParse(L.plus,L.open,L.num,L.con);
+	return L.con;
+}
+
+@@DECL

@@ -1,16 +1,14 @@
 ###############################################
 # FILE: output
-# SUBJ: Write the collected telephones KB to disk
-# AUTH: Kruthika
-# CREATED: 2023-10-29 15:7:50
+# SUBJ: Write the results as KBB and JSON
+# AUTH: David de Hilster
+# CREATED: 2026-12-31
 # MODIFIED:
 ###############################################
 
-# Final pass. Serialize the accumulated "telephones" concept tree:
-# a binary KB (.kbb) and a JSON export of the extracted numbers.
 @CODE
 
-SaveKB("telephones.kbb",G.telephones,1);
+SaveKB("telephones.kbb",G.telephones,2);
 JsonKB("output.json",G.telephones);
 
 @@CODE

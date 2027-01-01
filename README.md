@@ -38,7 +38,7 @@ A two-way data interface between the NLPPlus packages ([Python](https://pypi.org
 Lays out the basics of paragraph and sentence segmentation with dictionary lookup. Intended as a starting point — each domain has its own quirks (abbreviations, lists, etc.) that can fool sentence enders and will need domain-specific handling.
 
 ### [Telephone Numbers](Telephone%20Numbers/README.md)
-Recognizes telephone numbers in many international and US formats (e.g. `212.456.7890`, `+1 212-456-7890`, `1-212-456-7890`). For each number it extracts the area code, prefix, station, and phone type (mobile/landline).
+Finds telephone numbers written in many ways (North American, international with a country code, national with a leading zero) and gives each in the standard form `+12125550142`, with country, area code, extension and a label such as `fax` or `mobile`. One loose rule and one strict function that checks every match.
 
 ### [URLs](URLs/README.md)
 Identifies hyperlinks of many shapes and extracts the scheme (http/https/ftp/…), sub-domain, domain name, page path, and top-level domain, emitting the result as JSON.
