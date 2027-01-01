@@ -1,25 +1,46 @@
 # XOUT
 
-An analyzer that masks alphanumeric text as "x"
+Masks a text: every letter becomes `x` or `X` and every digit becomes `9`. The layout stays, and nothing of what the text said.
 
 ## Analyzer Notes
 
-This is an NLP++ Analyzer that redacts text by replacing every alphanumeric word with a run of `x` characters while leaving the overall structure intact. It is useful for sanitizing sample documents (for example the resumes in `input/Resumes`) so they can be shared or inspected without exposing the real content: line breaks, spacing, punctuation, and the length and capitalization pattern of each word are all preserved.
+Use it to share the shape of a document (a resume, a form, a report) without its content, for example to show a layout problem to someone who must not see the data.
 
-Each letter or digit is replaced one-for-one, so a masked word is the same length as the original. Uppercase letters become `X` and everything else becomes `x`, which keeps the capitalization pattern visible.
-
-For example, the input line:
+The input line
 
 ```
-Data Engineering Analyst
+Phone: (217) 555-0142   Email: jordan.example@example.com
 ```
 
-is masked to:
+is masked to
 
 ```
-Xxxx Xxxxxxxxxxx Xxxxxxx
+Xxxxx: (999) 999-9999   Xxxxx: xxxxxx.xxxxxxx@xxxxxxx.xxx
 ```
 
-Punctuation, numbers-as-length, and whitespace stay in place, so the shape of the document is faithfully reproduced while the words themselves are hidden.
+- A capital letter becomes `X`, any other letter `x`, and a digit `9`. Letters with an accent too: `É` becomes `X`.
+- Punctuation, spaces, tabs and line ends are not changed, so every line keeps its length and its columns.
 
-To run the analyzer, create a text file in the input folder consisting of the text to be redacted. The masked result for each file is written to a mirror file under `input/X/`.
+To run the analyzer, put a text file in the `input` folder and run it. The masked text is written to `input/X/` under the same file name. The folder `input/X` must exist.
+
+`input/Resumes` has six invented resumes in different layouts (plain, with accents and bullets, with tabs, an academic CV, a very short one, and one drawn with lines and dots). `input/X` has their masked copies. The people, companies, addresses and numbers in them do not exist.
+
+## How it works
+
+| Pass | Does |
+|---|---|
+| `Lines` | Groups the tokens into lines |
+| `words` | Gives each word and number its masked form as the name of its node |
+| `output` | Writes the tokens, by the names of their nodes, to `input/X/` |
+
+The output pass writes the name of each node and not its `$text`: `$text` gives one space for any run of white space, which would lose the indents and the tabs.
+
+## Good to know
+
+- The mask hides what the text says, not everything about it. The length of each word and the place of each capital and digit stay visible. A short text with a known layout can still be guessed.
+- File names are not masked.
+
+## Extending it
+
+- **To keep some words** (headings such as `EXPERIENCE`, or the words of a dictionary), add a test in `words.nlp` before the node is renamed.
+- **To mask only some things** (names, telephone numbers), find them first with passes such as those of the Telephone Numbers or Email Addresses templates, and rename only those nodes.

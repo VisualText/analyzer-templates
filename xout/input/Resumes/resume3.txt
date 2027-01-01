@@ -1,0 +1,32 @@
+CURRICULUM VITAE
+
+Name:	Priya S. Placeholder
+Address:	Flat 12, 45 Sample Road, Exampleton EX4 2MP, United Kingdom
+Telephone:	020 7946 0958
+Mobile:	07700 900123
+Email:	priya.placeholder@example.co.uk
+Date of birth:	14/03/1990
+
+EMPLOYMENT HISTORY
+
+From	To	Employer	Position
+09/2019	Present	Fabrikam Sample plc	Finance Manager
+01/2015	08/2019	Example & Partners LLP	Accountant
+07/2012	12/2014	Sample Borough Council	Accounts Assistant
+
+KEY ACHIEVEMENTS
+
+1. Reduced month-end close from 9 days to 4.
+2. Managed a budget of £3.2m across 6 departments.
+3. Passed all ACCA papers at first attempt (2016).
+
+QUALIFICATIONS
+
+Year	Qualification	Institution	Grade
+2016	ACCA	Association of Example Accountants	Pass
+2012	BSc (Hons) Accounting	University of Exampleton	2:1
+2008	A-levels: Maths, Economics, French	Sample Sixth Form College	A, A, B
+
+INTERESTS
+
+Running (10k in 52:30), chess, volunteering as treasurer of a local charity.

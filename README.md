@@ -44,7 +44,7 @@ Recognizes telephone numbers in many international and US formats (e.g. `212.456
 Identifies hyperlinks of many shapes and extracts the scheme (http/https/ftp/…), sub-domain, domain name, page path, and top-level domain, emitting the result as JSON.
 
 ### [XOUT](xout/README.md)
-A utility analyzer that masks all alphanumeric text as `x`. Useful for sanitizing or redacting sample text while preserving structure.
+Masks a text: every letter becomes `x` or `X` and every digit `9`, while punctuation, spacing and line ends stay. Use it to share the layout of a document without its content. Comes with six invented resumes.
 
 ## Using a Template
 
