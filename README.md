@@ -20,7 +20,7 @@ A bare-minimum parser bundled with the full English dictionary. A good starting 
 The smallest possible analyzer skeleton — no dictionary, no rules. Use this when you want to build an analyzer from scratch with nothing in the way.
 
 ### [Date and Times](Date%20and%20Times/README.md)
-A date and time analyzer that recognizes common date and time expressions in text.
+Finds dates and times written in many ways (`25/12/2024`, `Sept 04, 2014`, `the first of May`, `2:21 p.m. PST`, `2017-02-03T09:04:08Z`), checks that each one exists, and gives it in the standard ISO 8601 form. Rules for the shapes and strict functions that check every match.
 
 ### [Email Addresses](Email%20Addresses/README.md)
 Finds email addresses, also spelled-out ones (*jane at example dot com*), and splits each into name, subdomain, domain, ending and country. One loose rule and one strict function that checks every match.
